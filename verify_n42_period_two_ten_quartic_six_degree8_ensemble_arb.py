@@ -12,7 +12,7 @@ from flint import arb, arb_mat, ctx
 import verify_n42_period_two_six_quartic_ensemble_arb as pair_quartic
 import verify_n42_period_two_six_quartic_six_degree8_ensemble_arb as run80
 import verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb as previous
-import verify_n42_period_two_ten_quartic_six_degree8_ensemble_arb as nine
+import verify_n42_period_two_nine_quartic_six_degree8_ensemble_arb as nine
 
 ROOT = Path(__file__).resolve().parent
 INPUT = ROOT / "evidence/n42_period_two_ten_quartic_six_degree8_atoms.json"
