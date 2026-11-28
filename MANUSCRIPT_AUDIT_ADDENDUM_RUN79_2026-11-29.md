@@ -29,6 +29,8 @@ The exact constants are:
 - chi-square multiplier: \(195020969/190513152\);
 - exact balanced-slice witness mean: zero.
 
+The local identity is proved for every real symmetric involution with signature \((21,21)\), not only cycle-generated matrices. In particular, each balanced sign vector \(x\) is represented by \(Q_x=\operatorname{diag}(x)\); this closes the pointwise-observable step needed for the total-variation inequality.
+
 A pointwise character bound gives
 \[
 \|W_{S,8}\|_\infty\le \frac{21888}{9889},
@@ -93,7 +95,7 @@ Evidence:
 - Arb verifier: [verify_n42_eighth_harmonic_local_pricing_arb.py](verify_n42_eighth_harmonic_local_pricing_arb.py)
 - Machine certificate: [n42_eighth_harmonic_local_pricing_arb.json](evidence/n42_eighth_harmonic_local_pricing_arb.json)
 - Exact coefficient certificate: [n42_harmonic_coordinate_pricing_exact.json](evidence/n42_harmonic_coordinate_pricing_exact.json)
-- Final Arb workflow including the opposite-sign escape: [46170701010 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46170701010)
+- Final Arb workflow including the opposite-sign escape: [46170851410 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46170851410)
 - Exact regression workflow: [46169671090 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46169671090)
 
 The Arb workflow used Python 3.11 and pinned python-flint==0.9.0; compilation, exact-input hash checks, six-probe interval evaluation, opposite-sign positive-cycle escape certification, deterministic evidence commit, and artifact upload passed.
@@ -104,7 +106,7 @@ The slice-harmonic decomposition and down-operator framework are established mat
 
 ## Repository and manuscript audit
 
-The core scientific evidence was checked at main HEAD 705c1a7bfc165ccef410137b2d44b780c1a3e53b; this audit was then updated in a follow-up commit. Recent commits, open Issues #7/#5/#6/#3, relevant Issue #7 comments, theory notes, evidence, scripts, and workflows were reviewed. The recursive tree still contains no editable .tex, .bib, or standalone supplementary source; this run updates theory/evidence/audit material, not the formal manuscript.
+The final theory note and scientific evidence were checked at main HEAD 39643abac71657388d2755aa9746463be38608f0. Recent commits, open Issues #7/#5/#6/#3, relevant Issue #7 comments, theory notes, evidence, scripts, and workflows were reviewed. The recursive tree still contains no editable .tex, .bib, or standalone supplementary source; this run updates theory/evidence/audit material, not the formal manuscript.
 
 ## Remaining blockers and next action
 
