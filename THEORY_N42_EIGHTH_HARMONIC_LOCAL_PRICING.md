@@ -191,7 +191,12 @@ Taking the coefficient of \(z^8\), expanding \(\det(Q_{K,K}-zI)\), and collectin
 (\beta_0,\beta_2,\beta_4,\beta_6,\beta_8)
 =\left(\frac1{9889},\frac5{9889},\frac3{899},\frac1{29},1\right).
 \]
-The centered target mean follows by substituting the balanced-slice moments. The variance follows from the harmonic Gram eigenvalue and \(\|P_8e_S\|^2=27/35\).
+The centered target mean follows by substituting the balanced-slice moments. The Johnson-scheme Gram operator is scalar on \(\mathcal H_8\), with eigenvalue
+\[
+\lambda_8=\sum_{r=0}^{8}(-1)^r\binom8r\mu_{2r}
+=4^8\frac{\binom{26}{13}}{\binom{42}{21}}.
+\]
+Thus the variance is \(\lambda_8\|P_8e_S\|^2\), with \(\|P_8e_S\|^2=27/35\).
 
 ## Opposite-sign positive-cycle escape for the strongest probe
 
