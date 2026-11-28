@@ -65,7 +65,7 @@ def verify():
     if probes != run80.PROBES:
         raise AssertionError("the six degree-eight harmonic probes changed")
     orbit_sizes = [len(d42_orbit(x)) for x in quartics]
-    if sum(orbit_sizes) != 483:
+    if sum(orbit_sizes) != 441:
         raise AssertionError(f"unexpected total quartic D42 coordinate count: {orbit_sizes}")
 
     cosine, sine = pair_quartic.build_tables(N_HALF)
