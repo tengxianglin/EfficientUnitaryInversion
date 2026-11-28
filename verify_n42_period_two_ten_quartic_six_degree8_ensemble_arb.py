@@ -295,7 +295,7 @@ def verify():
         "one_site_symmetrization": "Each base atom (a,b) and its translate (b,a) receive equal half mass.",
         "discovery": data["discovery"],
         "scope": (
-            "Exact-real positive ensemble on 92 strictly-positive physical period-two atoms "
+            "Exact-real positive ensemble on 94 strictly-positive physical period-two atoms "
             "matching all 861 pair coordinates, ten complete quartic D42 orbits (609 "
             "coordinates), and six degree-eight harmonic D42 orbits. Not a complete quartic, "
             "degree-eight, or all-even-moment design; no Choi/diamond guarantee."
@@ -305,7 +305,7 @@ def verify():
     print(json.dumps({
         "status": result["status"],
         "base_atoms": 47,
-        "expanded_atoms": 92,
+        "expanded_atoms": 94,
         "determinant": result["moment_matrix_determinant_interval"],
         "minimum_weight": result["minimum_weight"],
         "pair_coordinates": pair_count,
