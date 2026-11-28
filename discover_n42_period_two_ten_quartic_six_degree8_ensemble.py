@@ -243,7 +243,10 @@ def main():
         ),
     )
     if selected["record"]["seed"] != 2026112915:
-        raise AssertionError("the pinned sensitivity-screen winner changed")
+        raise AssertionError(
+            "sensitivity-screen winner changed: "
+            + json.dumps([item["record"] for item in screened], sort_keys=True)
+        )
 
     atoms = selected["atoms"]
     weights = selected["weights"]
