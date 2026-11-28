@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "evidence/n42_mixed_cycle_nine_quartic_atoms.json"
+      - "evidence/n42_mixed_holonomy_dual_escape_witnesses.json"
       - "verify_n42_mixed_cycle_nine_quartic_ensemble_arb.py"
       - "verify_n42_mixed_holonomy_60_seed_dual_arb.py"
       - "THEORY_N42_MIXED_HOLONOMY_60_SEED_DUAL.md"
