@@ -87,7 +87,11 @@ def exact_theory_checks():
     expected_variance = Fraction(190513152, 195020969)
     if lambda8 != expected_lambda or variance != expected_variance:
         raise AssertionError("degree-eight Gram eigenvalue or variance mismatch")
-    return target_mean, projector_diagonal, lambda8, variance
+    sup_bound = sum(abs(BETA[order]) * comb(8, order) for order in BETA)
+    tv_multiplier = Fraction(1, 2) / sup_bound
+    if sup_bound != Fraction(21888, 9889) or tv_multiplier != Fraction(9889, 43776):
+        raise AssertionError("degree-eight witness sup-norm / TV constants mismatch")
+    return target_mean, projector_diagonal, lambda8, variance, sup_bound, tv_multiplier
 
 
 def verify():
@@ -131,9 +135,10 @@ def verify():
     if len(set(canonical)) != len(PROBES):
         raise AssertionError("the fixed probes are not in distinct D42 orbits")
 
-    target_mean, projector_diagonal, lambda8, variance = exact_theory_checks()
+    target_mean, projector_diagonal, lambda8, variance, sup_bound, tv_multiplier = exact_theory_checks()
     variance_ball = arb(fmpq(variance.numerator, variance.denominator))
     chi_multiplier = Fraction(1, 1) / variance
+    tv_multiplier_ball = arb(fmpq(tv_multiplier.numerator, tv_multiplier.denominator))
 
     cache = {}
     means = []
@@ -146,11 +151,14 @@ def verify():
             mean += weight * (value0 + value1) / 2
         means.append(mean)
         chi_lower = mean * mean / variance_ball if not mean.contains(0) else arb(0)
+        abs_mean = (mean if mean > 0 else -mean) if not mean.contains(0) else arb(0)
+        tv_lower = abs_mean * tv_multiplier_ball
         records.append({
             "indices": list(probe),
             "canonical_D42_representative": list(representative),
             "ensemble_witness_expectation_interval": str(mean),
             "single_coordinate_chi_square_lower_bound_interval": str(chi_lower),
+            "program_label_tv_lower_bound_interval": str(tv_lower),
             "expectation_interval_excludes_zero": not mean.contains(0),
         })
 
@@ -161,8 +169,10 @@ def verify():
     if best_mean.contains(0):
         raise AssertionError("all six selected degree-eight coordinates contain zero")
     best_chi_lower = best_mean * best_mean / variance_ball
-    if not (best_chi_lower > 0):
-        raise AssertionError("the selected chi-square lower bound is not positive")
+    best_abs_mean = best_mean if best_mean > 0 else -best_mean
+    best_tv_lower = best_abs_mean * tv_multiplier_ball
+    if not (best_chi_lower > 0) or not (best_tv_lower > 0):
+        raise AssertionError("the selected chi-square / TV lower bound is not positive")
 
     result = {
         "schema": "eui_n42_eighth_harmonic_local_pricing_arb_v1",
@@ -189,11 +199,14 @@ def verify():
         "lambda8_exact": str(lambda8),
         "witness_variance_exact": str(variance),
         "chi_square_multiplier_exact": str(chi_multiplier),
+        "witness_sup_norm_upper_bound_exact": str(sup_bound),
+        "program_label_tv_multiplier_exact": str(tv_multiplier),
         "weight_sum_interval": str(weight_sum),
         "best_probe_index": best_index,
         "best_probe_indices": list(PROBES[best_index]),
         "best_probe_expectation_interval": str(best_mean),
         "best_probe_chi_square_lower_bound_interval": str(best_chi_lower),
+        "best_probe_program_label_tv_lower_bound_interval": str(best_tv_lower),
         "probes": records,
         "scope": (
             "The formula is an exact degree-eight harmonic coordinate for every real "
@@ -211,6 +224,7 @@ def verify():
         "best_probe_indices": result["best_probe_indices"],
         "best_probe_expectation_interval": result["best_probe_expectation_interval"],
         "best_probe_chi_square_lower_bound_interval": result["best_probe_chi_square_lower_bound_interval"],
+        "best_probe_program_label_tv_lower_bound_interval": result["best_probe_program_label_tv_lower_bound_interval"],
         "local_terms_per_probe_including_constant": 128,
     }, indent=2), flush=True)
 
