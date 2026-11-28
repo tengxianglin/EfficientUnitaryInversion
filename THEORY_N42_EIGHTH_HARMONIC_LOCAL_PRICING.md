@@ -186,7 +186,15 @@ Since \(Q^2=I\),
 \[
 zQ(I+zQ)^{-1}=\frac{z(Q-zI)}{1-z^2}.
 \]
-Taking the coefficient of \(z^8\), expanding \(\det(Q_{K,K}-zI)\), and collecting the terms indexed by \(L\subseteq S\) gives the exact local coefficients
+Taking the coefficient of \(z^8\), expanding \(\det(Q_{K,K}-zI)\), and collecting the terms indexed by \(L\subseteq S\) gives, for even \(\ell=2r\),
+\[
+\beta_{\ell}
+=(-1)^{4-r}\sum_{k=\ell}^{8}
+\frac{(-1)^k\binom{8-\ell}{k-\ell}
+\binom{21-k}{4-k+r}}
+{\binom{35-k}{8-k}},
+\]
+where a binomial coefficient is zero when its lower argument is outside its usual range. Evaluating this finite rational sum gives
 \[
 (\beta_0,\beta_2,\beta_4,\beta_6,\beta_8)
 =\left(\frac1{9889},\frac5{9889},\frac3{899},\frac1{29},1\right).
