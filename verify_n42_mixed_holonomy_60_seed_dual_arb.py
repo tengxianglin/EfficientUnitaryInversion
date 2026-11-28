@@ -29,6 +29,7 @@ from verify_n42_mixed_cycle_nine_quartic_ensemble_arb import (
 ROOT = Path(__file__).resolve().parent
 INPUT = ROOT / "evidence/n42_mixed_cycle_nine_quartic_atoms.json"
 OUTPUT = ROOT / "evidence/n42_mixed_holonomy_60_seed_dual_arb.json"
+WITNESS_INPUT = ROOT / "evidence/n42_mixed_holonomy_dual_escape_witnesses.json"
 PRECISION_BITS = 128
 MARGIN_FLOOR = Fraction(17, 10000)
 
@@ -232,12 +233,50 @@ def verify():
         raise AssertionError("sector-wise finite-pool margin check failed")
     min_index = min(range(60), key=lambda j: float(scores[j]))
 
+    # The finite-pool dual is not a global separator. Freeze one exact-decimal
+    # point in each continuous holonomy sector and certify that each violates it.
+    witness_data = json.loads(WITNESS_INPUT.read_text())
+    if witness_data["N"] != N or len(witness_data["witnesses"]) != 2:
+        raise AssertionError("unexpected continuous escape-witness input")
+    escape_records = []
+    for witness in witness_data["witnesses"]:
+        atom = build_general_signed_atom(witness["couplings"], witness["sector"])
+        values = [exact_fraction(x) for x in witness["couplings"]]
+        if minimal_period(values) != 42:
+            raise AssertionError("a continuous escape witness is not primitive period 42")
+        features = [
+            pair_distance_orbit(atom, distance)
+            for distance in range(1, N // 2 + 1)
+        ]
+        features += [
+            quartic_translation_orbit(atom, representative)
+            for representative in QUARTIC_LABELS
+        ]
+        score = sum(
+            (dual_arb[i] * (features[i] - targets[i]) for i in range(26)),
+            arb(0),
+        )
+        if not (score < rational("-1/1000")):
+            raise AssertionError(
+                f"{witness['label']} does not strictly violate the dual: {score}"
+            )
+        escape_records.append({
+            "label": witness["label"],
+            "sector": witness["sector"],
+            "holonomy": witness["holonomy"],
+            "couplings_exact_decimal": witness["couplings"],
+            "dual_score_interval": str(score),
+            "strict_negative_threshold": "-1/1000",
+            "discovery_score_binary64": witness["discovery_score_binary64"],
+        })
+
     result = {
         "schema": "eui_n42_mixed_holonomy_60_seed_dual_arb_v1",
         "N": N,
         "precision_bits": PRECISION_BITS,
         "input_sha256": hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-        "status": "certified_finite_pool_separator",
+        "witness_input_sha256": hashlib.sha256(WITNESS_INPUT.read_bytes()).hexdigest(),
+        "status": "certified_finite_pool_separator_with_sector_escape_witnesses",
         "positive_holonomy_seed_count": 30,
         "negative_holonomy_seed_count": 30,
         "cyclic_seed_orbit_column_count": 60,
@@ -253,6 +292,7 @@ def verify():
         "minimum_score_column_by_interval_midpoint": min_index,
         "minimum_score_interval_by_midpoint": str(scores[min_index]),
         "columns": columns,
+        "continuous_dual_escape_witnesses": escape_records,
         "scope": (
             "For every probability mixture of these 60 frozen cyclic seed-orbit columns, "
             "the selected 26-coordinate target discrepancy has l-infinity norm strictly "
@@ -273,6 +313,7 @@ def verify():
         "minimum_score_interval": str(scores[min_index]),
         "positive_minimum_score_interval": str(min(positive_scores, key=float)),
         "negative_minimum_score_interval": str(min(negative_scores, key=float)),
+        "continuous_dual_escape_witnesses": escape_records,
     }, indent=2), flush=True)
 
 
