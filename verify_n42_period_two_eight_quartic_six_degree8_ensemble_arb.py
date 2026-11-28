@@ -236,7 +236,7 @@ def verify():
         "scope": (
             "Exact-real positive ensemble on 90 strictly-positive physical "
             "period-two atoms matching all 861 pair coordinates, eight complete "
-            "quartic D42 orbits (483 coordinates), and six degree-eight "
+            "quartic D42 orbits (441 coordinates), and six degree-eight "
             "harmonic D42 orbits. Not a complete quartic, degree-eight, or "
             "all-even-moment design; no Choi/diamond guarantee."
         ),
