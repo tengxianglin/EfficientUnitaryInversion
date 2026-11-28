@@ -222,7 +222,8 @@
     "search_box": "a,b independently log-uniform on [1e-2, 10^2.7]",
     "seed": 2026112901
   },
-  "distinct_matched_quartic_coordinates": 231,
+  "distinct_matched_quartic_D42_coordinates_certified": 315,
+  "distinct_matched_quartic_translation_coordinates_checked": 231,
   "expanded_atom_count_after_one_site_symmetrization": 88,
   "fixed_escape_atom_index": 43,
   "fixed_escape_weight_exact": "1/10000",
@@ -231,6 +232,13 @@
   "free_weight_floor_exact": "1/10000",
   "matched_quartic_orbits": [
     {
+      "D42_orbit_size": 42,
+      "canonical_D42_representative": [
+        0,
+        1,
+        2,
+        3
+      ],
       "distinct_translation_count": 42,
       "first_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 5.31e-73]",
       "last_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 5.31e-73]",
@@ -242,9 +250,16 @@
       ]
     },
     {
+      "D42_orbit_size": 84,
+      "canonical_D42_representative": [
+        0,
+        3,
+        10,
+        15
+      ],
       "distinct_translation_count": 42,
       "first_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 4.65e-73]",
-      "last_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 4.65e-73]",
+      "last_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 4.66e-73]",
       "representative": [
         0,
         3,
@@ -253,6 +268,13 @@
       ]
     },
     {
+      "D42_orbit_size": 42,
+      "canonical_D42_representative": [
+        0,
+        2,
+        4,
+        6
+      ],
       "distinct_translation_count": 42,
       "first_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 6.43e-73]",
       "last_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 6.43e-73]",
@@ -264,6 +286,13 @@
       ]
     },
     {
+      "D42_orbit_size": 42,
+      "canonical_D42_representative": [
+        0,
+        10,
+        20,
+        30
+      ],
       "distinct_translation_count": 42,
       "first_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 8.88e-73]",
       "last_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 8.88e-73]",
@@ -275,6 +304,13 @@
       ]
     },
     {
+      "D42_orbit_size": 21,
+      "canonical_D42_representative": [
+        0,
+        2,
+        21,
+        23
+      ],
       "distinct_translation_count": 21,
       "first_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 5.35e-73]",
       "last_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 5.35e-73]",
@@ -286,6 +322,13 @@
       ]
     },
     {
+      "D42_orbit_size": 84,
+      "canonical_D42_representative": [
+        0,
+        1,
+        8,
+        26
+      ],
       "distinct_translation_count": 42,
       "first_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 6.93e-73]",
       "last_moment_interval": "[0.001876172607879924953095684803001876172607879924953095684803001876172608 +/- 6.93e-73]",
