@@ -69,6 +69,8 @@ def verify():
 
     orbit_map = all_quartic_orbits()
     defining = {previous.canonical_d42(x) for x in quartics}
+    if len(defining) != 10:
+        raise AssertionError("expected exactly ten defining quartic D42 orbits")
     defining_coordinate_count = sum(orbit_map[x] for x in defining)
     if defining_coordinate_count != 609:
         raise AssertionError(f"unexpected defining quartic coordinate count: {defining_coordinate_count}")
@@ -97,6 +99,8 @@ def verify():
         x for x in contains
         if tuple(x["representative"]) not in defining
     ]
+    if len(contains) != 10 or inconclusive:
+        raise AssertionError("a nondefining quartic orbit is not strictly separated from the target")
     if len(records) != 1440 or len(strict) + len(contains) != 1440:
         raise AssertionError("incomplete full quartic orbit audit")
 
