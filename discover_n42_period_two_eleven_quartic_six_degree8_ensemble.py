@@ -38,7 +38,7 @@ EXPECTED_WARM_SHA256 = "c85da1da12c91c3eac725128adf4983502c822327043e33cd325856f
 
 def git_blob_sha(path):
     raw = path.read_bytes()
-    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
 
 
 def canonical_d42(indices):
