@@ -178,6 +178,30 @@ Taking the coefficient of \(z^8\), expanding \(\det(Q_{K,K}-zI)\), and collectin
 \]
 The centered target mean follows by substituting the balanced-slice moments. The variance follows from the harmonic Gram eigenvalue and \(\|P_8e_S\|^2=27/35\).
 
+## Opposite-sign positive-cycle escape for the strongest probe
+
+For the strongest frozen-candidate probe \(S=(0,5,10,15,20,25,30,35)\), the Arb verifier also certifies a new strictly-positive period-two atom with the opposite sign:
+\[
+a=39.15034445617456,\qquad b=177.0312735932429.
+\]
+The two physical atoms \((a,b)\) and its one-site translate \((b,a)\) have witness intervals
+\[
+W_{S,8}(Q(a,b))\in[-0.00352300406350795596091714045798519\pm2.30\times10^{-74}],
+\]
+\[
+W_{S,8}(Q(b,a))\in[-0.00389590904533430998911052894998766\pm5.99\times10^{-74}].
+\]
+Their equal-weight orbit average is strictly negative:
+\[
+\bar W_{\rm esc}\in[-0.00370945655442113297501383470398643\pm4.14\times10^{-74}].
+\]
+Mixing this two-atom orbit with the frozen candidate law cancels this one harmonic coordinate at the exact real weight
+\[
+\lambda=\frac{\mathbb E_qW_{S,8}}{\mathbb E_qW_{S,8}-\bar W_{\rm esc}}
+\in[0.07470347459272997647773746445660\pm5.66\times10^{-71}]\subset(0,1).
+\]
+This proves that the selected degree-eight coordinate takes both signs on the strictly-positive physical family. The resulting two-component mixture cancels only this coordinate; it does not preserve the other pair/quartic/higher moments and is not a full EUI solution. It is a direct warning against treating one local harmonic coordinate as a global separator.
+
 ## Exact and interval verification
 
 - The dependency-free rational regression now checks the direct \(\binom{N}{8}\)-minor sum against the compact local formula at \((N,m)=(16,8)\) and \((18,8)\), in addition to the earlier lower-order cases.
