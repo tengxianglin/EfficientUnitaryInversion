@@ -15,6 +15,7 @@
     30,
     35
   ],
+  "best_probe_program_label_tv_lower_bound_interval": "[6.76529067205649647115502906874038470167735152930158558420872311819174e-5 +/- 3.27e-74]",
   "candidate_base_atom_count": 37,
   "chi_square_multiplier_exact": "195020969/190513152",
   "distinct_D42_probe_orbits": 6,
@@ -55,6 +56,7 @@
         6,
         7
       ],
+      "program_label_tv_lower_bound_interval": "[3.344744630963525139808368655589457787839392797084457038181613699901986e-5 +/- 5.91e-75]",
       "single_coordinate_chi_square_lower_bound_interval": "[2.244138599672110098418632325198962219584972227575958466408858963893882e-8 +/- 7.35e-78]"
     },
     {
@@ -80,6 +82,7 @@
         12,
         14
       ],
+      "program_label_tv_lower_bound_interval": "[2.684711711556942610536719905938320527805676275336550176167466766677544e-5 +/- 4.47e-75]",
       "single_coordinate_chi_square_lower_bound_interval": "[1.445836085900800263987954705678460971866149709257577762598007134194849e-8 +/- 6.02e-78]"
     },
     {
@@ -105,6 +108,7 @@
         24,
         25
       ],
+      "program_label_tv_lower_bound_interval": "[3.144737329288217869298158590873629807623376134912403076385823022532429e-5 +/- 8.42e-75]",
       "single_coordinate_chi_square_lower_bound_interval": "[1.983775384763998288470060412827496457135489787802064321638738645072993e-8 +/- 5.85e-78]"
     },
     {
@@ -130,6 +134,7 @@
         30,
         35
       ],
+      "program_label_tv_lower_bound_interval": "[6.76529067205649647115502906874038470167735152930158558420872311819174e-5 +/- 3.27e-74]",
       "single_coordinate_chi_square_lower_bound_interval": "[9.18114120785331886377069622924546586825893623221380473756901989081516e-8 +/- 4.48e-77]"
     },
     {
@@ -155,6 +160,7 @@
         22,
         23
       ],
+      "program_label_tv_lower_bound_interval": "[3.267121945345361107055313452581775704367049846171131536820730239090130e-5 +/- 6.14e-75]",
       "single_coordinate_chi_square_lower_bound_interval": "[2.141186195950518106929046634326465615551201610936175795008511982307448e-8 +/- 4.66e-78]"
     },
     {
@@ -180,9 +186,11 @@
         27,
         35
       ],
+      "program_label_tv_lower_bound_interval": "[3.01057016419495593039340936873515476779424301249470315828795209233781e-6 +/- 4.11e-75]",
       "single_coordinate_chi_square_lower_bound_interval": "[1.81811458947727814342142812154201394681947302488518382043336972392822e-10 +/- 1.68e-79]"
     }
   ],
+  "program_label_tv_multiplier_exact": "9889/43776",
   "projector_diagonal_exact": "27/35",
   "schema": "eui_n42_eighth_harmonic_local_pricing_arb_v1",
   "scope": "The formula is an exact degree-eight harmonic coordinate for every real 42-cycle atom. The interval evaluations concern only six fixed D42 orbits of the frozen 37-base/74-labelled positive period-two ensemble. The nonzero bound is candidate-specific; it is not a global physical-family separator, a complete degree-eight design, or a Choi/diamond bound.",
@@ -197,5 +205,6 @@
   },
   "weight_input_sha256": "53144e15c92afa65a60e568499608ba30e2c25f645a4804414afde9de088fffd",
   "weight_sum_interval": "[1.000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.15e-71]",
+  "witness_sup_norm_upper_bound_exact": "21888/9889",
   "witness_variance_exact": "190513152/195020969"
 }
