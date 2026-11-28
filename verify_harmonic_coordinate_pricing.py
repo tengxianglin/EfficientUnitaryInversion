@@ -8,6 +8,7 @@ centering/variance formulas on rational symmetric involutions.
 from fractions import Fraction
 from itertools import combinations
 from math import comb
+from pathlib import Path
 import json
 
 
@@ -257,10 +258,16 @@ def main():
         ),
     })
 
-    print(json.dumps({
+    report = {
         "status": "exact_local_harmonic_pricing_checks_passed",
         "cases": results,
-    }, indent=2))
+    }
+    evidence_path = (
+        Path(__file__).resolve().parent
+        / "evidence/n42_harmonic_coordinate_pricing_exact.json"
+    )
+    evidence_path.write_text(json.dumps(report, indent=2) + "\\n")
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
