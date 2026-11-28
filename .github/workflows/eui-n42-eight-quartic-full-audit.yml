@@ -61,6 +61,8 @@ jobs:
           git diff --exit-code -- \
             evidence/n42_period_two_eight_quartic_six_degree8_atoms.json \
             evidence/n42_period_two_eight_quartic_six_degree8_discovery.json
+      - name: Sync latest main before exact verification
+        run: git pull --rebase origin main
       - name: Recheck exact harmonic-pricing identities
         run: python verify_harmonic_coordinate_pricing.py
       - name: Certify all 861 pair, 441 defining quartic, and six degree-eight harmonic coordinates
@@ -72,6 +74,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n42_period_two_eight_quartic_six_degree8_ensemble_arb.json
           git add evidence/n42_period_two_eight_quartic_six_degree8_all_quartics_arb.json
           if ! git diff --cached --quiet; then
             git commit -m "Certify full quartic audit of N42 eight-orbit ensemble"
