@@ -69,7 +69,17 @@ and
 \]
 All six probe expectations exclude zero; the complete intervals are in the machine certificate.
 
-This is a rigorous discrepancy certificate for the frozen candidate law only. It is not a global physical-family separator, not a full degree-eight design, and not a solution or no-go theorem for Issue #7.
+A separate exact-decimal positive period-two atom, \(a=39.15034445617456\), \(b=177.0312735932429\), has the opposite sign. Its two one-site-related witness intervals are \(-0.00352300406350795596\ldots\) and \(-0.00389590904533430999\ldots\); the equal-weight orbit average is
+\[
+[-0.00370945655442113297501383470398643\pm4.14\times10^{-74}].
+\]
+The candidate law and this two-atom orbit can cancel the selected degree-eight coordinate with escape-orbit weight
+\[
+\lambda\in[0.07470347459272997647773746445660\pm5.66\times10^{-71}]\subset(0,1).
+\]
+This explicitly shows that the selected degree-eight coordinate takes both signs on the strictly-positive physical family. The two-component mixture cancels only this coordinate and does not preserve the other moments.
+
+This is a rigorous discrepancy certificate for the frozen candidate law and a certified opposite-sign physical pricing witness. It is not a global physical-family separator, not a full degree-eight design, and not a solution or no-go theorem for Issue #7.
 
 ## Exact regression and reproducibility
 
@@ -101,4 +111,4 @@ The repository was checked at main HEAD 64a3bb7175a025f77f7291dfcce5a3c72635d93c
 - The six degree-eight probes do not cover all \(D_{42}\)-orbits.
 - No Choi trace-distance / diamond-norm bridge is established.
 
-Next highest-value action: use the strongest degree-eight probe as a pricing objective to search both holonomy sectors for a new physical column with the opposite witness sign, freeze its rational-decimal couplings, and Arb-certify it before adding it to the next moment LP. Then evaluate whether the new column improves the full lower-order / quartic constraints rather than treating cancellation of one coordinate as a solution.
+Next highest-value action: use the opposite-sign degree-eight atom as a column-generation seed, search for a small set of additional positive/negative-holonomy columns whose lower-order and quartic projections allow a strictly-positive reweighting, then certify the augmented system with Arb. Cancellation of one harmonic coordinate alone is not a solution.
