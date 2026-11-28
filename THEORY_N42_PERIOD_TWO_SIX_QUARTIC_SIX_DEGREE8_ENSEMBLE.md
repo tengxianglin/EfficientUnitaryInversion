@@ -161,12 +161,15 @@ The frozen atom input SHA-256 is
 ## Reproducibility
 
 - Frozen 44-atom support: evidence/n42_period_two_six_quartic_six_degree8_atoms.json
+- Deterministic discovery script: discover_n42_period_two_six_quartic_six_degree8_ensemble.py
+- Reproduced discovery transcript: evidence/n42_period_two_six_quartic_six_degree8_discovery.json
 - Independent 256-bit Arb verifier: verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py
 - Machine certificate: evidence/n42_period_two_six_quartic_six_degree8_ensemble_arb.json
 - Local harmonic identity regression: verify_harmonic_coordinate_pricing.py
 - CI workflow: .github/workflows/eui-n42-period-two-six-degree8-ensemble.yml
-- Successful workflow: [46172703132](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46172703132)
-- Evidence commit: 171a621f4d9df4fb0c4bfdfa48508be2277dc02d
+- Initial Arb verification: [46172703132 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46172703132)
+- Final discovery-plus-Arb verification: [46173122763 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46173122763)
+- Final evidence commit: ae65abbdb525c7cf56825ccb739ffbd6c0663a63
 
 The one-probe intermediate design is also retained at
 evidence/n42_period_two_six_quartic_degree8_ensemble_arb.json; the six-probe construction above is the stronger Run 80 result.
