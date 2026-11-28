@@ -23,6 +23,101 @@ NEW_QUARTIC = (0, 1, 10, 12)
 EXPECTED_QUARTICS = nine.EXPECTED_QUARTICS + [NEW_QUARTIC]
 
 
+
+def reconstruct():
+    raw = INPUT.read_bytes()
+    data = json.loads(raw)
+    ctx.prec = int(data["precision_bits"])
+    if ctx.prec != 512:
+        raise AssertionError(f"expected 512-bit Arb precision, got {ctx.prec}")
+    atoms = data["atoms"]
+    discovery_path = ROOT / "evidence/n42_period_two_ten_quartic_six_degree8_discovery.json"
+    discovery = json.loads(discovery_path.read_text())
+    if discovery["atom_input_sha256"] != hashlib.sha256(raw).hexdigest():
+        raise AssertionError("discovery record does not bind the frozen atom input")
+    if discovery["selected_seed"] != 2026112915 or discovery["support_size"] != 47:
+        raise AssertionError("unexpected conditioning-screen discovery record")
+    if (data["N"], data["n"], len(atoms)) != (42, 21, 47):
+        raise AssertionError("unexpected ten-quartic frozen support")
+    exact_pairs = [(Fraction(x["a"]), Fraction(x["b"])) for x in atoms]
+    if not all(a > 0 and b > 0 for a, b in exact_pairs):
+        raise AssertionError("all period-two couplings must be strictly positive")
+    if len({tuple(sorted(pair)) for pair in exact_pairs}) != 46:
+        raise AssertionError("duplicate base atoms modulo one-site translation")
+
+    quartics = [tuple(map(int, x)) for x in data["quartic_witnesses"]]
+    probes = [tuple(map(int, x)) for x in data["degree8_harmonic_witnesses"]]
+    if len(quartics) != 10 or len({previous.canonical_d42(x) for x in quartics}) != 10:
+        raise AssertionError("expected nine distinct defining quartic D42 orbits")
+    if probes != run80.PROBES or len(probes) != 6:
+        raise AssertionError("the six degree-eight harmonic probes changed")
+
+    cosine, sine = pair_quartic.build_tables(N_HALF)
+    base_atoms = [
+        pair_quartic.build_atom(atom, N_HALF, cosine, sine)
+        for atom in atoms
+    ]
+    shifted_atoms = [
+        pair_quartic.build_atom({"a": atom["b"], "b": atom["a"]}, N_HALF, cosine, sine)
+        for atom in atoms
+    ]
+    cache = {}
+
+    def minor(indices, atom_index, atom):
+        key = (atom_index, tuple(indices))
+        if key not in cache:
+            cache[key] = pair_quartic.principal_minor(indices, atom, N_HALF)
+        return cache[key]
+
+    pair_rows = [
+        [base_atoms[j]["features"][i] for j in range(47)]
+        for i in range(30)
+    ]
+    quartic_rows = [
+        [
+            (
+                minor(indices, j, base_atoms[j])
+                + minor(indices, 47 + j, shifted_atoms[j])
+            ) / 2
+            for j in range(47)
+        ]
+        for indices in quartics
+    ]
+    degree8_rows = [
+        [
+            (
+                run80.local_witness(indices, j, base_atoms[j], cache)
+                + run80.local_witness(indices, 47 + j, shifted_atoms[j], cache)
+            ) / 2
+            for j in range(47)
+        ]
+        for indices in probes
+    ]
+    rows = pair_rows + quartic_rows + degree8_rows + [[arb(1) for _ in atoms]]
+    if len(rows) != 47 or any(len(row) != 47 for row in rows):
+        raise AssertionError("the exact-real moment system must be 46 by 46")
+    matrix = arb_mat(rows)
+    determinant = matrix.det()
+    if determinant.contains(0):
+        raise AssertionError("the 47x47 exact-real moment matrix is not certified invertible")
+    rhs = arb_mat(
+        [[run80.rational("-1/41")] for _ in range(30)]
+        + [[run80.rational("1/533")] for _ in range(10)]
+        + [[arb(0)] for _ in range(6)]
+        + [[arb(1)]]
+    )
+    solution = matrix.solve(rhs)
+    equation_residual = matrix * solution - rhs
+    if not all(equation_residual[i, 0].contains(0) for i in range(47)):
+        raise AssertionError("one of the 47 defining equations failed interval verification")
+    weights = [solution[j, 0] for j in range(47)]
+    if not all(weight > 0 for weight in weights):
+        raise AssertionError("the reconstructed exact-real ensemble is not strictly positive")
+    weight_sum = sum(weights, arb(0))
+    if not weight_sum.contains(1):
+        raise AssertionError("the exact-real weights do not sum to one")
+    return raw, data, base_atoms, shifted_atoms, weights, determinant, minor, quartics, weight_sum
+
 def verify():
     raw = INPUT.read_bytes()
     data = json.loads(raw)
