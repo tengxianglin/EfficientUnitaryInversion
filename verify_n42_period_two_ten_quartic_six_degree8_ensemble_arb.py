@@ -42,13 +42,13 @@ def reconstruct():
     exact_pairs = [(Fraction(x["a"]), Fraction(x["b"])) for x in atoms]
     if not all(a > 0 and b > 0 for a, b in exact_pairs):
         raise AssertionError("all period-two couplings must be strictly positive")
-    if len({tuple(sorted(pair)) for pair in exact_pairs}) != 46:
+    if len({tuple(sorted(pair)) for pair in exact_pairs}) != 47:
         raise AssertionError("duplicate base atoms modulo one-site translation")
 
     quartics = [tuple(map(int, x)) for x in data["quartic_witnesses"]]
     probes = [tuple(map(int, x)) for x in data["degree8_harmonic_witnesses"]]
     if len(quartics) != 10 or len({previous.canonical_d42(x) for x in quartics}) != 10:
-        raise AssertionError("expected nine distinct defining quartic D42 orbits")
+        raise AssertionError("expected ten distinct defining quartic D42 orbits")
     if probes != run80.PROBES or len(probes) != 6:
         raise AssertionError("the six degree-eight harmonic probes changed")
 
@@ -95,7 +95,7 @@ def reconstruct():
     ]
     rows = pair_rows + quartic_rows + degree8_rows + [[arb(1) for _ in atoms]]
     if len(rows) != 47 or any(len(row) != 47 for row in rows):
-        raise AssertionError("the exact-real moment system must be 46 by 46")
+        raise AssertionError("the exact-real moment system must be 47 by 47")
     matrix = arb_mat(rows)
     determinant = matrix.det()
     if determinant.contains(0):
