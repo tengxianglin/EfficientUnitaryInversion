@@ -76,3 +76,25 @@ This is a rigorous finite-pool minimax obstruction. It proves that adding only t
 ## Next highest-value action
 
 Do not spend more effort on this 60-column pool. Generate new negative-holonomy magnitudes rather than seam-flipping existing positive seeds. Use a D42-canonical candidate generator, preserve the 21 pair constraints, and add all 1,440 quartic D42 orbit coordinates (with the Run 75 aggregate redundancy removed). Any finite-pool dual should be priced on both holonomy sectors; any global claim still requires a proof over the two continuous orthants.
+
+
+## Additional Run 78 pricing audit — the finite-pool dual is not global
+
+A deterministic binary64 discovery search (240 candidates per sector, using uniform/log-uniform/correlated log-uniform coupling profiles) found one exact-decimal escape point in each continuous holonomy sector. These points were frozen in \`evidence/n42_mixed_holonomy_dual_escape_witnesses.json\` and independently reconstructed with 128-bit Arb by the same verifier.
+
+The certified dual scores are:
+\[
+\begin{aligned}
+z\cdot(\Phi(c_+)-t)
+&\in[-0.017222950091643667207834779162584432\\
+&\qquad\pm 7.80\times10^{-37}]<-\frac1{1000},\\
+z\cdot(\Phi(c_-)-t)
+&\in[-0.03136403541520560833124027277213892\\
+&\qquad\pm 5.01\times10^{-36}]<-\frac1{1000}.
+\end{aligned}
+\]
+Here \(c_+\) is strictly positive and \(c_-\) has its first 41 couplings positive and final seam negative. Both are primitive period 42.
+
+Therefore the Run 78 rational dual is a valid separator for the frozen 60-column pool but is explicitly **not** a global separator on either continuous sector. This is a useful exact pricing counterexample, not evidence of target feasibility.
+
+Updated CI: [46156871745 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46156871745), with the updated workflow watching the frozen escape-witness input.
