@@ -34,6 +34,7 @@ PROBES = previous.PROBES
 base = previous.base
 EXPECTED_WARM_GIT_BLOB = "fec3c89389970017d1656c85425a757bc0d64886"
 EXPECTED_AUDIT_GIT_BLOB = "0a3cabe7956bb4782d01b8416dc4853c1475fea0"
+EXPECTED_ATOM_INPUT_SHA256 = "c85da1da12c91c3eac725128adf4983502c822327043e33cd325856f072ea919"
 
 
 def git_blob_sha(path):
@@ -275,22 +276,6 @@ def main():
             "search_box": "a,b independently log-uniform on [1e-2, 10^2.7]",
             "equation_count": 47,
             "support_size": 47,
-            "minimum_weight": selected_record["minimum_weight"],
-            "maximum_weight": selected_record["maximum_weight"],
-            "max_scaled_equality_residual": selected_record["max_scaled_equality_residual"],
-            "moment_matrix_condition_number_2": selected_record["condition_number_2"],
-            "moment_matrix_determinant_binary64": float(np.linalg.det(matrix)),
-            "minimum_singular_value_binary64": selected_record["minimum_singular_value"],
-            "local_sensitivity": {
-                "finite_difference": "central difference in log(a_j) or log(b_j)",
-                "epsilon": sensitivity["epsilon"],
-                "max_abs_dweight_dlog_parameter": sensitivity["max_abs_dweight_dlog_parameter"],
-                "max_relative_dweight_dlog_parameter": sensitivity["max_relative_dweight_dlog_parameter"],
-                "worst_parameter": sensitivity["worst_parameter"],
-                "interpretation": "Discovery-stage conditioning diagnostic only; not used in the Arb proof.",
-            },
-            "screening_records": screening_records,
-            "selected_weights": [repr(float(x)) for x in weights],
             "warm_start_blob_sha": EXPECTED_WARM_GIT_BLOB,
             "previous_full_quartic_audit_blob_sha": EXPECTED_AUDIT_GIT_BLOB,
             "note": (
@@ -306,6 +291,8 @@ def main():
     }
     OUTPUT_INPUT.write_text(json.dumps(input_data, indent=2, sort_keys=True) + "\n")
     atom_sha = hashlib.sha256(OUTPUT_INPUT.read_bytes()).hexdigest()
+    if atom_sha != EXPECTED_ATOM_INPUT_SHA256:
+        raise AssertionError(f"frozen ten-quartic atom SHA256 changed: {atom_sha}")
     discovery_record = {
         "schema": "eui_n42_period_two_ten_quartic_six_degree8_discovery_v1",
         "status": "reproduced_ten_quartic_six_degree8_discovery_support",
