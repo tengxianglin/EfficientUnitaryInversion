@@ -79,7 +79,7 @@ In particular,
 \|a^{(S)}\|_2^2=a^{(S)}_S=\frac{27}{35}.
 \]
 
-For every real 42-cycle coupling vector \(c\), define
+For every real symmetric involution \(Q\) on 42 dimensions with signature \((21,21)\) (in particular, every physical \(Q(c)\)), define
 \[
 \boxed{
 \begin{aligned}
@@ -135,7 +135,7 @@ For every probability law \(q\) on the balanced slice,
 \]
 This follows directly from Cauchy--Schwarz. It applies, in particular, to laws induced by physical cycle ensembles.
 
-There is also a direct total-variation consequence. On a balanced label \(x\), every character \(\chi_L(x)\) has absolute value one, so the compact expression gives
+There is also a direct total-variation consequence. For each balanced sign vector \(x\in\{\pm1\}^{42}\), take the diagonal symmetric involution \(Q_x=\operatorname{diag}(x)\). Then \(\det(Q_x)_{J,J}=\chi_J(x)\), so the same local identity is the pointwise harmonic observable on the balanced slice. Every character \(\chi_L(x)\) has absolute value one, and the compact expression gives
 \[
 |W_{S,8}(x)|\le
 1+\frac{28\cdot5}{9889}
