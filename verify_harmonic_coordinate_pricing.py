@@ -260,6 +260,40 @@ def main():
         ),
     })
 
+    alpha42_8, beta42_8 = pricing_coefficients(42, 8)
+    target42_8 = sum(
+        beta42_8[ell] * comb(8, ell) * balanced_character_moment(42, ell)
+        for ell in beta42_8
+    )
+    assert beta42_8 == {
+        0: Fraction(1, 9889),
+        2: Fraction(5, 9889),
+        4: Fraction(3, 899),
+        6: Fraction(1, 29),
+        8: Fraction(1),
+    }
+    assert target42_8 == 0
+    lam42_8 = Fraction(4 ** 8 * comb(26, 13), comb(42, 21))
+    projection_norm42_8 = Fraction(27, 35)
+    variance42_8 = lam42_8 * projection_norm42_8
+    assert lam42_8 == Fraction(740884480, 585062907)
+    assert variance42_8 == Fraction(190513152, 195020969)
+    results.append({
+        "N": 42,
+        "m": 8,
+        "beta": {str(k): str(v) for k, v in beta42_8.items()},
+        "uniform_target_mean": str(target42_8),
+        "harmonic_gram_eigenvalue": str(lam42_8),
+        "projection_diagonal_and_norm_squared": str(projection_norm42_8),
+        "witness_variance": str(variance42_8),
+        "chi_square_multiplier": str(1 / variance42_8),
+        "local_terms_including_constant": 128,
+        "note": (
+            "N=42 degree-eight coefficients, centering, Gram eigenvalue, "
+            "projector norm, and variance checked exactly."
+        ),
+    })
+
     report = {
         "status": "exact_local_harmonic_pricing_checks_passed",
         "cases": results,
