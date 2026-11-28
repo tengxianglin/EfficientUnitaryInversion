@@ -193,6 +193,8 @@ def main():
         verify_case(8, 4),
         verify_case(10, 2),
         verify_case(10, 4),
+        verify_case(16, 8),
+        verify_case(18, 8),
     ]
 
     alpha42_4, beta42_4 = pricing_coefficients(42, 4)
