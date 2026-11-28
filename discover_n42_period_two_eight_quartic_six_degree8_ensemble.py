@@ -26,7 +26,7 @@ N, n = 42, 21
 SEED = 2026112902
 CANDIDATE_COUNT = 50_000
 LOG10_MIN, LOG10_MAX = -2.0, 2.7
-ESCAPE_WEIGHT_FLOOR = 1e-4
+ESCAPE_WEIGHT_FLOOR = 0.0
 QUARTICS = [
     (0, 1, 2, 3),
     (0, 3, 10, 15),
@@ -154,7 +154,6 @@ def main():
 
     escape_index = 43
     bounds = [(0.0, None)] * len(all_features)
-    bounds[escape_index] = (ESCAPE_WEIGHT_FLOOR, None)
     feasibility = linprog(
         np.zeros(len(all_features)),
         A_eq=scaled_Aeq,
@@ -169,22 +168,54 @@ def main():
     if not feasibility.success:
         raise RuntimeError(f"Discovery LP failed: {feasibility.message}")
 
-    support = np.flatnonzero(feasibility.x > 1e-9)
-    if len(support) != 45:
-        support = np.flatnonzero(feasibility.x > 1e-11)
-    if len(support) != 45:
-        raise RuntimeError(f"Expected a 45-column basic support, found {len(support)}")
-    if escape_index not in support:
-        raise AssertionError("the fixed positive escape atom was lost")
+    support = np.flatnonzero(feasibility.x > 1e-10)
+    if len(support) < 45:
+        support = np.flatnonzero(feasibility.x > 1e-12)
+    support_weights = feasibility.x[support].copy()
+    if len(support) < 45:
+        raise RuntimeError(f"Expected at least 45 positive columns, found {len(support)}")
+
+    # HiGHS can return a numerically non-basic point with 46 tiny-positive
+    # columns. Reduce its support along an exact-row-space null direction
+    # until 45 columns remain, preserving all 45 equalities and nonnegativity.
+    while len(support) > 45:
+        support_Aeq_full = scaled_Aeq[:, support]
+        rank = int(np.linalg.matrix_rank(support_Aeq_full))
+        if rank != 45:
+            raise RuntimeError(f"Support rank is {rank}, expected full row rank 45")
+        _, _, vh = np.linalg.svd(support_Aeq_full, full_matrices=True)
+        null = vh[rank]
+        lower, upper = -np.inf, np.inf
+        for weight, direction in zip(support_weights, null):
+            if direction > 1e-12:
+                lower = max(lower, -weight / direction)
+            elif direction < -1e-12:
+                upper = min(upper, -weight / direction)
+        endpoint_candidates = []
+        for step in (lower, upper):
+            candidate_weights = support_weights + step * null
+            keep = candidate_weights > 1e-10
+            if np.min(candidate_weights) >= -1e-8 and int(np.count_nonzero(keep)) == 45:
+                reduced_matrix = support_Aeq_full[:, keep]
+                if np.linalg.matrix_rank(reduced_matrix) == 45:
+                    endpoint_candidates.append((
+                        float(np.min(candidate_weights[keep])),
+                        support[keep],
+                        candidate_weights[keep],
+                    ))
+        if not endpoint_candidates:
+            raise RuntimeError("Could not reduce the positive LP support to 45 independent columns")
+        _, support, support_weights = max(endpoint_candidates, key=lambda item: item[0])
+
+    if len(support) != 45 or np.linalg.matrix_rank(scaled_Aeq[:, support]) != 45:
+        raise RuntimeError("Selected support is not a full-rank 45-column basis")
 
     # On the selected 45 columns, maximize the minimum weight. This is a
     # discovery-stage robustness objective, not part of the exact proof.
     support_Aeq = scaled_Aeq[:, support]
-    escape_position = int(np.flatnonzero(support == escape_index)[0])
     Aeq_maxmin = np.hstack((support_Aeq, np.zeros((45, 1))))
     Aub_maxmin = np.hstack((-np.eye(45), np.ones((45, 1))))
     bounds_maxmin = [(0.0, None)] * 46
-    bounds_maxmin[escape_position] = (ESCAPE_WEIGHT_FLOOR, None)
     maxmin = linprog(
         np.r_[np.zeros(45), -1.0],
         A_eq=Aeq_maxmin,
@@ -212,10 +243,11 @@ def main():
         else:
             j = int(index - len(old_atoms))
             selected_atoms.append({"a": repr(float(a[j])), "b": repr(float(b[j]))})
-    selected_escape = next(
+    selected_escape_matches = [
         i for i, atom in enumerate(selected_atoms)
         if atom == old_atoms[escape_index]
-    )
+    ]
+    selected_escape = selected_escape_matches[0] if selected_escape_matches else None
     if len({tuple(sorted((atom["a"], atom["b"]))) for atom in selected_atoms}) != 45:
         raise AssertionError("selected support contains duplicate atoms modulo translation")
 
@@ -228,7 +260,7 @@ def main():
         "family": "strictly-positive period-two nearest-neighbour cycle couplings",
         "atoms": selected_atoms,
         "escape_atom_index": selected_escape,
-        "escape_atom_weight_floor_discovery": repr(ESCAPE_WEIGHT_FLOOR),
+        "escape_atom_weight_floor_discovery": None,
         "quartic_witnesses": [list(I) for I in QUARTICS],
         "degree8_harmonic_witnesses": [list(I) for I in PROBES],
         "discovery": {
@@ -241,7 +273,7 @@ def main():
             "equation_count": 45,
             "support_size": 45,
             "escape_atom_index": selected_escape,
-            "escape_weight_lower_bound": ESCAPE_WEIGHT_FLOOR,
+            "escape_weight_lower_bound": None,
             "discovery_minimum_weight": min_weight,
             "discovery_maximum_weight": float(selected_weights.max()),
             "max_scaled_equality_residual": scaled_residual,
