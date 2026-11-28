@@ -36,7 +36,7 @@ def verify():
     exact_pairs = [(Fraction(x["a"]), Fraction(x["b"])) for x in atoms]
     if not all(a > 0 and b > 0 for a, b in exact_pairs):
         raise AssertionError("all period-two couplings must be strictly positive")
-    if len({tuple(sorted(pair)) for pair in exact_pairs}) != 46:
+    if len({tuple(sorted(pair)) for pair in exact_pairs}) != 47:
         raise AssertionError("duplicate base atoms modulo one-site translation")
 
     quartics = [tuple(map(int, x)) for x in data["quartic_witnesses"]]
@@ -89,7 +89,7 @@ def verify():
     ]
     rows = pair_rows + quartic_rows + degree8_rows + [[arb(1) for _ in atoms]]
     if len(rows) != 47 or any(len(row) != 47 for row in rows):
-        raise AssertionError("the exact-real moment system must be 46 by 46")
+        raise AssertionError("the exact-real moment system must be 47 by 47")
 
     matrix = arb_mat(rows)
     determinant = matrix.det()
@@ -104,7 +104,7 @@ def verify():
     solution = matrix.solve(rhs)
     residual = matrix * solution - rhs
     if not all(residual[i, 0].contains(0) for i in range(47)):
-        raise AssertionError("one of the 46 defining equations failed")
+        raise AssertionError("one of the 47 defining equations failed")
     weights = [solution[j, 0] for j in range(47)]
     if not all(weight > 0 for weight in weights):
         raise AssertionError("an exact-real ensemble weight is not strictly positive")
@@ -150,7 +150,7 @@ def verify():
             "orbit_size": len(orbit),
         })
     if quartic_coordinate_count != 609:
-        raise AssertionError(f"did not verify all 525 quartic coordinates: {quartic_coordinate_count}")
+        raise AssertionError(f"did not verify all 609 quartic coordinates: {quartic_coordinate_count}")
 
     degree8_records = []
     for probe, row in zip(probes, degree8_rows):
@@ -195,7 +195,7 @@ def verify():
         "discovery": data["discovery"],
         "scope": (
             "Exact-real positive ensemble on 92 strictly-positive physical period-two atoms "
-            "matching all 861 pair coordinates, ten complete quartic D42 orbits (525 "
+            "matching all 861 pair coordinates, ten complete quartic D42 orbits (609 "
             "coordinates), and six degree-eight harmonic D42 orbits. Not a complete quartic, "
             "degree-eight, or all-even-moment design; no Choi/diamond guarantee."
         ),
@@ -203,7 +203,7 @@ def verify():
     OUTPUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps({
         "status": result["status"],
-        "base_atoms": 46,
+        "base_atoms": 47,
         "expanded_atoms": 92,
         "determinant": result["moment_matrix_determinant_interval"],
         "minimum_weight": result["minimum_weight"],
