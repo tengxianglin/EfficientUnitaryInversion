@@ -1,0 +1,94 @@
+name: EUI N42 nine-quartic six-degree-eight partial ensemble
+on:
+  push:
+    branches: [main]
+    paths:
+      - "evidence/n42_period_two_eight_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_eight_quartic_six_degree8_all_quartics_arb.json"
+      - "discover_n42_period_two_eight_quartic_six_degree8_ensemble.py"
+      - "discover_n42_period_two_nine_quartic_six_degree8_ensemble.py"
+      - "verify_n42_period_two_six_quartic_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_nine_quartic_six_degree8_ensemble_arb.py"
+      - "verify_harmonic_coordinate_pricing.py"
+      - ".github/workflows/eui-n42-nine-quartic-six-degree8.yml"
+  pull_request:
+    paths:
+      - "evidence/n42_period_two_eight_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_eight_quartic_six_degree8_all_quartics_arb.json"
+      - "discover_n42_period_two_eight_quartic_six_degree8_ensemble.py"
+      - "discover_n42_period_two_nine_quartic_six_degree8_ensemble.py"
+      - "verify_n42_period_two_six_quartic_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_nine_quartic_six_degree8_ensemble_arb.py"
+      - "verify_harmonic_coordinate_pricing.py"
+      - ".github/workflows/eui-n42-nine-quartic-six-degree8.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-n42-nine-quartic-six-degree8
+  cancel-in-progress: true
+jobs:
+  discover-and-certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned discovery and Arb dependencies
+        run: python -m pip install "numpy==2.3.5" "scipy==1.17.0" "python-flint==0.9.0"
+      - name: Validate frozen warm start and full-quartic audit
+        run: |
+          python -m pip check
+          python -m json.tool evidence/n42_period_two_eight_quartic_six_degree8_atoms.json > /dev/null
+          python -m json.tool evidence/n42_period_two_eight_quartic_six_degree8_all_quartics_arb.json > /dev/null
+      - name: Compile discovery and Arb verifiers
+        run: |
+          python -m py_compile \
+            discover_n42_period_two_nine_quartic_ensemble.py \
+            discover_n42_period_two_eight_quartic_six_degree8_ensemble.py \
+            discover_n42_period_two_nine_quartic_six_degree8_ensemble.py \
+            verify_n42_period_two_six_quartic_ensemble_arb.py \
+            verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py \
+            verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py \
+            verify_n42_period_two_nine_quartic_six_degree8_ensemble_arb.py \
+            verify_harmonic_coordinate_pricing.py
+      - name: Reproduce deterministic 50,000-candidate ninth-orbit discovery
+        run: |
+          python discover_n42_period_two_nine_quartic_six_degree8_ensemble.py
+          git diff --exit-code -- \
+            evidence/n42_period_two_nine_quartic_six_degree8_atoms.json \
+            evidence/n42_period_two_nine_quartic_six_degree8_discovery.json
+      - name: Sync latest main before exact verification
+        run: git pull --rebase origin main
+      - name: Recheck exact harmonic-pricing identities
+        run: python verify_harmonic_coordinate_pricing.py
+      - name: Certify all 861 pair, 525 quartic, and six degree-eight harmonic coordinates
+        run: python verify_n42_period_two_nine_quartic_six_degree8_ensemble_arb.py
+      - name: Commit frozen support, discovery, and Arb certificate
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n42_period_two_nine_quartic_six_degree8_atoms.json
+          git add evidence/n42_period_two_nine_quartic_six_degree8_discovery.json
+          git add evidence/n42_period_two_nine_quartic_six_degree8_ensemble_arb.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify N42 nine-quartic six-degree-eight partial ensemble"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload discovery and exact-real certificates
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n42-nine-quartic-six-degree8-partial-ensemble
+          path: |
+            evidence/n42_period_two_nine_quartic_six_degree8_atoms.json
+            evidence/n42_period_two_nine_quartic_six_degree8_discovery.json
+            evidence/n42_period_two_nine_quartic_six_degree8_ensemble_arb.json
+          if-no-files-found: error
