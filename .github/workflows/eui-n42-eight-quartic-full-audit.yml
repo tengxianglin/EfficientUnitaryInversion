@@ -1,0 +1,90 @@
+name: EUI N42 eight-quartic full D42 quartic audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - "evidence/n42_period_two_eight_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_eight_quartic_six_degree8_discovery.json"
+      - "discover_n42_period_two_eight_quartic_six_degree8_ensemble.py"
+      - "discover_n42_period_two_nine_quartic_ensemble.py"
+      - "verify_n42_period_two_six_quartic_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_all_quartics_arb.py"
+      - "verify_harmonic_coordinate_pricing.py"
+      - ".github/workflows/eui-n42-eight-quartic-full-audit.yml"
+  pull_request:
+    paths:
+      - "evidence/n42_period_two_eight_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_eight_quartic_six_degree8_discovery.json"
+      - "discover_n42_period_two_eight_quartic_six_degree8_ensemble.py"
+      - "discover_n42_period_two_nine_quartic_ensemble.py"
+      - "verify_n42_period_two_six_quartic_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_all_quartics_arb.py"
+      - "verify_harmonic_coordinate_pricing.py"
+      - ".github/workflows/eui-n42-eight-quartic-full-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-n42-eight-quartic-full-audit
+  cancel-in-progress: true
+jobs:
+  full-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned discovery and Arb dependencies
+        run: python -m pip install "numpy==2.3.5" "scipy==1.17.0" "python-flint==0.9.0"
+      - name: Check environment and frozen inputs
+        run: |
+          python -m pip check
+          python -m json.tool evidence/n42_period_two_eight_quartic_six_degree8_atoms.json > /dev/null
+          python -m json.tool evidence/n42_period_two_eight_quartic_six_degree8_discovery.json > /dev/null
+          python -m py_compile \
+            discover_n42_period_two_eight_quartic_six_degree8_ensemble.py \
+            discover_n42_period_two_nine_quartic_ensemble.py \
+            verify_n42_period_two_six_quartic_ensemble_arb.py \
+            verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py \
+            verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py \
+            verify_n42_period_two_eight_quartic_six_degree8_all_quartics_arb.py \
+            verify_harmonic_coordinate_pricing.py
+      - name: Reproduce deterministic 50,000-candidate discovery
+        run: |
+          python discover_n42_period_two_eight_quartic_six_degree8_ensemble.py
+          git diff --exit-code -- \
+            evidence/n42_period_two_eight_quartic_six_degree8_atoms.json \
+            evidence/n42_period_two_eight_quartic_six_degree8_discovery.json
+      - name: Recheck exact harmonic-pricing identities
+        run: python verify_harmonic_coordinate_pricing.py
+      - name: Certify all 861 pair, 441 defining quartic, and six degree-eight harmonic coordinates
+        run: python verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py
+      - name: Audit all 1,440 quartic D42 orbits
+        run: python verify_n42_period_two_eight_quartic_six_degree8_all_quartics_arb.py
+      - name: Commit full quartic audit certificate
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n42_period_two_eight_quartic_six_degree8_all_quartics_arb.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify full quartic audit of N42 eight-orbit ensemble"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload exact-real ensemble and full quartic audit certificates
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n42-eight-quartic-full-audit
+          path: |
+            evidence/n42_period_two_eight_quartic_six_degree8_atoms.json
+            evidence/n42_period_two_eight_quartic_six_degree8_discovery.json
+            evidence/n42_period_two_eight_quartic_six_degree8_ensemble_arb.json
+            evidence/n42_period_two_eight_quartic_six_degree8_all_quartics_arb.json
+          if-no-files-found: error
