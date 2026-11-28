@@ -118,7 +118,28 @@ For every probability law \(q\) on the balanced slice,
 \left(\mathbb E_q W_{S,8}\right)^2.
 }
 \]
-This follows directly from Cauchy--Schwarz. It applies, in particular, to laws induced by physical cycle ensembles. It is a one-coordinate lower bound, not a global lower bound unless a nonzero expectation is established uniformly over the family.
+This follows directly from Cauchy--Schwarz. It applies, in particular, to laws induced by physical cycle ensembles.
+
+There is also a direct total-variation consequence. On a balanced label \(x\), every character \(\chi_L(x)\) has absolute value one, so the compact expression gives
+\[
+|W_{S,8}(x)|\le
+1+\frac{28\cdot5}{9889}
++\frac{70\cdot3}{899}
++\frac{28}{29}
++\frac1{9889}
+=\frac{21888}{9889}.
+\]
+Hence
+\[
+\boxed{
+\operatorname{TV}(q,u)
+\ge \frac{9889}{43776}
+\left|\mathbb E_q W_{S,8}\right|.
+}
+\]
+This is a program-label total-variation statement. It is not a Choi trace-distance or diamond-norm bound.
+
+Both inequalities are one-coordinate, candidate-specific bounds when evaluated on a particular ensemble; they become uniform family bounds only if a nonzero expectation is established uniformly over the family.
 
 ## Proof sketch
 
