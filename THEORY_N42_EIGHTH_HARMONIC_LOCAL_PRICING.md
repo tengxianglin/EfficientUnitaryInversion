@@ -186,6 +186,10 @@ The centered target mean follows by substituting the balanced-slice moments. The
 
 See `evidence/n42_eighth_harmonic_local_pricing_arb.json` for the generated intervals and hashes.
 
+## Relation to prior harmonic-analysis literature
+
+The harmonic decomposition of functions on fixed Hamming-weight slices, the down-operator characterization, and the associated Johnson-scheme representation theory are established tools; see Yuval Filmus and Elchanan Mossel, *Harmonicity and Invariance on Slices of the Boolean Cube*, CCC 2016, DOI [10.4230/LIPIcs.CCC.2016.16](https://doi.org/10.4230/LIPIcs.CCC.2016.16), and Filmus, Kindler, Mossel, and Wimmer, *Invariance Principle on the Slice*, DOI [10.1145/3186590](https://doi.org/10.1145/3186590). We do not claim the underlying slice-harmonic decomposition as new. The EUI-specific calculation is the resolvent/principal-minor reduction that prices one harmonic coordinate using only the even minors contained in a fixed set \(S\), followed by its exact N=42 specialization and physical-cycle evaluation.
+
 ## Scope limitations
 
 This result does not prove or disprove full physical convex-hull membership. A nonzero degree-eight coordinate for one candidate only certifies that candidate's discrepancy; it does not give a uniform separator over all couplings. Conversely, vanishing on the six probes would not imply a full degree-eight design. No Choi trace-distance or diamond-norm conclusion follows without a separate operational bridge.
