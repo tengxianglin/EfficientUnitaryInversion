@@ -170,6 +170,7 @@ def discover_seed(seed, warm_atoms, warm_features, target):
     matrix = np.vstack((selected_features.T, np.ones(47)))
     weights = np.linalg.solve(matrix, target)
     residual = float(np.max(np.abs(matrix @ weights - target)))
+    scaled_residual = float(np.max(np.abs(scaled_Aeq[:, support] @ weights - scaled_target)))
     if not np.all(weights > 0):
         raise RuntimeError(f"seed {seed} has a nonpositive re-solved weight")
 
@@ -185,6 +186,7 @@ def discover_seed(seed, warm_atoms, warm_features, target):
         "max_relative_dweight_dlog_parameter": sensitivity["max_relative_dweight_dlog_parameter"],
         "worst_parameter": sensitivity["worst_parameter"],
         "max_equality_residual": residual,
+        "max_scaled_equality_residual": scaled_residual,
     }
     return {
         "record": record,
@@ -275,7 +277,7 @@ def main():
             "support_size": 47,
             "minimum_weight": selected_record["minimum_weight"],
             "maximum_weight": selected_record["maximum_weight"],
-            "max_scaled_equality_residual": selected_record["max_equality_residual"],
+            "max_scaled_equality_residual": selected_record["max_scaled_equality_residual"],
             "moment_matrix_condition_number_2": selected_record["condition_number_2"],
             "moment_matrix_determinant_binary64": float(np.linalg.det(matrix)),
             "minimum_singular_value_binary64": selected_record["minimum_singular_value"],
@@ -314,7 +316,7 @@ def main():
         "support_size": len(atoms),
         "minimum_weight": selected_record["minimum_weight"],
         "maximum_weight": selected_record["maximum_weight"],
-        "max_scaled_equality_residual": selected_record["max_equality_residual"],
+        "max_scaled_equality_residual": selected_record["max_scaled_equality_residual"],
         "condition_number_2": selected_record["condition_number_2"],
         "max_abs_dweight_dlog_parameter": sensitivity["max_abs_dweight_dlog_parameter"],
         "max_relative_dweight_dlog_parameter": sensitivity["max_relative_dweight_dlog_parameter"],
