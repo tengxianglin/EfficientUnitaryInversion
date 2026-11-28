@@ -1,0 +1,123 @@
+{
+  "atom_input_sha256": "c85da1da12c91c3eac725128adf4983502c822327043e33cd325856f072ea919",
+  "candidate_count_per_seed": 50000,
+  "condition_number_2": 34822.24559928243,
+  "discovery_only": true,
+  "max_abs_dweight_dlog_parameter": 59.604851764755,
+  "max_relative_dweight_dlog_parameter": 34232.39303560993,
+  "max_scaled_equality_residual": 2.0816681711721685e-17,
+  "maximum_weight": 0.08158504100439147,
+  "minimum_weight": 0.00032227728400134565,
+  "schema": "eui_n42_period_two_ten_quartic_six_degree8_discovery_v1",
+  "screening_records": [
+    {
+      "condition_number_2": 37405.76480001761,
+      "max_abs_dweight_dlog_parameter": 107.94793710252742,
+      "max_equality_residual": 1.734723475976807e-17,
+      "max_relative_dweight_dlog_parameter": 137094.96303810758,
+      "max_scaled_equality_residual": 1.3877787807814457e-17,
+      "maximum_weight": 0.07751526494325127,
+      "minimum_singular_value": 0.00018509217141859485,
+      "minimum_weight": 0.00040658161165166393,
+      "seed": 2026112904,
+      "support_size": 47,
+      "worst_parameter": {
+        "atom_index": 8,
+        "parameter": "a"
+      }
+    },
+    {
+      "condition_number_2": 97866.44263057022,
+      "max_abs_dweight_dlog_parameter": 620.0026339776315,
+      "max_equality_residual": 1.734723475976807e-17,
+      "max_relative_dweight_dlog_parameter": 182833.82371984597,
+      "max_scaled_equality_residual": 2.0816681711721685e-17,
+      "maximum_weight": 0.07292326238389654,
+      "minimum_singular_value": 7.069196713321454e-05,
+      "minimum_weight": 0.0011451882617503084,
+      "seed": 2026112906,
+      "support_size": 47,
+      "worst_parameter": {
+        "atom_index": 17,
+        "parameter": "b"
+      }
+    },
+    {
+      "condition_number_2": 34822.24559928243,
+      "max_abs_dweight_dlog_parameter": 59.604851764755,
+      "max_equality_residual": 2.0816681711721685e-17,
+      "max_relative_dweight_dlog_parameter": 34232.39303560993,
+      "max_scaled_equality_residual": 2.0816681711721685e-17,
+      "maximum_weight": 0.08158504100439147,
+      "minimum_singular_value": 0.00019892193308662732,
+      "minimum_weight": 0.00032227728400134565,
+      "seed": 2026112915,
+      "support_size": 47,
+      "worst_parameter": {
+        "atom_index": 29,
+        "parameter": "a"
+      }
+    }
+  ],
+  "screening_seeds": [
+    2026112904,
+    2026112906,
+    2026112915
+  ],
+  "selected_seed": 2026112915,
+  "selected_weights": [
+    "0.017284048966308738",
+    "0.08158504100439147",
+    "0.06505970331555658",
+    "0.046201553716404366",
+    "0.027079567692100775",
+    "0.008854323523488056",
+    "0.020190415191580168",
+    "0.0008735391806178433",
+    "0.029529021595149797",
+    "0.07812833645434433",
+    "0.022062429863775237",
+    "0.014650803645767914",
+    "0.008768023858112237",
+    "0.010856764103365746",
+    "0.006778237394449652",
+    "0.02438768594779246",
+    "0.009361417402922243",
+    "0.021842748225893157",
+    "0.028859034315663258",
+    "0.03692308321475055",
+    "0.0017411827359761734",
+    "0.00032227728400134565",
+    "0.0014581293064487454",
+    "0.00801295286161477",
+    "0.03304857824147379",
+    "0.016034930609976975",
+    "0.007683238542435884",
+    "0.012043710761509223",
+    "0.014631009899245451",
+    "0.04555839357163369",
+    "0.06889891556610551",
+    "0.010679944745336059",
+    "0.007977233779144053",
+    "0.002325729117674324",
+    "0.02116934179795906",
+    "0.02214165903839139",
+    "0.03075983485047406",
+    "0.0015137111459475358",
+    "0.012519756770745759",
+    "0.004081967438314041",
+    "0.008371051164021141",
+    "0.008937799006569248",
+    "0.01886306618792132",
+    "0.05089433225124875",
+    "0.004371714428663093",
+    "0.019146593058109843",
+    "0.007537167226624092"
+  ],
+  "status": "reproduced_ten_quartic_six_degree8_discovery_support",
+  "support_size": 47,
+  "worst_parameter": {
+    "atom_index": 29,
+    "parameter": "a"
+  }
+}
