@@ -47,8 +47,8 @@ def reconstruct():
 
     quartics = [tuple(map(int, x)) for x in data["quartic_witnesses"]]
     probes = [tuple(map(int, x)) for x in data["degree8_harmonic_witnesses"]]
-    if len(quartics) != 10 or len({previous.canonical_d42(x) for x in quartics}) != 10:
-        raise AssertionError("expected ten distinct defining quartic D42 orbits")
+    if quartics != EXPECTED_QUARTICS or len({previous.canonical_d42(x) for x in quartics}) != 10:
+        raise AssertionError("the ten defining quartic D42 orbits changed")
     if probes != run80.PROBES or len(probes) != 6:
         raise AssertionError("the six degree-eight harmonic probes changed")
 
