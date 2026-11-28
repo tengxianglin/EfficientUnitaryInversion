@@ -91,10 +91,10 @@ Evidence:
 - Arb verifier: [verify_n42_eighth_harmonic_local_pricing_arb.py](verify_n42_eighth_harmonic_local_pricing_arb.py)
 - Machine certificate: [n42_eighth_harmonic_local_pricing_arb.json](evidence/n42_eighth_harmonic_local_pricing_arb.json)
 - Exact coefficient certificate: [n42_harmonic_coordinate_pricing_exact.json](evidence/n42_harmonic_coordinate_pricing_exact.json)
-- Workflow: [46169779666 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46169779666)
+- Final Arb workflow including the opposite-sign escape: [46170462357 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46170462357)
 - Exact regression workflow: [46169671090 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46169671090)
 
-The Arb workflow used Python 3.11 and pinned python-flint==0.9.0; compilation, exact-input hash checks, six-probe interval evaluation, deterministic evidence commit, and artifact upload passed.
+The Arb workflow used Python 3.11 and pinned python-flint==0.9.0; compilation, exact-input hash checks, six-probe interval evaluation, opposite-sign positive-cycle escape certification, deterministic evidence commit, and artifact upload passed.
 
 ## Literature boundary
 
@@ -102,7 +102,7 @@ The slice-harmonic decomposition and down-operator framework are established mat
 
 ## Repository and manuscript audit
 
-The repository was checked at main HEAD 64a3bb7175a025f77f7291dfcce5a3c72635d93c. Recent commits, open Issues #7/#5/#6/#3, relevant Issue #7 comments, theory notes, evidence, scripts, and workflows were reviewed. The recursive tree still contains no editable .tex, .bib, or standalone supplementary source; this run updates theory/evidence/audit material, not the formal manuscript.
+The core scientific evidence was checked at main HEAD 705c1a7bfc165ccef410137b2d44b780c1a3e53b; this audit was then updated in a follow-up commit. Recent commits, open Issues #7/#5/#6/#3, relevant Issue #7 comments, theory notes, evidence, scripts, and workflows were reviewed. The recursive tree still contains no editable .tex, .bib, or standalone supplementary source; this run updates theory/evidence/audit material, not the formal manuscript.
 
 ## Remaining blockers and next action
 
