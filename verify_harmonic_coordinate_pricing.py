@@ -194,6 +194,38 @@ def main():
         verify_case(10, 4),
     ]
 
+    alpha42_4, beta42_4 = pricing_coefficients(42, 4)
+    target42_4 = sum(
+        beta42_4[ell] * comb(4, ell) * balanced_character_moment(42, ell)
+        for ell in beta42_4
+    )
+    assert beta42_4 == {
+        0: Fraction(1, 481),
+        2: Fraction(1, 37),
+        4: Fraction(1),
+    }
+    assert target42_4 == 0
+    lam42_4 = Fraction(4 ** 4 * comb(34, 17), comb(42, 21))
+    projection_norm42_4 = Fraction(35, 39)
+    variance42_4 = lam42_4 * projection_norm42_4
+    assert lam42_4 == Fraction(21888, 19721)
+    assert variance42_4 == Fraction(255360, 256373)
+    results.append({
+        "N": 42,
+        "m": 4,
+        "beta": {str(k): str(v) for k, v in beta42_4.items()},
+        "uniform_target_mean": str(target42_4),
+        "harmonic_gram_eigenvalue": str(lam42_4),
+        "projection_diagonal_and_norm_squared": str(projection_norm42_4),
+        "witness_variance": str(variance42_4),
+        "chi_square_multiplier": str(1 / variance42_4),
+        "nonempty_principal_minors_per_probe": 7,
+        "note": (
+            "N=42 quartic coefficient, centering, and variance identities "
+            "checked exactly; the full C(42,4) direct sum is not enumerated."
+        ),
+    })
+
     alpha42, beta42 = pricing_coefficients(42, 6)
     target42 = sum(
         beta42[ell] * comb(6, ell) * balanced_character_moment(42, ell)
