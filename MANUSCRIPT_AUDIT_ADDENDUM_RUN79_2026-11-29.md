@@ -73,6 +73,8 @@ A separate exact-decimal positive period-two atom, \(a=39.15034445617456\), \(b=
 \[
 [-0.00370945655442113297501383470398643\pm4.14\times10^{-74}].
 \]
+The escape decimals were discovered, not proved, by a binary64 search: 250 log-uniform probes on \(10^{-2}\le a,b\le10^2\), followed by SciPy differential evolution on \((\log_{10}a,\log_{10}b)\in[-3,3]^2\) with seeds 20261129, 20261130, 20261201, 20261202, population factor 12, 50 iterations, tolerance \(10^{-8}\), and Nelder–Mead polishing. The discovery procedure is not part of the proof; the frozen decimals are independently certified by 256-bit Arb.
+
 The candidate law and this two-atom orbit can cancel the selected degree-eight coordinate with escape-orbit weight
 \[
 \lambda\in[0.07470347459272997647773746445660\pm5.66\times10^{-71}]\subset(0,1).
