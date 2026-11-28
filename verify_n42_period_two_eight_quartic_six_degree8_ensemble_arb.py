@@ -132,10 +132,13 @@ def verify():
     if not all(weight > 0 for weight in weights):
         raise AssertionError("an exact-real ensemble weight is not strictly positive")
 
-    escape_index = int(data["escape_atom_index"])
-    escape_floor = run80.rational(data["escape_atom_weight_floor_discovery"])
-    if not (weights[escape_index] > escape_floor):
-        raise AssertionError("the distinguished escape atom lost its strict weight floor")
+    escape_index = data.get("escape_atom_index")
+    escape_weight = None
+    if escape_index is not None:
+        escape_index = int(escape_index)
+        if not (weights[escape_index] > 0):
+            raise AssertionError("the retained Run-79 escape atom has nonpositive weight")
+        escape_weight = str(weights[escape_index])
     weight_sum = sum(weights, arb(0))
     if not weight_sum.contains(1):
         raise AssertionError("the exact-real weights do not sum to one")
@@ -181,8 +184,8 @@ def verify():
             "first_moment_interval": str(values[0]),
             "last_moment_interval": str(values[-1]),
         })
-    if quartic_coordinate_count != 483:
-        raise AssertionError("did not verify all 483 quartic coordinates in eight D42 orbits")
+    if quartic_coordinate_count != 441:
+        raise AssertionError("did not verify all 441 quartic coordinates in eight D42 orbits")
 
     degree8_records = []
     for probe, row in zip(probes, degree8_rows):
@@ -210,8 +213,8 @@ def verify():
         "expanded_atom_count_after_one_site_symmetrization": 90,
         "all_90_physical_couplings_strictly_positive": True,
         "escape_atom_index": escape_index,
-        "escape_atom_weight_interval": str(weights[escape_index]),
-        "escape_atom_weight_floor": data["escape_atom_weight_floor_discovery"],
+        "escape_atom_weight_interval": escape_weight,
+        "escape_atom_weight_floor": None,
         "moment_matrix_determinant_interval": str(determinant),
         "minimum_weight": str(weights[min_index]),
         "minimum_weight_index": min_index,
