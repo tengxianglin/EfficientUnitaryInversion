@@ -266,7 +266,7 @@ def main():
         Path(__file__).resolve().parent
         / "evidence/n42_harmonic_coordinate_pricing_exact.json"
     )
-    evidence_path.write_text(json.dumps(report, indent=2) + "\\n")
+    evidence_path.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 
 
