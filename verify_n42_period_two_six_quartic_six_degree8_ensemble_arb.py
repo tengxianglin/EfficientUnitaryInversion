@@ -239,15 +239,22 @@ def verify():
     if pair_count != comb(N, 2):
         raise AssertionError("did not verify all 861 pair coordinates")
 
-    # Verify every distinct translate of all six quartic representatives.
+    # Verify the full D42 orbit of each of the six quartic representatives.
     all_quartets = set()
-    quartic_count = 0
+    quartic_d42_count = 0
+    quartic_translation_count = 0
     orbit_records = []
+    quartic_canonical = [canonical_d42(I) for I in matched]
+    if len(set(quartic_canonical)) != 6:
+        raise AssertionError("the six quartic representatives are not distinct D42 orbits")
     for I in matched:
-        orbit = {
+        translation_orbit = {
             tuple(sorted((i + shift) % N for i in I))
             for shift in range(N)
         }
+        orbit = d42_orbit(I)
+        if not translation_orbit.issubset(orbit):
+            raise AssertionError("cyclic orbit is not contained in its D42 orbit")
         values = []
         for J in sorted(orbit):
             value = sum(
@@ -255,18 +262,23 @@ def verify():
                 for k in range(len(atoms))
             )
             if not (value - quartic_target).contains(0):
-                raise AssertionError(f"quartic translate {J} misses 1/533: {value}")
+                raise AssertionError(f"quartic D42 image {J} misses 1/533: {value}")
             values.append(value)
-            quartic_count += 1
+            quartic_d42_count += 1
+        quartic_translation_count += len(translation_orbit)
         all_quartets.update(orbit)
         orbit_records.append({
             "representative": list(I),
-            "distinct_translation_count": len(orbit),
+            "canonical_D42_representative": list(canonical_d42(I)),
+            "distinct_translation_count": len(translation_orbit),
+            "D42_orbit_size": len(orbit),
             "first_moment_interval": str(values[0]),
             "last_moment_interval": str(values[-1]),
         })
-    if quartic_count != len(all_quartets) or quartic_count != 231:
-        raise AssertionError("six quartic orbits do not cover exactly 231 coordinates")
+    if quartic_d42_count != len(all_quartets) or quartic_d42_count != 315:
+        raise AssertionError("six quartic D42-orbits do not cover exactly 315 coordinates")
+    if quartic_translation_count != 231:
+        raise AssertionError("the six cyclic quartic orbits do not cover 231 coordinates")
 
     # Each witness is a pure degree-eight harmonic coordinate, centered under
     # the balanced-slice target. The ensemble is D42-invariant, so one
@@ -324,7 +336,8 @@ def verify():
         "all_unordered_pair_coordinates_certified": pair_count,
         "quartic_target": "1/533",
         "matched_quartic_orbits": orbit_records,
-        "distinct_matched_quartic_coordinates": quartic_count,
+        "distinct_matched_quartic_translation_coordinates_checked": quartic_translation_count,
+        "distinct_matched_quartic_D42_coordinates_certified": quartic_d42_count,
         "degree8_harmonic_target_mean_exact": "0",
         "degree8_harmonic_orbits": degree8_records,
         "all_six_degree8_harmonic_orbits_certified": all(
@@ -349,7 +362,8 @@ def verify():
         "minimum_free_weight": result["minimum_free_weight"],
         "fixed_escape_weight": data["fixed_atom_weight"],
         "pair_coordinates": pair_count,
-        "quartic_coordinates": quartic_count,
+        "quartic_translation_coordinates": quartic_translation_count,
+        "quartic_D42_coordinates": quartic_d42_count,
         "degree8_orbits": degree8_records,
     }, indent=2), flush=True)
 
