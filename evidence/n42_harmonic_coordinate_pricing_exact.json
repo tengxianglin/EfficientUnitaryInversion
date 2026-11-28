@@ -146,6 +146,24 @@
       "witness_variance": "7938048/8026447",
       "chi_square_multiplier": "8026447/7938048",
       "note": "N=42 coefficient and target identities checked exactly; the full C(42,6) direct sum is not enumerated here."
+    },
+    {
+      "N": 42,
+      "m": 8,
+      "beta": {
+        "0": "1/9889",
+        "2": "5/9889",
+        "4": "3/899",
+        "6": "1/29",
+        "8": "1"
+      },
+      "uniform_target_mean": "0",
+      "harmonic_gram_eigenvalue": "740884480/585062907",
+      "projection_diagonal_and_norm_squared": "27/35",
+      "witness_variance": "190513152/195020969",
+      "chi_square_multiplier": "195020969/190513152",
+      "local_terms_including_constant": 128,
+      "note": "N=42 degree-eight coefficients, centering, Gram eigenvalue, projector norm, and variance checked exactly."
     }
   ]
 }
