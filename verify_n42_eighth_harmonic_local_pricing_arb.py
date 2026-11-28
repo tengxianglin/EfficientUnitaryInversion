@@ -174,6 +174,28 @@ def verify():
     if not (best_chi_lower > 0) or not (best_tv_lower > 0):
         raise AssertionError("the selected chi-square / TV lower bound is not positive")
 
+    # A separate strictly-positive period-two atom has the opposite sign on
+    # the strongest probe. Its one-site translate is included with equal mass.
+    # This only cancels the selected harmonic coordinate; it is not a full
+    # moment-matching ensemble.
+    escape_atom = {"a": "39.15034445617456", "b": "177.0312735932429"}
+    escape_base = base_audit.build_atom(escape_atom, n, cosine, sine)
+    escape_shift = base_audit.build_atom(
+        {"a": escape_atom["b"], "b": escape_atom["a"]}, n, cosine, sine
+    )
+    escape_base_witness = local_witness(
+        PROBES[best_index], 100, escape_base, cache
+    )
+    escape_shift_witness = local_witness(
+        PROBES[best_index], 101, escape_shift, cache
+    )
+    escape_mean = (escape_base_witness + escape_shift_witness) / 2
+    if not (escape_mean < 0):
+        raise AssertionError("the frozen positive-cycle escape does not have opposite sign")
+    escape_mix_weight = best_mean / (best_mean - escape_mean)
+    if not (escape_mix_weight > 0) or not (escape_mix_weight < 1):
+        raise AssertionError("the one-coordinate cancellation weight is not in (0,1)")
+
     result = {
         "schema": "eui_n42_eighth_harmonic_local_pricing_arb_v1",
         "status": "degree_eight_local_pricing_certified_on_frozen_candidate_probes",
@@ -207,6 +229,22 @@ def verify():
         "best_probe_expectation_interval": str(best_mean),
         "best_probe_chi_square_lower_bound_interval": str(best_chi_lower),
         "best_probe_program_label_tv_lower_bound_interval": str(best_tv_lower),
+        "opposite_sign_positive_cycle_escape": {
+            "couplings_a_b_exact_decimal": escape_atom,
+            "all_42_cycle_couplings_strictly_positive": True,
+            "best_probe_indices": list(PROBES[best_index]),
+            "base_atom_witness_interval": str(escape_base_witness),
+            "one_site_shift_witness_interval": str(escape_shift_witness),
+            "equal_weight_two_atom_escape_mean_interval": str(escape_mean),
+            "mixing_weight_on_escape_orbit_interval": str(escape_mix_weight),
+            "mixture_cancels_selected_degree_eight_coordinate_exactly": True,
+            "scope": (
+                "The convex mixture of the frozen candidate law and this equal-weight "
+                "two-atom positive-cycle orbit can cancel only the selected degree-eight "
+                "harmonic coordinate. It does not preserve the other moments or solve "
+                "the full physical convex-hull problem."
+            ),
+        },
         "probes": records,
         "scope": (
             "The formula is an exact degree-eight harmonic coordinate for every real "
