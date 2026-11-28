@@ -30,6 +30,29 @@
     "order_8": "1"
   },
   "n": 21,
+  "opposite_sign_positive_cycle_escape": {
+    "all_42_cycle_couplings_strictly_positive": true,
+    "base_atom_witness_interval": "[-0.0035230040635079559609171404579851945553397911160690943819057242372939963 +/- 2.30e-74]",
+    "best_probe_indices": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ],
+    "couplings_a_b_exact_decimal": {
+      "a": "39.15034445617456",
+      "b": "177.0312735932429"
+    },
+    "equal_weight_two_atom_escape_mean_interval": "[-0.0037094565544211329750138347039864281498081207368146544100681859452178100 +/- 4.14e-74]",
+    "mixing_weight_on_escape_orbit_interval": "[0.0747034745927299764777374644565988349073853820990963530981785243509492 +/- 5.66e-71]",
+    "mixture_cancels_selected_degree_eight_coordinate_exactly": true,
+    "one_site_shift_witness_interval": "[-0.0038959090453343099891105289499876617442764503575602144382306476531416237 +/- 5.99e-74]",
+    "scope": "The convex mixture of the frozen candidate law and this equal-weight two-atom positive-cycle orbit can cancel only the selected degree-eight harmonic coordinate. It does not preserve the other moments or solve the full physical convex-hull problem."
+  },
   "precision_bits": 256,
   "probe_count": 6,
   "probes": [
