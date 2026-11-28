@@ -26,6 +26,12 @@ EXPECTED_QUARTICS = nine.EXPECTED_QUARTICS + [NEW_QUARTIC]
 def verify():
     raw = INPUT.read_bytes()
     data = json.loads(raw)
+    discovery_path = ROOT / "evidence/n42_period_two_ten_quartic_six_degree8_discovery.json"
+    discovery = json.loads(discovery_path.read_text())
+    if discovery["atom_input_sha256"] != hashlib.sha256(raw).hexdigest():
+        raise AssertionError("discovery record does not bind the frozen atom input")
+    if discovery["selected_seed"] != 2026112915 or discovery["support_size"] != 47:
+        raise AssertionError("unexpected conditioning-screen discovery record")
     ctx.prec = int(data["precision_bits"])
     if ctx.prec != 512:
         raise AssertionError(f"expected 512-bit Arb precision, got {ctx.prec}")
