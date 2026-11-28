@@ -21,10 +21,25 @@ Q(c)=e^{A(c)}D.
 \]
 Bipartiteness gives \(DAD=-A\), hence
 \[
-Q(c)^T=Q(c),\qquad Q(c)^2=I,
-\qquad \operatorname{spec}(Q)=\{+1^{(21)},-1^{(21)}\}.
+Q(c)^T=Q(c),\qquad Q(c)^2=I.
 \]
-Therefore
+To establish the signature, reorder the basis by the two sublattices and write
+\[
+A=\begin{pmatrix}0&B\\-B^T&0\end{pmatrix},\qquad
+D=\begin{pmatrix}I_{21}&0\\0&-I_{21}\end{pmatrix},
+\]
+where \(B\) is square. The diagonal blocks of \(e^A\) are
+\(\cos\sqrt{BB^T}\) and \(\cos\sqrt{B^TB}\). Since \(BB^T\) and \(B^TB\) have the same eigenvalues,
+\[
+\operatorname{tr}Q
+=\operatorname{tr}\cos\sqrt{BB^T}
+-\operatorname{tr}\cos\sqrt{B^TB}=0.
+\]
+A symmetric involution has only eigenvalues \(\pm1\); trace zero therefore gives exactly 21 of each sign:
+\[
+\operatorname{spec}(Q)=\{+1^{(21)},-1^{(21)}\}.
+\]
+Consequently
 \[
 \det(I+zQ)=(1-z^2)^{21}.
 \]
