@@ -101,3 +101,20 @@ The negative-holonomy sector remains essential in any full-family search. The pr
 - Certificate: \`evidence/n42_mixed_holonomy_60_seed_dual_arb.json\`.
 - Workflow: \`.github/workflows/eui-n42-mixed-holonomy-60-seed-dual.yml\`.
 - Precision: 128-bit Arb; all coupling inputs and dual coefficients are exact rationals.
+
+
+## Continuous-family pricing of the finite-pool dual
+
+The rational dual above is deliberately only a finite-pool certificate. A deterministic binary64 search over 240 samples per holonomy sector found a point in each continuous sector with a negative dual score. The exact-decimal coupling vectors are frozen in \`evidence/n42_mixed_holonomy_dual_escape_witnesses.json\`.
+
+The independent Arb verifier reconstructs each \(Q(c)\) from its exact decimal couplings and certifies
+\[
+z\cdot(\Phi(c_+)-t)<-\frac1{1000},
+\qquad
+z\cdot(\Phi(c_-)-t)<-\frac1{1000},
+\]
+where \(c_+\) has all couplings positive and \(c_-\) has the canonical final negative seam. Both witnesses are primitive-period-42 coupling vectors.
+
+Thus the finite-pool dual is explicitly **not** a global separator on either holonomy sector. This is useful negative evidence: any attempted global converse must price new continuous points, not just the 60 frozen columns. The two witnesses do not prove target feasibility; they only invalidate this particular dual as a full-family separator.
+
+The exact interval scores are recorded in the updated machine certificate \`evidence/n42_mixed_holonomy_60_seed_dual_arb.json\`. The workflow reconstructs the 60 finite-pool columns and both continuous witnesses at 128-bit Arb precision.
