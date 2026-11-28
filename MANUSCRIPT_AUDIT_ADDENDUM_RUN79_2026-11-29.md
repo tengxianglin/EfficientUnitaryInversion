@@ -93,7 +93,7 @@ Evidence:
 - Arb verifier: [verify_n42_eighth_harmonic_local_pricing_arb.py](verify_n42_eighth_harmonic_local_pricing_arb.py)
 - Machine certificate: [n42_eighth_harmonic_local_pricing_arb.json](evidence/n42_eighth_harmonic_local_pricing_arb.json)
 - Exact coefficient certificate: [n42_harmonic_coordinate_pricing_exact.json](evidence/n42_harmonic_coordinate_pricing_exact.json)
-- Final Arb workflow including the opposite-sign escape: [46170462357 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46170462357)
+- Final Arb workflow including the opposite-sign escape: [46170701010 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46170701010)
 - Exact regression workflow: [46169671090 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46169671090)
 
 The Arb workflow used Python 3.11 and pinned python-flint==0.9.0; compilation, exact-input hash checks, six-probe interval evaluation, opposite-sign positive-cycle escape certification, deterministic evidence commit, and artifact upload passed.
