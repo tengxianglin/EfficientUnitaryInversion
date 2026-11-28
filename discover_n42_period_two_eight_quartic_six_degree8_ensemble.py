@@ -14,7 +14,7 @@ import numpy as np
 import scipy
 from scipy.optimize import linprog
 
-import discover_n42_period_two_six_quartic_six_degree8_ensemble as base
+import discover_n42_period_two_nine_quartic_ensemble as base
 
 ROOT = Path(__file__).resolve().parent
 WARM_INPUT = ROOT / "evidence/n42_period_two_six_quartic_six_degree8_atoms.json"
