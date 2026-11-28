@@ -327,3 +327,77 @@ centering, and local-minor identity using rational arithmetic for small
 balanced involutions. The N=42 Arb verifier compares the 32-minor pricing
 formula against the Run 70 full-projection coordinate formula on frozen
 candidate probes.
+
+
+## Degree-four specialization at N=42: a seven-minor quartic pricing oracle
+
+The general even-order formula above has a particularly useful degree-four
+specialization. It gives a compact way to price any one of the 1,440 quartic
+D42-orbit coordinates on an arbitrary physical atom, without constructing
+the full 111,930-coordinate quartic vector.
+
+Fix a four-set S and let a^(S,4)=P_4 e_S. The projection coefficients are
+[
+a^{(S,4)}_J
+=rac{35}{39},
+rac{(-1)^{4-|J\cap S|}}{inom{38}{4-|J\cap S|}}.
+]
+The exact Newton/principal-minor coefficients obtained from the general
+generating-function formula are
+[
+(eta_0,eta_2,eta_4)
+=left(rac1{481},rac1{37},1ight).
+]
+Consequently, for every real 42-cycle coupling vector,
+[
+oxed{
+W_{S,4}(Q)
+=det Q_{S,S}
++rac1{37}sum_{substack{K\subset S\|K|=2}}det Q_{K,K}
++rac1{481}
+=sum_{|J|=4}a^{(S,4)}_Jdet Q_{J,J}.
+}
+]
+This requires only seven nonempty principal minors (one quartic and six
+pairs), plus the constant term. Its balanced-slice mean is exactly zero:
+[
+mu_4+rac6{37}mu_2+rac1{481}
+=rac1{533}-rac6{37\cdot41}+rac1{481}=0.
+]
+
+The degree-four Gram eigenvalue and projector diagonal are
+[
+lambda_4
+=4^4rac{inom{34}{17}}{inom{42}{21}}
+=rac{21888}{19721},
+qquad
+|P_4e_S|^2=rac{35}{39}.
+]
+Thus
+[
+mathbb E_u W_{S,4}^2
+=lambda_4rac{35}{39}
+=rac{255360}{256373},
+]
+and every induced balanced-slice law q obeys
+[
+oxed{
+chi^2(q\Vert u)
+gerac{256373}{255360}
+left(mathbb E_q W_{S,4}ight)^2.
+}
+]
+
+If the ensemble already matches all 861 pair moments, then its pair residuals
+vanish and (mathbb E_q W_{S,4}) is exactly the raw quartic residual at S.
+For a general ensemble, W is the lower-degree-corrected quartic harmonic
+coordinate. The formula is therefore useful both for selecting large
+quartic-harmonic probes and for evaluating them on new continuous physical
+atoms with only seven determinants.
+
+This is a specialization of the general balanced-slice harmonic projection
+proved above, not a claim of a new general harmonic-decomposition theorem.
+It is a candidate-independent pricing identity for the N=42 cycle family.
+A sign at one S is not a global separator: different atoms can cancel it,
+and no full-family feasibility or infeasibility conclusion follows from one
+coordinate. No Choi or diamond-distance claim is made.
