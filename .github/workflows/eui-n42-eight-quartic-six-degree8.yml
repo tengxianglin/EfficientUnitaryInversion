@@ -61,7 +61,7 @@ jobs:
         run: python discover_n42_period_two_eight_quartic_six_degree8_ensemble.py
       - name: Recheck exact harmonic-pricing identities
         run: python verify_harmonic_coordinate_pricing.py
-      - name: Certify all 861 pair, 483 quartic, and six degree-eight harmonic coordinates
+      - name: Certify all 861 pair, 441 quartic, and six degree-eight harmonic coordinates
         run: python verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py
       - name: Commit frozen support, discovery, and Arb certificate
         if: github.event_name == 'push'
