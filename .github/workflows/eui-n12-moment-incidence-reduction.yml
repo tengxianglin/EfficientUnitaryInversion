@@ -1,0 +1,29 @@
+name: EUI N12 exact moment-incidence reduction
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "THEORY_N12_DIHEDRAL_MOMENT_INCIDENCE_REDUCTION.md"
+      - "verify_n12_moment_incidence_reduction.py"
+      - "evidence/n12_moment_incidence_reduction.json"
+      - ".github/workflows/eui-n12-moment-incidence-reduction.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-incidence-reduction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile exact verifier
+        run: python -m py_compile verify_n12_moment_incidence_reduction.py
+      - name: Recompute exact incidence ranks and certificates
+        run: python verify_n12_moment_incidence_reduction.py
+      - name: Require byte-for-byte evidence reproducibility
+        run: git diff --exit-code -- evidence/n12_moment_incidence_reduction.json
