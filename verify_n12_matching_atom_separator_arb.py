@@ -59,6 +59,10 @@ def main():
             check_zero(q[i, j] - q[j, i], "Q symmetry")
             check_zero(involution[i, j] - (1 if i == j else 0), "Q^2-I")
 
+    # Two certified nonzero entries in one row prove this is not monomial.
+    if rotation[0, 0].contains(0) or rotation[0, 1].contains(0):
+        raise AssertionError("expected two nonzero entries in row 0")
+
     det_rotation = rotation.det()
     if not det_rotation.contains(1):
         raise AssertionError(f"det(R) does not enclose one: {det_rotation}")
