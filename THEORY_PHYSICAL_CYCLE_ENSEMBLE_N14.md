@@ -183,3 +183,19 @@ The successful 512-bit workflow is [46266713760](https://github.com/tengxianglin
 **Proved:** complete N=14 balanced-slice even-principal-minor convex-hull membership for the real nearest-neighbour cycle-exponential family, with 85 strictly positive base coupling vectors and strictly positive exact-real weights.
 
 **Not implied:** N=42 convex-hull membership, a construction for all even N, minimality of the 85-atom support, or a Choi trace-distance / channel diamond-distance bound. The result concerns the complete even-principal-minor (equivalently, the associated program-mass) moment hierarchy under the stated physical family.
+
+
+## Geometric corollary — the target is an interior point of the N=14 physical moment body
+
+Let \(x_a\in\mathbb R^{84}\) be the selected D14-invariant feature vector of base atom a. The augmented matrix
+\[
+M=\begin{pmatrix}
+1&\cdots&1\\
+x_1&\cdots&x_{85}
+\end{pmatrix}
+\]
+has determinant certified to be nonzero. Therefore the 85 feature points are affinely independent and span an 84-dimensional simplex.
+
+The exact-real barycentric coordinates of the balanced-slice target are the 85 certified weights, all strictly positive. Hence the target lies in the **relative interior** of this simplex. Since the simplex is contained in the D14-symmetrized physical moment body, the latter has affine dimension exactly 84 and the target is an interior point relative to the full allowed D14-invariant coordinate space.
+
+This is stronger than bare convex-hull membership: sufficiently small perturbations of the 84 selected target coordinates remain physically feasible. The present certificate establishes existence of such a neighborhood but does not report an explicit numerical radius.
