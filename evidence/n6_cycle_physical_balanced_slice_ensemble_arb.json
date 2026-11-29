@@ -1,0 +1,67 @@
+{
+  "base_couplings": [
+    "0",
+    "x*/2",
+    "y*/2",
+    "y*/2",
+    "x*/2",
+    "0"
+  ],
+  "equation_values_at_center": [
+    "[-1.3435161069072470980000516979478299534114728059796479103101e-17 +/- 3.10e-76]",
+    "[-5.47351165311359893249355719021346513168446097668595510932695e-17 +/- 7.90e-77]"
+  ],
+  "interval_backend": "python-flint 0.8.0 / Arb",
+  "jacobian_interval": [
+    [
+      "[0.51125961 +/- 1.20e-9]",
+      "[-0.047107844 +/- 4.98e-10]"
+    ],
+    [
+      "[0.351797049 +/- 3.09e-10]",
+      "[-0.193643809 +/- 2.42e-10]"
+    ]
+  ],
+  "krawczyk_image": [
+    "[-1.734255961719231000 +/- 5.59e-19]",
+    "[0.862550007372613718 +/- 7.77e-19]"
+  ],
+  "krawczyk_preconditioner_determinant_exact": "-60657632260341598068370615628300048604577/5000000000000000000000000000000000000000",
+  "krawczyk_preconditioner_exact": [
+    [
+      "14682468684231620869/6250000000000000000",
+      "-57149005647406520309/100000000000000000000"
+    ],
+    [
+      "213391760184084824891/50000000000000000000",
+      "-620235948863735738023/100000000000000000000"
+    ]
+  ],
+  "matched_even_orders": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "matched_pair_orbit_targets": {
+    "distance_1": "1/5",
+    "distance_2": "-1/5",
+    "distance_3": "1/5"
+  },
+  "precision_bits": 256,
+  "root_box": {
+    "radius_exact": "1/10000000000",
+    "x_center_exact": "-1734255961719231/1000000000000000",
+    "x_interval": "[-1.734255962 +/- 3.81e-10]",
+    "y_center_exact": "431275003686307/500000000000000",
+    "y_interval": "[0.862550007 +/- 4.73e-10]"
+  },
+  "schema": "eui_n6_exact_physical_balanced_slice_ensemble_arb_v1",
+  "scope": "Exact complete even-principal-minor physical ensemble for N=6 only; no N=42 or Choi/diamond conclusion.",
+  "status": "certified_exact_all_even_principal_minor_match",
+  "strict_inclusion": true,
+  "translated_atoms": 6,
+  "unique_root_certified": true,
+  "weight_exact_per_atom": "1/6",
+  "weights_strictly_positive": true
+}
