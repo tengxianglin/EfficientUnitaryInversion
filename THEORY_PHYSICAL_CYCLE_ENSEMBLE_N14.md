@@ -62,7 +62,7 @@ Q^T=Q,\qquad Q^2=I,\qquad
 \]
 The last two identities follow because Q is orthogonally conjugate to D, which has seven eigenvalues of each sign.
 
-Let D14 act by cycle rotations and reflections. Conjugating a cycle generator by a dihedral permutation gives another legal real cycle generator (a reflection can reverse the orientation convention and hence the coupling signs). The physical domain in Issue #7 allows unrestricted real couplings. Thus D14 symmetrization remains inside the physical family. For even-order principal minors, the possible global sign change under a bipartition-swapping reflection has no effect.
+Let D14 act by cycle rotations and reflections. A raw reflection reverses every oriented edge and sends a positive coupling vector to the negative of a permuted vector. This is a legal real-coupling atom, so raw D14 symmetrization remains inside the full real family. The gauge identity below strengthens this: the negative reflected vector can be replaced by its global negative, a strictly positive permutation, without changing any principal minor.
 
 For any even cycle, the bipartition gauge gives Q(-c)=D Q(c) D, so every principal minor is unchanged by c to -c. A raw reflection sends a positive coupling vector to the negative of a permuted vector; replacing it by its global negative gives a strictly positive permutation with identical even-minor features. Hence all 2,380 labelled atoms in the D14 symmetrization can be represented with strictly positive couplings. The raw signed reflection action does not itself preserve positivity; the gauge is essential.\n\nFor each base atom a, average its feature vector over the 28 D14 images. The resulting measure is
 \[
