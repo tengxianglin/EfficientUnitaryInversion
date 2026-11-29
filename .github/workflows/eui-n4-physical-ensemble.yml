@@ -1,0 +1,31 @@
+name: EUI exact N=4 physical balanced-slice ensemble
+on:
+  push:
+    paths:
+      - "THEORY_N4_EXACT_PHYSICAL_CYCLE_ENSEMBLE.md"
+      - "verify_n4_cycle_physical_balanced_slice_ensemble.py"
+      - "evidence/n4_cycle_physical_balanced_slice_ensemble.json"
+      - "MANUSCRIPT_AUDIT_ADDENDUM_RUN89_2026-11-29.md"
+      - ".github/workflows/eui-n4-physical-ensemble.yml"
+  pull_request:
+    paths:
+      - "THEORY_N4_EXACT_PHYSICAL_CYCLE_ENSEMBLE.md"
+      - "verify_n4_cycle_physical_balanced_slice_ensemble.py"
+      - "evidence/n4_cycle_physical_balanced_slice_ensemble.json"
+      - "MANUSCRIPT_AUDIT_ADDENDUM_RUN89_2026-11-29.md"
+      - ".github/workflows/eui-n4-physical-ensemble.yml"
+  workflow_dispatch:
+jobs:
+  exact-n4-ensemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and run exact rational verifier
+        run: |
+          python -m py_compile verify_n4_cycle_physical_balanced_slice_ensemble.py
+          python verify_n4_cycle_physical_balanced_slice_ensemble.py
+      - name: Require committed evidence to be reproducible
+        run: git diff --exit-code -- evidence/n4_cycle_physical_balanced_slice_ensemble.json
