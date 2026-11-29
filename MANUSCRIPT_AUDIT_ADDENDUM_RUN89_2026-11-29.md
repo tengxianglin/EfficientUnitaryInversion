@@ -37,4 +37,6 @@ Proved: exact complete even-principal-minor physical ensemble for N=4.
 
 Not proved: physical convex-hull membership or non-membership for N=6, N=8, or N=42; no operational Choi/diamond statement follows.
 
-Next highest-value action: determine whether the N=4 construction extends to N=6. First test the translated single-edge-rotation ansatz exactly; if its boundary-count dependence is too restrictive, use a small exact semialgebraic or symmetry-reduced moment search over the full six-cycle family.
+Exact N=6 sub-result: the uniformly translated single-edge ansatz with a common cosine x cannot work. For a pair I, its averaged minor is 1-|∂I|(1-x)/6. Distances 2 and 3 both have |∂I|=4, so the ansatz predicts the same value for both, whereas the target is -1/5 at distance 2 and +1/5 at distance 3. This excludes only the common-angle single-edge ansatz.
+
+Next highest-value action: search a richer six-cycle family, beginning with reflection-symmetric path-supported atoms or mixtures of two or more edge-rotation orbits.
