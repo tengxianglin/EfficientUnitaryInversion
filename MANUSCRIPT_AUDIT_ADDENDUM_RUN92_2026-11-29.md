@@ -44,7 +44,7 @@ The N=42 Burnside audit reports 3,204,236,778 residual D42 orbit coordinates aft
 ## Verification status
 
 - Local floating discovery: 30,000-candidate LP infeasible; continuous pricing found a strict negative escape (discovery only).
-- Exact N=14 Arb verification: delegated to the new pinned GitHub Actions workflow; report its actual result, not an anticipated result.
+- Exact N=14 Arb verification: GitHub Actions run [46259415666](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46259415666) completed **successfully** at 512 bits. The target functional interval is strictly negative (center about -0.02432790749937); the physical escape interval is strictly negative (center about -0.97917254624048); `det(R)` encloses 1; and row-0 entries 0 and 1 are both certified nonzero.
 - N=12 exact positive ensemble: existing workflow 46255135184 is verified successful.
 - N=42 dimension audit: formula and displayed counts independently recomputed in Python; sum is 3,204,236,778.
 
