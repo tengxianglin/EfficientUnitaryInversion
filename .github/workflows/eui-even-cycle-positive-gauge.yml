@@ -1,0 +1,46 @@
+name: EUI exact positive-gauge symmetrization for even cycles
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verify_even_cycle_positive_gauge_symmetrization.py"
+      - ".github/workflows/eui-even-cycle-positive-gauge.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-even-cycle-positive-gauge
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and run exact integer symmetry verifier
+        run: |
+          python -m py_compile verify_even_cycle_positive_gauge_symmetrization.py
+          python verify_even_cycle_positive_gauge_symmetrization.py
+      - name: Check whitespace and freeze evidence
+        run: |
+          git diff --check
+          sha256sum evidence/even_cycle_positive_gauge_symmetrization.json
+      - name: Commit machine-readable exact checks
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/even_cycle_positive_gauge_symmetrization.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Verify positive gauge symmetry for all even cycles"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload exact symmetry evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-even-cycle-positive-gauge-symmetrization
+          path: evidence/even_cycle_positive_gauge_symmetrization.json
+          if-no-files-found: error
