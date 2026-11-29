@@ -494,10 +494,8 @@
   ],
   "coupling_interpretation": "Every decimal string is an exact rational number, not a binary floating-point approximation.",
   "discovery": {
-    "binary64_maximum_absolute_residual": "1.5543122344752192e-14",
     "candidate_count": 9000,
     "method": "Deterministic SciPy HiGHS feasibility discovery on D12-orbit-averaged 34-coordinate (5 pair, 17 quartic, 12 sixth-order) features.",
-    "minimum_binary64_weight": "0.00030217919540483133",
     "numpy_version": "2.3.5",
     "scipy_version": "1.17.0",
     "seed": 20261129,
