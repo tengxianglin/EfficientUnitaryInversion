@@ -105,3 +105,55 @@ Evidence commit for the 12-orbit support and certificates: `f3bffde1c54d2b79fc24
 The result is a strictly-positive exact-real **partial** ensemble, not a complete quartic design. It does not establish full even-moment feasibility, exclude another period-two support, or provide a global separator for the real cycle family. It also gives no Choi/diamond guarantee.
 
 The next orbit to impose is (I_{13}=(0,3,8,30)). The Run-86 same-support theorem shows why the next support must contain at least one new translation-paired atom orbit. Start from the frozen 49-atom support, generate new columns, and independently certify any new candidate before interpreting its full quartic audit.
+
+
+## E. Optimal fourth-order harmonic certificate for the Run-86 measure
+
+Because all 861 pair moments match exactly, the complete quartic residual vector lies in the balanced-slice fourth harmonic subspace \(\ker D_4\). The exact balanced-slice quartic Gram eigenvalue is
+\[
+\lambda_4=\frac{21888}{19721}.
+\]
+The verifier recomputed all 1,440 quartic orbit residuals, checked all 11,480 fourth-to-third down relations, and evaluated the orbit-size-weighted residual norm. It certifies
+\[
+\|\delta_4\|_2^2
+\in[0.0826285897322392235289827237597407220\ldots
+\pm7.47\times10^{-127}],
+\]
+hence the optimal Cauchy--Schwarz lower bound obtainable from all fourth-order characters:
+\[
+\boxed{
+\chi^2(q\Vert u)\ge
+[0.0744480271431601666308053862968679998\ldots
+\pm7.65\times10^{-127}].
+}
+\]
+This is the optimal quartic-only bound, not the full chi-square and not a global physical-family obstruction.
+
+The largest residual witness is \(I=(0,2,20,24)\), orbit size 42:
+\[
+\delta_I\in[0.00562109134685548618619613891934967910\ldots
+\pm5.00\times10^{-129}].
+\]
+Since the corresponding character is bounded by one in absolute value, it gives a candidate-specific complement-folded program-label bound
+\[
+\operatorname{TV}(q,u)\ge
+[0.00281054567342774309309806945967483955\ldots
+\pm2.51\times10^{-129}].
+\]
+The associated Plucker frame-potential lower bound is
+\[
+[7.98463396944082924826708002036577135\ldots
+\pm3.95\times10^{-138}].
+\]
+
+This TV statement concerns the program-label distribution only. No Choi trace-distance or diamond-distance guarantee follows.
+
+Evidence:
+- [Optimal quartic theory note](THEORY_N42_RUN86_OPTIMAL_QUARTIC_HARMONIC_BOUND.md)
+- [Arb verifier](verify_n42_run86_optimal_quartic_chi_square_arb.py)
+- [Machine certificate](evidence/n42_run86_optimal_quartic_chi_square_arb.json)
+- [Workflow 46207861543 — SUCCESS](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46207861543)
+
+## Updated next action
+
+The next quartic orbit remains \(I_{13}=(0,3,8,30)\). However, the more important strategic next step is to use the complete quartic residual vector and its harmonic decomposition for a batch/column-generation step, rather than continue treating each orbit as an isolated scalar constraint. The 12-orbit support remains partial; the full physical convex-hull question is open.
