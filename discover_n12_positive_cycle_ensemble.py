@@ -46,8 +46,8 @@ def dihedral_orbit(subset):
 
 
 ORBITS = [
-    [np.asarray(dihedral_orbit(rep), dtype=np.int64)
-     for rep in PAIR_REPS + QUARTIC_REPS + SIXTH_REPS]
+    np.asarray(dihedral_orbit(rep), dtype=np.int64)
+    for rep in PAIR_REPS + QUARTIC_REPS + SIXTH_REPS
 ]
 
 
