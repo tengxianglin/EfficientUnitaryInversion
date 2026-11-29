@@ -1,0 +1,120 @@
+{
+  "all_256_features_recomputed_with_arb": true,
+  "all_couplings_strictly_positive": true,
+  "coordinate_certificate_sha256": "3c8f8b61e4b1516dc308d6ee60722f0988c54b0fdaed519e8fcf0df590c66014",
+  "couplings_exact": [
+    "1571248346201/1000000000000",
+    "4933485771/200000000000",
+    "49074416437/7812500000",
+    "4539952577/500000000000",
+    "1282791833/500000000000",
+    "1569386356203/1000000000000",
+    "1/10000",
+    "70725158611/1000000000000",
+    "1178199116003/250000000000",
+    "81519073581/1000000000000",
+    "1/10000",
+    "99536601/50000000000",
+    "197725227/100000000000",
+    "785155305679/500000000000",
+    "6689759201/1000000000000",
+    "10713168593/1000000000000"
+  ],
+  "det_Q_interval": "[1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 3.03e-152]",
+  "det_R_interval": "[1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 3.03e-152]",
+  "discovery_diagnostics": {
+    "added_certified_atoms": 3,
+    "best_atom_score_binary64": 3.312246162836038,
+    "best_atom_source": "lbfgsb",
+    "best_random_pricing_score_binary64": 0.836379734469691,
+    "family": "full 16-dimensional strictly-positive cycle couplings",
+    "gradient_check_relative_defect": 4.5704634521470666e-10,
+    "initial_pool_max_dual_score_binary64": 5.5577653590432874e-11,
+    "initial_pool_seed": 2026113001,
+    "initial_pool_size": 10000,
+    "numpy_version": "2.3.5",
+    "optimizer_runs": [
+      {
+        "function_evaluations": 42,
+        "iterations": 35,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "score_binary64": 3.310630510841186,
+        "start_index": 0,
+        "success": false
+      },
+      {
+        "function_evaluations": 42,
+        "iterations": 35,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "score_binary64": 3.3122461628360913,
+        "start_index": 1,
+        "success": false
+      },
+      {
+        "function_evaluations": 41,
+        "iterations": 35,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "score_binary64": 3.2403451557859118,
+        "start_index": 2,
+        "success": false
+      },
+      {
+        "function_evaluations": 43,
+        "iterations": 35,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "score_binary64": 0.9034549003870647,
+        "start_index": 3,
+        "success": false
+      }
+    ],
+    "parameter_count": 16,
+    "phase_one_l1_residual_binary64": 0.1607318042803418,
+    "pricing_pool_seed": 2026113002,
+    "pricing_pool_size": 5000,
+    "rounded_dual_pool_max_score_binary64": 5.5577653590432874e-11,
+    "scipy_version": "1.17.0",
+    "status": "full 16D positive-coupling pool, Phase-I LP, random pricing and L-BFGS-B are binary64 discovery only; frozen exact-decimal atom and functional require Arb",
+    "target_score_binary64": 0.1607318042803173
+  },
+  "feature_coordinate_count": 256,
+  "feature_group_counts": {
+    "eighth": 65,
+    "pair": 7,
+    "quartic": 51,
+    "sixth": 133
+  },
+  "input_sha256": "decde484b12efb9999d1592bebe49593a0af5f76f6668d7f571a6d1671508355",
+  "interval_backend": "python-flint 0.9.0 / Arb",
+  "limitations": "The 16D finite pool and L-BFGS-B pricing are binary64 discovery only. Neither a successful nor unsuccessful finite multistart search proves global separation. This certificate does not prove N=16 convex-hull membership or non-membership, and gives no Choi or channel diamond-distance bound.",
+  "non_monomial_witness": {
+    "columns": [
+      0,
+      1
+    ],
+    "entry_intervals": [
+      "[-0.999997349609997603758056777404691427910826569551527880145219398589575943845061866963236227404176718597229768155731451317871490154651385067976214940853826 +/- 7.76e-154]",
+      "[-0.000951219020133248062983872902774106386703291910460416340452995512184860774309627866783918168752550448515214866771569440692191661109941666611679850937278 +/- 4.09e-154]"
+    ],
+    "row": 0
+  },
+  "parent_arb_sha256": [
+    "2c89b45e611b648e8e7d5c5f084a997bb25e8cbd0e3610fb66f6c51db3d55607",
+    "502808e2402c928f6985f3e8ff600a5a4a20e1348d20348cecfd7bb2e30abeb5",
+    "07efcfc6b55ca469fc4017b6585fb45ae08a86863c3d05a70c27869a3e7e6c8d"
+  ],
+  "parent_input_sha256": [
+    "50153fac7fea1c0df7734508484ec825380a736f427a7b8e54be48371f13178d",
+    "9856b4dffd5fcc64246f3fabff27b072539790577b457aaf140c95ac7e5129c5",
+    "b6ceb57d23748a1817f0bc5f1842907ca3286065153e85030d8f715c219ae6e0"
+  ],
+  "physical_atom_functional_interval": "[3.31224616283606769768002374121443076827462636953879729001466772164193969241533203657876840795768458811171222586612948077315711294001686402794478941208 +/- 5.68e-150]",
+  "physical_atom_minus_target_interval": "[3.15151435855575034117032759900889462076212958919069839544221259656396273489982843879031682096968378029356715021067512970211671995445586430042308152079 +/- 5.22e-150]",
+  "precision_bits": 512,
+  "proof_scope": "The exact-rationalized affine functional and exact-rational-decimal 16-coupling physical atom are independently recomputed at 512-bit Arb. A strictly positive atom score certifies escape of this particular candidate functional; a negative score only certifies that this one priced atom does not escape.",
+  "reflection_symmetric": false,
+  "schema": "eui-n16-fullpath-dual-pricing-arb-v1",
+  "site_count": 16,
+  "status": "arb_certified_n16_fullpath_physical_escape_of_candidate_dual",
+  "target_functional_interval": "[0.1607318042803173565096961422055361475124967803480988945724551250779769575155035977884515869880008078181450756554543510710403929855609997275217078912905 +/- 4.46e-152]",
+  "trace_Q_interval": "[+/- 1.20e-152]"
+}
