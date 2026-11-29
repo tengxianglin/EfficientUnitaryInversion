@@ -1,0 +1,39 @@
+name: EUI D16 exact moment-incidence reduction
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verify_d16_moment_incidence_reduction.py"
+      - "THEORY_D16_MOMENT_INCIDENCE_REDUCTION.md"
+      - ".github/workflows/eui-d16-moment-incidence-reduction.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-d16-moment-incidence-reduction
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile exact verifier
+        run: python -m py_compile verify_d16_moment_incidence_reduction.py
+      - name: Recompute D16 orbit and incidence certificate
+        run: python verify_d16_moment_incidence_reduction.py
+      - name: Check deterministic evidence and whitespace
+        run: |
+          git diff --check
+          sha256sum verify_d16_moment_incidence_reduction.py evidence/d16_moment_incidence_reduction.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/d16_moment_incidence_reduction.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add exact D16 moment-incidence certificate"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
