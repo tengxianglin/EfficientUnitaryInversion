@@ -182,7 +182,7 @@
   "reflection_symmetric": false,
   "schema": "eui-n16-fullpath-dual-pricing-round3-arb-v1",
   "site_count": 16,
-  "status": "arb_certified_n16_fullpath_round2_physical_escape_of_candidate_dual",
+  "status": "arb_certified_n16_fullpath_round3_physical_escape_of_candidate_dual",
   "target_functional_interval": "[0.1958926737368389850179684682668177704272112678185031545595844415542432284375695617581043200858872719991359332580239244627499341441164459985971654555125 +/- 3.78e-152]",
   "trace_Q_interval": "[+/- 3.02e-152]"
 }
