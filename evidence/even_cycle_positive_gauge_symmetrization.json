@@ -1,0 +1,173 @@
+{
+  "schema": "eui-even-cycle-positive-gauge-symmetrization-v1",
+  "status": "exact_integer_checks_passed",
+  "tested_even_cycle_sizes": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42
+  ],
+  "per_size": [
+    {
+      "N": 4,
+      "dihedral_group_order": 8,
+      "basis_conjugation_checks": 32,
+      "bipartite_gauge_checks": 32,
+      "edge_group_composition_checks": 256
+    },
+    {
+      "N": 6,
+      "dihedral_group_order": 12,
+      "basis_conjugation_checks": 72,
+      "bipartite_gauge_checks": 72,
+      "edge_group_composition_checks": 864
+    },
+    {
+      "N": 8,
+      "dihedral_group_order": 16,
+      "basis_conjugation_checks": 128,
+      "bipartite_gauge_checks": 128,
+      "edge_group_composition_checks": 2048
+    },
+    {
+      "N": 10,
+      "dihedral_group_order": 20,
+      "basis_conjugation_checks": 200,
+      "bipartite_gauge_checks": 200,
+      "edge_group_composition_checks": 4000
+    },
+    {
+      "N": 12,
+      "dihedral_group_order": 24,
+      "basis_conjugation_checks": 288,
+      "bipartite_gauge_checks": 288,
+      "edge_group_composition_checks": 6912
+    },
+    {
+      "N": 14,
+      "dihedral_group_order": 28,
+      "basis_conjugation_checks": 392,
+      "bipartite_gauge_checks": 392,
+      "edge_group_composition_checks": 10976
+    },
+    {
+      "N": 16,
+      "dihedral_group_order": 32,
+      "basis_conjugation_checks": 512,
+      "bipartite_gauge_checks": 512,
+      "edge_group_composition_checks": 16384
+    },
+    {
+      "N": 18,
+      "dihedral_group_order": 36,
+      "basis_conjugation_checks": 648,
+      "bipartite_gauge_checks": 648,
+      "edge_group_composition_checks": 23328
+    },
+    {
+      "N": 20,
+      "dihedral_group_order": 40,
+      "basis_conjugation_checks": 800,
+      "bipartite_gauge_checks": 800,
+      "edge_group_composition_checks": 32000
+    },
+    {
+      "N": 22,
+      "dihedral_group_order": 44,
+      "basis_conjugation_checks": 968,
+      "bipartite_gauge_checks": 968,
+      "edge_group_composition_checks": 42592
+    },
+    {
+      "N": 24,
+      "dihedral_group_order": 48,
+      "basis_conjugation_checks": 1152,
+      "bipartite_gauge_checks": 1152,
+      "edge_group_composition_checks": 55296
+    },
+    {
+      "N": 26,
+      "dihedral_group_order": 52,
+      "basis_conjugation_checks": 1352,
+      "bipartite_gauge_checks": 1352,
+      "edge_group_composition_checks": 70304
+    },
+    {
+      "N": 28,
+      "dihedral_group_order": 56,
+      "basis_conjugation_checks": 1568,
+      "bipartite_gauge_checks": 1568,
+      "edge_group_composition_checks": 87808
+    },
+    {
+      "N": 30,
+      "dihedral_group_order": 60,
+      "basis_conjugation_checks": 1800,
+      "bipartite_gauge_checks": 1800,
+      "edge_group_composition_checks": 108000
+    },
+    {
+      "N": 32,
+      "dihedral_group_order": 64,
+      "basis_conjugation_checks": 2048,
+      "bipartite_gauge_checks": 2048,
+      "edge_group_composition_checks": 131072
+    },
+    {
+      "N": 34,
+      "dihedral_group_order": 68,
+      "basis_conjugation_checks": 2312,
+      "bipartite_gauge_checks": 2312,
+      "edge_group_composition_checks": 157216
+    },
+    {
+      "N": 36,
+      "dihedral_group_order": 72,
+      "basis_conjugation_checks": 2592,
+      "bipartite_gauge_checks": 2592,
+      "edge_group_composition_checks": 186624
+    },
+    {
+      "N": 38,
+      "dihedral_group_order": 76,
+      "basis_conjugation_checks": 2888,
+      "bipartite_gauge_checks": 2888,
+      "edge_group_composition_checks": 219488
+    },
+    {
+      "N": 40,
+      "dihedral_group_order": 80,
+      "basis_conjugation_checks": 3200,
+      "bipartite_gauge_checks": 3200,
+      "edge_group_composition_checks": 256000
+    },
+    {
+      "N": 42,
+      "dihedral_group_order": 84,
+      "basis_conjugation_checks": 3528,
+      "bipartite_gauge_checks": 3528,
+      "edge_group_composition_checks": 296352
+    }
+  ],
+  "total_basis_conjugation_checks": 26480,
+  "total_bipartite_gauge_checks": 26480,
+  "total_edge_group_composition_checks": 1707520,
+  "arithmetic": "Python integers only; exact",
+  "scope": "Checks generator conjugation signs, D_N A_j D_N = -A_j on every edge basis, and the positive edge-permutation group law for all even N=4,...,42. The matrix-exponential and principal-minor conclusions follow from the exact algebraic proof in THEORY_EVEN_CYCLE_POSITIVE_GAUGE_SYMMETRIZATION.md."
+}
