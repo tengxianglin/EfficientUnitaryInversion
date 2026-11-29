@@ -3,12 +3,12 @@
   "dihedral_group_order": 24,
   "even_subset_dihedral_orbit_counts": {
     "0": 1,
+    "10": 6,
+    "12": 1,
     "2": 6,
     "4": 29,
     "6": 50,
-    "8": 29,
-    "10": 6,
-    "12": 1
+    "8": 29
   },
   "independent_moment_coordinates": {
     "normalization": 1,
@@ -227,12 +227,12 @@
   "status": "exact_n12_hierarchy_reduced_to_35_independent_coordinates",
   "target_by_order": {
     "0": "1",
+    "10": "-1/11",
+    "12": "1",
     "2": "-1/11",
     "4": "1/33",
     "6": "-5/231",
-    "8": "1/33",
-    "10": "-1/11",
-    "12": "1"
+    "8": "1/33"
   },
   "triple_to_quartic_reduction": {
     "exact_rank": 12,
