@@ -1,0 +1,54 @@
+name: EUI N16 full-16D positive-coupling pricing
+on:
+  push:
+    branches: [main]
+    paths:
+      - "discover_n16_path_pool_dual_escape.py"
+      - "discover_n16_fullpath_dual_pricing.py"
+      - "verify_n16_fullpath_dual_pricing_arb.py"
+      - ".github/workflows/eui-n16-fullpath-dual-pricing.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-n16-fullpath-dual-pricing
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned discovery and Arb dependencies
+        run: python -m pip install "numpy==2.3.5" "scipy==1.17.0" "python-flint==0.9.0"
+      - name: Compile the full-16D discovery and independent Arb verifier
+        run: python -m py_compile discover_n16_path_pool_dual_escape.py discover_n16_fullpath_dual_pricing.py verify_n16_fullpath_dual_pricing_arb.py
+      - name: Rebuild the full-16D positive pool, append all prior certified atoms, and price
+        run: python discover_n16_fullpath_dual_pricing.py
+      - name: Independently verify the frozen 16-coupling atom at 512-bit Arb
+        run: python verify_n16_fullpath_dual_pricing_arb.py
+      - name: Check whitespace and freeze evidence hashes
+        run: |
+          git diff --check
+          sha256sum evidence/n16_fullpath_dual_pricing_input.json evidence/n16_fullpath_dual_pricing_arb.json
+      - name: Commit full-16D input and Arb certificate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n16_fullpath_dual_pricing_input.json evidence/n16_fullpath_dual_pricing_arb.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify N16 full-16D positive-coupling pricing"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload full-16D input and Arb certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n16-full-16d-positive-coupling-pricing
+          path: |
+            evidence/n16_fullpath_dual_pricing_input.json
+            evidence/n16_fullpath_dual_pricing_arb.json
+          if-no-files-found: error
