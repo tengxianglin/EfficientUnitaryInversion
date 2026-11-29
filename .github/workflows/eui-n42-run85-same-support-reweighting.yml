@@ -1,0 +1,65 @@
+name: EUI Run-85 same-support reweighting Arb certificate
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verify_n42_run85_same_support_reweighting_no_go_arb.py"
+      - "THEORY_N42_RUN85_SAME_SUPPORT_REWEIGHTING_NO_GO.md"
+      - "verify_n42_period_two_eleven_quartic_six_degree8_ensemble_arb.py"
+      - "evidence/n42_period_two_eleven_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_eleven_quartic_six_degree8_discovery.json"
+      - ".github/workflows/eui-n42-run85-same-support-reweighting.yml"
+  pull_request:
+    paths:
+      - "verify_n42_run85_same_support_reweighting_no_go_arb.py"
+      - "THEORY_N42_RUN85_SAME_SUPPORT_REWEIGHTING_NO_GO.md"
+      - "verify_n42_period_two_eleven_quartic_six_degree8_ensemble_arb.py"
+      - "evidence/n42_period_two_eleven_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_eleven_quartic_six_degree8_discovery.json"
+      - ".github/workflows/eui-n42-run85-same-support-reweighting.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-n42-run85-same-support-reweighting
+  cancel-in-progress: true
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned Arb dependency
+        run: python -m pip install "python-flint==0.9.0"
+      - name: Validate inputs and compile
+        run: |
+          python -m pip check
+          python -m json.tool evidence/n42_period_two_eleven_quartic_six_degree8_atoms.json > /dev/null
+          python -m json.tool evidence/n42_period_two_eleven_quartic_six_degree8_discovery.json > /dev/null
+          python -m py_compile             verify_n42_period_two_six_quartic_ensemble_arb.py             verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_ten_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_eleven_quartic_six_degree8_ensemble_arb.py             verify_n42_run85_same_support_reweighting_no_go_arb.py
+      - name: Recompute exact-real uniqueness and next-orbit obstruction
+        run: python verify_n42_run85_same_support_reweighting_no_go_arb.py
+      - name: Validate certificate JSON and diff
+        run: |
+          python -m json.tool evidence/n42_run85_same_support_reweighting_no_go_arb.json > /dev/null
+          git diff --check
+      - name: Commit machine certificate
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n42_run85_same_support_reweighting_no_go_arb.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify Run-85 same-support reweighting obstruction"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n42-run85-same-support-reweighting
+          path: evidence/n42_run85_same_support_reweighting_no_go_arb.json
+          if-no-files-found: error
