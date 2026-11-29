@@ -41,22 +41,30 @@ def items(value: int) -> tuple[int, ...]:
     return tuple(i for i in range(N) if (value >> i) & 1)
 
 
-def dihedral_orbit(subset: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
+def orbit_masks(value: int) -> tuple[int, ...]:
+    full = (1 << N) - 1
     orbit = set()
     for shift in range(N):
-        orbit.add(tuple(sorted((i + shift) % N for i in subset)))
-        orbit.add(tuple(sorted((shift - i) % N for i in subset)))
+        rotation = ((value << shift) | (value >> (N - shift))) & full if shift else value
+        reflection = sum(
+            1 << ((shift - i) % N)
+            for i in range(N) if (value >> i) & 1
+        )
+        orbit.update((rotation, reflection))
     return tuple(sorted(orbit))
 
 
 def subset_orbits(size: int):
-    groups: dict[tuple[int, ...], set[tuple[int, ...]]] = {}
+    # Match the repository's frozen mask ordering exactly: orbit representatives
+    # are sorted by their integer bit masks, not by lexicographic tuples.
+    groups = {}
     for subset in combinations(range(N), size):
-        representative = min(dihedral_orbit(subset))
-        groups.setdefault(representative, set()).add(subset)
-    representatives = tuple(sorted(groups))
+        orbit = orbit_masks(mask(subset))
+        groups.setdefault(orbit[0], orbit)
+    representatives = sorted(groups)
     return representatives, tuple(
-        tuple(sorted(groups[representative])) for representative in representatives
+        tuple(items(value) for value in groups[representative])
+        for representative in representatives
     )
 
 
@@ -450,13 +458,13 @@ def main() -> None:
             "quartic_rank": quartic_rank,
             "quartic_pivot_determinant": str(quartic_pivot_det),
             "quartic_free_representatives": [
-                list(quartic_reps[index]) for index in quartic_free
+                list(items(quartic_reps[index])) for index in quartic_free
             ],
             "sixth_matrix_shape": [79, 126],
             "sixth_rank": sixth_rank,
             "sixth_pivot_determinant": str(sixth_pivot_det),
             "sixth_free_representatives": [
-                list(sixth_reps[index]) for index in sixth_free
+                list(items(sixth_reps[index])) for index in sixth_free
             ],
             "target_incidence_consistency": True,
             "complement_target_consistency": True,
