@@ -1,0 +1,70 @@
+{
+  "N": 42,
+  "all_triple_down_relations_interval_contain_zero": true,
+  "balanced_slice_harmonic_eigenvalue_hierarchy_even_degrees_0_to_8": [
+    {
+      "degree": 0,
+      "eigenvalue": "1"
+    },
+    {
+      "degree": 2,
+      "eigenvalue": "560/533"
+    },
+    {
+      "degree": 4,
+      "eigenvalue": "21888/19721"
+    },
+    {
+      "degree": 6,
+      "eigenvalue": "7938048/6724861"
+    },
+    {
+      "degree": 8,
+      "eigenvalue": "740884480/585062907"
+    }
+  ],
+  "balanced_slice_moments_order_0_to_8": [
+    "1",
+    "-1/41",
+    "1/533",
+    "-5/19721",
+    "1/19721"
+  ],
+  "defining_quartic_orbits": 12,
+  "down_operator": "D_4[a]_J = sum_{i notin J} a_{J union {i}}",
+  "frame_potential_lower_bound_interval": "[7.98463396944082924826708002036577135156812082100111165794626171394676075531628384293908009955043210551040384017413160371924878e-12 +/- 3.95e-138]",
+  "frame_potential_target_interval": "[7.43138222392301096458065967017234892345330831831090749625188149435073966513990011289355323081968807099947273369610194903291863859573710391810389805098194e-12 +/- 5.02e-165]",
+  "full_quartic_audit_sha256": "7059d634cd6eba5be16efa523053dcb04654d604c9bf44f7663886218976f470",
+  "group": "D_42",
+  "largest_quartic_witness": {
+    "moment_interval": "[0.00749726395473541113929182372235155527058885446463493532922459274449349386899416407182833961520864308965471285094347297293420785 +/- 2.39e-129]",
+    "orbit_size": 42,
+    "representative": [
+      0,
+      2,
+      20,
+      24
+    ],
+    "residual_interval": "[0.00562109134685548618619613891934967909798097453968183964442159086832088598906921097614353661333247048177478789784778816993233168 +/- 5.00e-129]",
+    "residual_interval_contains_zero": false
+  },
+  "n": 21,
+  "optimal_quartic_chi_square_lower_bound_interval": "[0.074448027143160166630805386296867999756525668494291518470814791473233686869937967805026014198229796173890945579535389122687811 +/- 7.65e-127]",
+  "optimality_scope": "Because the pair moments are exact, the fourth-order residual lies in ker(D_4). The balanced-slice quartic Gram kernel acts as lambda_4=21888/19721 on this subspace. Thus residual_norm2/lambda_4 is the exact optimal Cauchy-Schwarz chi-square lower bound obtainable from all fourth-order character moments. It is not the full chi-square unless higher harmonic discrepancies vanish.",
+  "pair_coordinates_recomputed": 861,
+  "pair_target": "-1/41",
+  "precision_bits": 512,
+  "program_label_tv_lower_bound_interval": "[0.00281054567342774309309806945967483954899048726984091982221079543416044299453460548807176830666623524088739394892389408496616584 +/- 2.51e-129]",
+  "program_label_tv_lower_bound_scope": "This is a candidate-specific lower bound for the complement-folded program-label distribution, not Choi trace distance or diamond distance.",
+  "quartic_gram_harmonic_eigenvalue_exact": "21888/19721",
+  "quartic_orbit_count": 1440,
+  "quartic_orbit_size_sum": 111930,
+  "quartic_residual_l2_squared_interval": "[0.082628589732239223528982723759740722005518677146344138547193050847631405010354558050626712579020018186406623236391186913310218 +/- 7.47e-127]",
+  "quartic_subset_count": 111930,
+  "quartic_target": "1/533",
+  "schema": "eui_n42_run86_optimal_quartic_chi_square_arb_v1",
+  "scope": "Candidate-specific for the frozen 49-base/98-labelled period-two ensemble. It does not exclude another period-two measure or the general continuous cycle-exponential family. No Choi or diamond-distance claim is made.",
+  "status": "run86_optimal_fourth_harmonic_chi_square_certified",
+  "strict_mismatch_orbits": 1428,
+  "triple_down_relations_checked": 11480
+}
