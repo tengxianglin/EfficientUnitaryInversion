@@ -66,6 +66,10 @@ The exact all-even-N proof and integer verifier are recorded in:
 - verify_even_cycle_positive_gauge_symmetrization.py
 - evidence/even_cycle_positive_gauge_symmetrization.json
 
+The exact integer workflow [46308412354](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46308412354) completed SUCCESS. It committed the machine-readable result at [6750cfc0](https://github.com/tengxianglin/EfficientUnitaryInversion/commit/6750cfc0f2d12886e9ee4f97894e771d99948088); evidence blob SHA: 00a852c608d174e0d8aaf784f37a801b0b58c390. The verifier checked N=4,6,...,42 using exact Python integers: 26,480 generator-conjugation checks, 26,480 bipartite-gauge checks, and 1,707,520 edge-group composition checks. Artifact 15328717569 was uploaded successfully.
+
+The N=14 exact-real ensemble workflow was rerun after the final positive-gauge wording/formatting changes: [46308562625](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46308562625), SUCCESS. Its independent Arb ensemble verification and exact incidence checks both passed.
+
 ## Scope and next action
 
 **Proved by Run 100:** one exact-rational, strictly-positive, non-reflection-symmetric N=16 physical atom escapes the specific rationalized candidate functional, with a strict Arb margin.
