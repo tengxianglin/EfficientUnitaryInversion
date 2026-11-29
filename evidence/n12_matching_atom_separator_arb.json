@@ -1,0 +1,26 @@
+{
+  "couplings_exact": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "det_rotation_interval": "[1.000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.01e-74]",
+  "interval_backend": "python-flint 0.9.0 / Arb",
+  "pair_orbit_average_interval": "[-0.1620844466307886010234380309585661257339138777839529043653796915986536450527 +/- 2.79e-77]",
+  "precision_bits": 256,
+  "quartic_orbit_average_interval": "[0.0877961713854305491659193615742185805530463146251159401158789847928619467154 +/- 7.01e-77]",
+  "schema": "eui_n12_matching_atom_separator_arb_v1",
+  "scope": "This certifies that the N=12 matching-atom separator is not valid for the full continuous physical cycle-exponential family.",
+  "separator_interval": "[-0.263866042091415046740328514591516916511298174239072442422602248812523473074 +/- 2.95e-76]",
+  "separator_upper_endpoint_strictly_negative": true,
+  "status": "arb_certified_physical_counterexample_to_global_separator"
+}

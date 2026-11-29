@@ -1,0 +1,660 @@
+{
+  "features": {
+    "pair_coordinate": {
+      "orbit": "all 12 cycle edges",
+      "representative": [
+        0,
+        1
+      ],
+      "target": "-1/11"
+    },
+    "quartic_coordinate": {
+      "orbit": "the three residue classes modulo 3",
+      "representative": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "target": "1/33"
+    }
+  },
+  "full_support": {
+    "edge_axis_reflection_score": "0",
+    "half_turn_closed_mod3_classes": 3,
+    "half_turn_matched_cycle_edges": 0,
+    "half_turn_score": "0"
+  },
+  "proper_support": {
+    "all_scores_nonnegative": true,
+    "maximum_score": "1",
+    "minimum_score": "0",
+    "ordered_composition_count": 32,
+    "rows": [
+      {
+        "block_count": 6,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "matched_cycle_edges": 6,
+        "pair_orbit_average": "-1/2",
+        "path_component_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "1"
+      },
+      {
+        "block_count": 5,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "matched_cycle_edges": 5,
+        "pair_orbit_average": "-5/12",
+        "path_component_sizes": [
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "2/3"
+      },
+      {
+        "block_count": 5,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "matched_cycle_edges": 5,
+        "pair_orbit_average": "-5/12",
+        "path_component_sizes": [
+          2,
+          2,
+          2,
+          4,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "2/3"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          2,
+          2,
+          2,
+          6
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "1/3"
+      },
+      {
+        "block_count": 5,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "matched_cycle_edges": 5,
+        "pair_orbit_average": "-5/12",
+        "path_component_sizes": [
+          2,
+          2,
+          4,
+          2,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "2/3"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          2,
+          2,
+          4,
+          4
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "1/3"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          2,
+          2,
+          6,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "1/3"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          1,
+          4
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          2,
+          2,
+          8
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 5,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "matched_cycle_edges": 5,
+        "pair_orbit_average": "-5/12",
+        "path_component_sizes": [
+          2,
+          4,
+          2,
+          2,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "2/3"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 1,
+        "composition_half_lengths": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          2,
+          4,
+          2,
+          4
+        ],
+        "quartic_orbit_average": "1/3",
+        "separator_value": "2/3"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          2,
+          4,
+          4,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "1/3"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          2,
+          3
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          2,
+          4,
+          6
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          2,
+          6,
+          2,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "1/3"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          3,
+          2
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          2,
+          6,
+          4
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          1,
+          4,
+          1
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          2,
+          8,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 2,
+        "closed_mod3_classes": 1,
+        "composition_half_lengths": [
+          1,
+          5
+        ],
+        "matched_cycle_edges": 2,
+        "pair_orbit_average": "-1/6",
+        "path_component_sizes": [
+          2,
+          10
+        ],
+        "quartic_orbit_average": "1/3",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 5,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "matched_cycle_edges": 5,
+        "pair_orbit_average": "-5/12",
+        "path_component_sizes": [
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "2/3"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          4,
+          2,
+          2,
+          4
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "1/3"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 1,
+        "composition_half_lengths": [
+          2,
+          1,
+          2,
+          1
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          4,
+          2,
+          4,
+          2
+        ],
+        "quartic_orbit_average": "1/3",
+        "separator_value": "2/3"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          2,
+          1,
+          3
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          4,
+          2,
+          6
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          4,
+          4,
+          2,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "1/3"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          2,
+          2,
+          2
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          4,
+          4,
+          4
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          2,
+          3,
+          1
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          4,
+          6,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 2,
+        "closed_mod3_classes": 1,
+        "composition_half_lengths": [
+          2,
+          4
+        ],
+        "matched_cycle_edges": 2,
+        "pair_orbit_average": "-1/6",
+        "path_component_sizes": [
+          4,
+          8
+        ],
+        "quartic_orbit_average": "1/3",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 4,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "matched_cycle_edges": 4,
+        "pair_orbit_average": "-1/3",
+        "path_component_sizes": [
+          6,
+          2,
+          2,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "1/3"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          3,
+          1,
+          2
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          6,
+          2,
+          4
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          3,
+          2,
+          1
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          6,
+          4,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 2,
+        "closed_mod3_classes": 1,
+        "composition_half_lengths": [
+          3,
+          3
+        ],
+        "matched_cycle_edges": 2,
+        "pair_orbit_average": "-1/6",
+        "path_component_sizes": [
+          6,
+          6
+        ],
+        "quartic_orbit_average": "1/3",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 3,
+        "closed_mod3_classes": 0,
+        "composition_half_lengths": [
+          4,
+          1,
+          1
+        ],
+        "matched_cycle_edges": 3,
+        "pair_orbit_average": "-1/4",
+        "path_component_sizes": [
+          8,
+          2,
+          2
+        ],
+        "quartic_orbit_average": "0",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 2,
+        "closed_mod3_classes": 1,
+        "composition_half_lengths": [
+          4,
+          2
+        ],
+        "matched_cycle_edges": 2,
+        "pair_orbit_average": "-1/6",
+        "path_component_sizes": [
+          8,
+          4
+        ],
+        "quartic_orbit_average": "1/3",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 2,
+        "closed_mod3_classes": 1,
+        "composition_half_lengths": [
+          5,
+          1
+        ],
+        "matched_cycle_edges": 2,
+        "pair_orbit_average": "-1/6",
+        "path_component_sizes": [
+          10,
+          2
+        ],
+        "quartic_orbit_average": "1/3",
+        "separator_value": "0"
+      },
+      {
+        "block_count": 1,
+        "closed_mod3_classes": 1,
+        "composition_half_lengths": [
+          6
+        ],
+        "matched_cycle_edges": 2,
+        "pair_orbit_average": "-1/6",
+        "path_component_sizes": [
+          12
+        ],
+        "quartic_orbit_average": "1/3",
+        "separator_value": "0"
+      }
+    ],
+    "score_histogram": {
+      "0": 16,
+      "1": 1,
+      "1/3": 8,
+      "2/3": 7
+    }
+  },
+  "schema": "eui_n12_reachable_matching_atom_separator_v1",
+  "scope": "The target is outside the convex hull of all perfect-matching atoms that can individually be cycle exponentials. This is not a separator for general non-monomial cycle exponentials.",
+  "separator": {
+    "atom_lower_bound": "0",
+    "formula": "-4*p_{01}+q_{0369}-1",
+    "strict_target_violation": true,
+    "target_value": "-20/33"
+  },
+  "site_count": 12,
+  "status": "exact_separator_for_all_structurally_reachable_perfect_matching_atoms"
+}
