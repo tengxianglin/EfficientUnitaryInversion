@@ -33,6 +33,7 @@ PARENTS = [
         "arb_certified_n16_fullpath_physical_escape_of_candidate_dual",
     ),
 ]
+COORDINATES = ROOT / "evidence/d16_moment_incidence_reduction.json"
 OUTPUT = ROOT / "evidence/n16_fullpath_dual_pricing_round2_arb.json"
 N = 16
 FEATURE_COUNT = 256
