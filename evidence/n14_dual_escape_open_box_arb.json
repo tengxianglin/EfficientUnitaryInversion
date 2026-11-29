@@ -1,0 +1,33 @@
+{
+  "base_couplings_exact": [
+    "382175445699/100000000000",
+    "370043182371/100000000000",
+    "10817473653/2500000000",
+    "319614656997/100000000000",
+    "1/10000",
+    "1/10000",
+    "117805941547/25000000000",
+    "355994488767/10000000000000",
+    "15708468327/10000000000",
+    "1/10000",
+    "1/10000",
+    "56424189579/10000000000",
+    "287643398113/100000000000",
+    "265761548549/50000000000"
+  ],
+  "base_escape_score_interval": "[-0.97917254624047816667697329329030309228626666797506233694942214138902081423193986635908953789446906995300495458722490686559489880993022870112551675379 +/- 2.06e-150]",
+  "det_R_interval": "[1.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 2.46e-151]",
+  "dual_l1_norm_exact": "4944330265138013/100000000000000",
+  "dual_score_variation_bound_exact": "14832990795414039/1250000000000000000",
+  "feature_linf_variation_bound_exact": "3/12500",
+  "input_sha256": "3a0227041ae706f6c25d5e41edd022dbc5cd706c7abd9a9def2a23f9eefe36ae",
+  "minimum_base_coupling_exact": "1/10000",
+  "open_box_linf_radius_exact": "1/100000",
+  "open_box_score_upper_interval": "[-0.96730615360414693547697329329030309228626666797506233694942214138902081423193986635908953789446906995300495458722490686559489880993022870112551675379 +/- 2.06e-150]",
+  "point_certificate_sha256": "b0381a0dbf78ff71f9e99bf36409147c121fc8c8ab20bb679a55f408c664e19e",
+  "precision_bits": 512,
+  "schema": "eui-n14-dual-escape-open-box-arb-v1",
+  "scope": "Every real coupling vector in the stated open L-infinity box is strictly positive and violates this particular candidate dual. This is a local continuum certificate, not a global separator, and proves neither N14 convex-hull membership nor non-membership.",
+  "status": "arb_certified_open_box_of_strictly_positive_couplings_violating_candidate_dual",
+  "uniform_lower_bound_on_each_coupling_exact": "9/100000"
+}
