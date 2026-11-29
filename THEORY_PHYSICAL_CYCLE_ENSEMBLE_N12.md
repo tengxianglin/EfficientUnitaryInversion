@@ -130,6 +130,6 @@ The discovery LP is not part of the proof. The frozen exact-decimal input, Arb m
 
 ## 5. Scope
 
-**Proved when the linked Arb certificate passes:** the complete N=12 balanced-slice even-principal-minor target belongs to the convex hull of the real nearest-neighbour cycle-exponential family, with a strictly positive 35-base-atom D12-symmetrized witness.
+**Proved:** the complete N=12 balanced-slice even-principal-minor target belongs to the convex hull of the real nearest-neighbour cycle-exponential family, with a strictly positive 35-base-atom D12-symmetrized witness. The exact-real positivity and all low-order orbit moments are certified by the successful 512-bit Arb run linked above.
 
 **Not implied:** a construction for N=42, an asymptotic construction for all even N, or any Choi trace-distance / diamond-distance bound. The N=12 matching-only separator from Run 91 remains correct: the present witness uses non-monomial physical atoms and therefore lies outside its excluded matching-only support.
