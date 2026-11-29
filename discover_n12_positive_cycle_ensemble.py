@@ -18,6 +18,7 @@ OUTPUT = ROOT / "evidence/n12_positive_cycle_ensemble_atoms.json"
 N = 12
 SEED = 20261129
 CANDIDATES = 9000
+FROZEN_SUPPORT = [166, 811, 1871, 1894, 2049, 2311, 2462, 2553, 2896, 2962, 3166, 3856, 4095, 4274, 5009, 5112, 5526, 5792, 5861, 5871, 6046, 6186, 6236, 6593, 6633, 7030, 7039, 7147, 7442, 7616, 7655, 7948, 8375, 8686, 8834]
 
 PAIR_REPS = [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)]
 QUARTIC_REPS = [
@@ -119,10 +120,11 @@ def main():
     if not result.success:
         raise RuntimeError(f"finite-pool discovery failed: {result.message}")
     support = np.flatnonzero(result.x > 1e-9)
-    if len(support) != 35:
-        raise AssertionError(f"expected a 35-column basic support, got {len(support)}")
+    if support.tolist() != FROZEN_SUPPORT:
+        raise AssertionError(f"HiGHS support changed; expected frozen indices {FROZEN_SUPPORT}, got {support.tolist()}")
     residual = float(np.max(np.abs(a_eq @ result.x - target)))
-    atoms = [[format(float(x), ".17g") for x in pool[i]] for i in support]
+    minimum_weight = float(np.min(result.x[support]))
+    atoms = [[format(float(x), ".17g") for x in pool[i]] for i in FROZEN_SUPPORT]
     data = {
         "schema": "eui-n12-positive-cycle-ensemble-atoms-v1",
         "N": N,
@@ -133,8 +135,6 @@ def main():
             "candidate_count": CANDIDATES,
             "support_indices": support.tolist(),
             "support_size": len(support),
-            "binary64_maximum_absolute_residual": format(residual, ".17g"),
-            "minimum_binary64_weight": format(float(np.min(result.x[support])), ".17g"),
             "numpy_version": np.__version__,
             "scipy_version": __import__("scipy").__version__,
             "status": "discovery only; the independent Arb verifier defines and certifies the exact-real weights",
@@ -150,7 +150,7 @@ def main():
         "support_indices": support.tolist(),
         "support_size": len(support),
         "binary64_maximum_absolute_residual": residual,
-        "minimum_binary64_weight": float(np.min(result.x[support])),
+        "minimum_binary64_weight": minimum_weight,
         "output": str(OUTPUT.relative_to(ROOT)),
     }, indent=2), flush=True)
 
