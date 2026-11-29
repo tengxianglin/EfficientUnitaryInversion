@@ -1,0 +1,252 @@
+{
+  "N": 42,
+  "assumption": "all 42 cycle couplings are allowed to be arbitrary real numbers, including zero and either sign",
+  "classification": "R_M=e^{A(c)} iff M is a cyclic even-block reversal matching; the full-cycle half-turn is excluded",
+  "exact_count_formula": "2^(n+1)-n^2-2 for n=N/2, here n=21",
+  "exact_reachable_matching_count": 4193861,
+  "half_turn_trace_contradiction": {
+    "is_integer": false,
+    "required_integer_sum": "21/4"
+  },
+  "improvement_factor_over_21_factorial_bound": 12182316526873.312,
+  "krawtchouk_block_numerical_tolerance": "2e-11",
+  "krawtchouk_block_tests": [
+    {
+      "length": 2,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 2,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    },
+    {
+      "length": 4,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 4,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    },
+    {
+      "length": 6,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 6,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    },
+    {
+      "length": 8,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 8,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    },
+    {
+      "length": 10,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 10,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    },
+    {
+      "length": 12,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 12,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    },
+    {
+      "length": 14,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 14,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    },
+    {
+      "length": 16,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 16,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    },
+    {
+      "length": 18,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 18,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    },
+    {
+      "length": 20,
+      "passed_tolerance": "2e-11",
+      "start_parity": 0
+    },
+    {
+      "length": 20,
+      "passed_tolerance": "2e-11",
+      "start_parity": 1
+    }
+  ],
+  "multi_block_numerical_tolerance": "3e-10",
+  "multi_block_tests": [
+    {
+      "blocks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "passed_tolerance": "3e-10"
+    },
+    {
+      "blocks": [
+        4,
+        6,
+        32
+      ],
+      "passed_tolerance": "3e-10"
+    },
+    {
+      "blocks": [
+        6,
+        8,
+        28
+      ],
+      "passed_tolerance": "3e-10"
+    },
+    {
+      "blocks": [
+        2,
+        40
+      ],
+      "passed_tolerance": "3e-10"
+    },
+    {
+      "blocks": [
+        20,
+        22
+      ],
+      "passed_tolerance": "3e-10"
+    },
+    {
+      "blocks": [
+        14,
+        28
+      ],
+      "passed_tolerance": "3e-10"
+    },
+    {
+      "blocks": [
+        42
+      ],
+      "passed_tolerance": "3e-10"
+    }
+  ],
+  "previous_run87_upper_bound": 44040193,
+  "raw_cut_composition_encodings_n42": 44040192,
+  "reachable_fraction_decimal": 3.1982295935435965e-19,
+  "reachable_fraction_exact": "12227/38230526115708421584375",
+  "schema": "eui_cycle_matching_exact_reachability_n42_v1",
+  "scope": "This classifies individual signed perfect-matching atoms only. It does not decide the closed convex hull of all non-permutation cycle exponentials or provide a Choi/diamond-distance bound.",
+  "small_n_exhaustive_counts": [
+    {
+      "N": 4,
+      "enumerated": 2,
+      "formula": 2,
+      "n": 2
+    },
+    {
+      "N": 6,
+      "enumerated": 5,
+      "formula": 5,
+      "n": 3
+    },
+    {
+      "N": 8,
+      "enumerated": 14,
+      "formula": 14,
+      "n": 4
+    },
+    {
+      "N": 10,
+      "enumerated": 37,
+      "formula": 37,
+      "n": 5
+    },
+    {
+      "N": 12,
+      "enumerated": 90,
+      "formula": 90,
+      "n": 6
+    },
+    {
+      "N": 14,
+      "enumerated": 205,
+      "formula": 205,
+      "n": 7
+    },
+    {
+      "N": 16,
+      "enumerated": 446,
+      "formula": 446,
+      "n": 8
+    },
+    {
+      "N": 18,
+      "enumerated": 941,
+      "formula": 941,
+      "n": 9
+    },
+    {
+      "N": 20,
+      "enumerated": 1946,
+      "formula": 1946,
+      "n": 10
+    }
+  ],
+  "status": "exact_signed_matching_reachability_classified",
+  "tightening_factor_over_run87_upper_bound": 10.5011093596092,
+  "total_perfect_matchings": 1.3113070457687988e+25
+}

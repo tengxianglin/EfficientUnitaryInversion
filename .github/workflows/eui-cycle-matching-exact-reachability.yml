@@ -1,0 +1,40 @@
+name: EUI exact cycle matching reachability
+on:
+  push:
+    paths:
+      - "THEORY_CYCLE_MATCHING_EXACT_REACHABILITY_N42.md"
+      - "verify_cycle_matching_exact_reachability.py"
+      - "count_cycle_block_reflection_n42.cpp"
+      - "evidence/cycle_matching_exact_reachability_n42.json"
+      - ".github/workflows/eui-cycle-matching-exact-reachability.yml"
+  pull_request:
+    paths:
+      - "THEORY_CYCLE_MATCHING_EXACT_REACHABILITY_N42.md"
+      - "verify_cycle_matching_exact_reachability.py"
+      - "count_cycle_block_reflection_n42.cpp"
+      - "evidence/cycle_matching_exact_reachability_n42.json"
+      - ".github/workflows/eui-cycle-matching-exact-reachability.yml"
+  workflow_dispatch:
+jobs:
+  exact-reachability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned numerical regression dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Compile independent N=42 exhaustive deduplicator
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror count_cycle_block_reflection_n42.cpp -o /tmp/count_cycle_block_reflection_n42
+      - name: Exhaustively deduplicate all cut/composition encodings
+        run: |
+          /tmp/count_cycle_block_reflection_n42 | tee /tmp/eui_matching_count.txt
+          grep -Fx "N=42 unique_proper_block_reflection_matchings=4193861" /tmp/eui_matching_count.txt
+          grep -Fx "raw_cut_composition_encodings=44040192" /tmp/eui_matching_count.txt
+      - name: Compile and run small-N and Krawtchouk regressions
+        run: |
+          python -m py_compile verify_cycle_matching_exact_reachability.py
+          python verify_cycle_matching_exact_reachability.py
+      - name: Require committed machine evidence to be reproducible
+        run: git diff --exit-code -- evidence/cycle_matching_exact_reachability_n42.json
