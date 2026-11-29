@@ -227,8 +227,8 @@ def main() -> None:
         raise AssertionError("path reconstruction did not produce 14 couplings")
     if not all(value > 0 for row in atoms for value in row):
         raise AssertionError("every base coupling must be strictly positive")
-    if any(row != tuple(reversed(row)) for row in path_parameters):
-        raise AssertionError("path parameter symmetry is malformed")
+    if any(row != tuple(reversed(row)) for row in atoms):
+        raise AssertionError("reconstructed full coupling vectors are not reflection-symmetric")
 
     pair_reps, pair_groups = subset_orbits(2)
     triple_reps, triple_groups = subset_orbits(3)
