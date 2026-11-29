@@ -1,0 +1,29 @@
+name: EUI cycle matching block-reflection bound
+on:
+  push:
+    paths:
+      - "THEORY_CYCLE_MATCHING_BLOCK_REFLECTION_BOUND_N42.md"
+      - "verify_cycle_matching_block_reflection_bound.py"
+      - "evidence/cycle_matching_block_reflection_bound_n42.json"
+      - ".github/workflows/eui-cycle-matching-block-reflection-bound.yml"
+  pull_request:
+    paths:
+      - "THEORY_CYCLE_MATCHING_BLOCK_REFLECTION_BOUND_N42.md"
+      - "verify_cycle_matching_block_reflection_bound.py"
+      - "evidence/cycle_matching_block_reflection_bound_n42.json"
+      - ".github/workflows/eui-cycle-matching-block-reflection-bound.yml"
+  workflow_dispatch:
+jobs:
+  exact-block-reflection-bound:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile verifier
+        run: python -m py_compile verify_cycle_matching_block_reflection_bound.py
+      - name: Recompute exact structural counts and N42 bound
+        run: python verify_cycle_matching_block_reflection_bound.py
+      - name: Require committed evidence to be reproducible
+        run: git diff --exit-code -- evidence/cycle_matching_block_reflection_bound_n42.json

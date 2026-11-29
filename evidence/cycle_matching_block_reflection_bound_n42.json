@@ -1,0 +1,52 @@
+{
+  "N": 42,
+  "bipartite_matching_count": 51090942171709440000,
+  "complete": true,
+  "cycle_generator": "A(c)_{j,j+1}=2c_j, A(c)_{j+1,j}=-2c_j, cyclic indices",
+  "cyclic_cut_choices": 42,
+  "full_cycle_half_turn_extra": 1,
+  "improvement_factor_over_21_factorial_bound": "51090942171709440000/44040193",
+  "matching_atom": "R_M=P_M D, D=diag(1,-1,...,1,-1)",
+  "necessary_structure": "Every reachable matching is induced either by reversal on each even-vertex path component of a proper cycle-edge support, or by a fixed-point-free involutive dihedral automorphism when the support is the full cycle.",
+  "ordered_compositions_of_21": 1048576,
+  "path_reflection_matching_upper_bound": 44040192,
+  "reachable_fraction_upper_bound_decimal": 3.358495871893979e-18,
+  "reachable_fraction_upper_bound_exact": "1914791/570133498160347330584375",
+  "reachable_matching_atom_count_upper_bound": 44040193,
+  "schema": "eui_cycle_matching_block_reflection_bound_n42_v1",
+  "scope": "This bounds the number of perfect-matching atoms R_M that can individually belong to the fixed cycle-exponential family. It does not imply that the balanced-slice target is outside the closed convex hull of other physical cycle exponentials, and it is not a moment-distance or operational-distance bound.",
+  "small_N_exact_regressions": [
+    {
+      "N": 4,
+      "all_structural_candidates_pass_necessary_commutant_test": true,
+      "block_reflection_candidates": 3,
+      "structural_candidates_with_nonzero_cycle_commutant": 3,
+      "total_perfect_matchings": 3
+    },
+    {
+      "N": 6,
+      "all_structural_candidates_pass_necessary_commutant_test": true,
+      "block_reflection_candidates": 6,
+      "structural_candidates_with_nonzero_cycle_commutant": 6,
+      "total_perfect_matchings": 15
+    },
+    {
+      "N": 8,
+      "all_structural_candidates_pass_necessary_commutant_test": true,
+      "block_reflection_candidates": 15,
+      "structural_candidates_with_nonzero_cycle_commutant": 15,
+      "total_perfect_matchings": 105
+    },
+    {
+      "N": 10,
+      "all_structural_candidates_pass_necessary_commutant_test": true,
+      "block_reflection_candidates": 38,
+      "structural_candidates_with_nonzero_cycle_commutant": 38,
+      "total_perfect_matchings": 945
+    }
+  ],
+  "status": "exact_block_reflection_support_bound_certified",
+  "total_perfect_matching_atoms": 13113070457687988603440625,
+  "unreachable_fraction_lower_bound_exact": "570133498160347328669584/570133498160347330584375",
+  "upper_bound_is_stronger_than_parity_bound": true
+}
