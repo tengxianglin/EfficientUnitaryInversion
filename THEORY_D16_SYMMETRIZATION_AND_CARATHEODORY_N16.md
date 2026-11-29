@@ -66,7 +66,7 @@ Then the following are equivalent:
 
 The same equivalence holds with **closed convex hull** in place of convex hull. The same statement also holds with the coupling domain restricted to (0,infinity)^16, because the gauge-corrected dihedral edge action preserves strict positivity and induces the same even-minor orbit action.
 
-*Proof.* Since \(\tau\) is invariant, \(\Pi\tau=\tau\). If \(\tau\) is a convex combination of physical moment vectors, applying the linear map \(\Pi\) gives the same target as a convex combination of orbit-averaged physical vectors. Conversely, if a convex combination of orbit-averaged vectors equals \(\tau\), replace each base atom \(c\) by the uniform finite ensemble \(\{\rho_g c:g\in G\}\). Lemma 1 shows that every member remains in the full real-coupling physical family, and the group-averaged raw moment vector is exactly the orbit average. Thus the resulting physical ensemble has all target coordinates. The argument extends to closures because \(\Pi\) is continuous and linear, and finite group averaging preserves convex combinations and limits. \(\square\)
+*Proof.* Since tau is invariant, Pi tau = tau. If tau is a convex combination of physical moment vectors, applying Pi gives the same target as a convex combination of orbit-averaged physical vectors. Conversely, for the full real-coupling family, replace each base atom c by its raw dihedral orbit. For the strict positive-coupling family, use instead the gauge-corrected positive edge permutations from the all-even-cycle theorem; these remain strictly positive and induce exactly the same even-minor orbit average. Thus the symmetrized raw moment vector is tau in either domain. The closed-hull statement follows from continuity of Pi and finite group averaging. QED.
 
 ## Corollary — what the 257-atom statement means
 
@@ -79,7 +79,7 @@ then Caratheodory's theorem gives an **exact** representation using at most 257 
 \tau_{\rm inv}=\sum_{a=1}^{m}p_a\phi(c^{(a)}),
 \qquad m\le257,\quad p_a>0,\quad\sum_ap_a=1.
 \]
-After D16 symmetrization this gives a physical ensemble with at most \(32m\le8224\) labelled atoms before duplicate atoms are merged.
+After D16 symmetrization this gives a physical ensemble with at most \(32m\le8224\) labelled atoms before duplicate atoms are merged. For a positive-cone representation, use the gauge-corrected edge action so every labelled atom also has strictly positive couplings.
 
 If the target is only known to lie in the **closed** convex hull, the justified conclusion is weaker: for every \(\varepsilon>0\), there is a finite ensemble with at most 257 base atoms whose invariant feature vector is within \(\varepsilon\) of the target. Closed-convex-hull membership alone does **not** imply an exact finite ensemble with 257 atoms; the target may lie on the closure boundary but outside the (nonclosed) convex hull.
 
