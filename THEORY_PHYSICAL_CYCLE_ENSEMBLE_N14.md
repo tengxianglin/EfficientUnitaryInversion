@@ -36,14 +36,14 @@ a_6,a_5,a_4,a_3,a_2,a_1,\epsilon),
 \]
 Every entry of every base vector is strictly positive.
 
-**Claim.** There exists a strictly positive probability measure supported on the real cycle-exponential family such that
+**Claim.** There exists a strictly positive probability measure supported entirely on the strictly-positive-coupling real cycle-exponential family such that
 \[
 \boxed{
 \mathbb E_\mu\det Q(c)_{I,I}=\tau_I
 \quad\text{for every even }I\subseteq\{0,\ldots,13\}.
 }
 \]
-The measure is the D14 symmetrization of 85 base atoms, hence has 2,380 labelled atoms counting multiplicity. The exact-real weights are defined by the unique solution of the 85-by-85 moment system below; they are not the rounded discovery LP weights.
+The measure is the D14 symmetrization of 85 base atoms, hence has 2,380 labelled atoms counting multiplicity; all can be represented with strictly positive couplings. The exact-real weights are defined by the unique solution of the 85-by-85 moment system below; they are not the rounded discovery LP weights.
 
 ## 1. Physical and symmetry structure
 
@@ -64,7 +64,7 @@ The last two identities follow because Q is orthogonally conjugate to D, which h
 
 Let D14 act by cycle rotations and reflections. Conjugating a cycle generator by a dihedral permutation gives another legal real cycle generator (a reflection can reverse the orientation convention and hence the coupling signs). The physical domain in Issue #7 allows unrestricted real couplings. Thus D14 symmetrization remains inside the physical family. For even-order principal minors, the possible global sign change under a bipartition-swapping reflection has no effect.
 
-For each base atom a, average its feature vector over the 28 D14 images. The resulting measure is
+For any even cycle, the bipartition gauge gives Q(-c)=D Q(c) D, so every principal minor is unchanged by c to -c. A raw reflection sends a positive coupling vector to the negative of a permuted vector; replacing it by its global negative gives a strictly positive permutation with identical even-minor features. Hence all 2,380 labelled atoms in the D14 symmetrization can be represented with strictly positive couplings. The raw signed reflection action does not itself preserve positivity; the gauge is essential.\n\nFor each base atom a, average its feature vector over the 28 D14 images. The resulting measure is
 \[
 \mu=\sum_{a=1}^{85}w_a\,
 \frac1{28}\sum_{g\in D_{14}}\delta_{g\cdot c^{(a)}}.
@@ -180,7 +180,7 @@ The successful 512-bit workflow is [46266713760](https://github.com/tengxianglin
 
 ## 6. Scope
 
-**Proved:** complete N=14 balanced-slice even-principal-minor convex-hull membership for the real nearest-neighbour cycle-exponential family, with 85 strictly positive base coupling vectors and strictly positive exact-real weights.
+**Proved:** complete N=14 balanced-slice even-principal-minor convex-hull membership for the nearest-neighbour cycle-exponential family, with 85 strictly positive base coupling vectors, strictly positive exact-real weights, and a gauge-corrected representation of all 2,380 symmetrized atoms with strictly positive couplings.
 
 **Not implied:** N=42 convex-hull membership, a construction for all even N, minimality of the 85-atom support, or a Choi trace-distance / channel diamond-distance bound. The result concerns the complete even-principal-minor (equivalently, the associated program-mass) moment hierarchy under the stated physical family.
 
