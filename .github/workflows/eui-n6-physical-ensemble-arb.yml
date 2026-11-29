@@ -1,0 +1,43 @@
+name: EUI exact N=6 physical balanced-slice ensemble
+on:
+  push:
+    branches: [main]
+    paths:
+      - "THEORY_N6_EXACT_PHYSICAL_CYCLE_ENSEMBLE.md"
+      - "verify_n6_cycle_physical_balanced_slice_ensemble_arb.py"
+      - "MANUSCRIPT_AUDIT_ADDENDUM_RUN89_N6_2026-11-29.md"
+      - ".github/workflows/eui-n6-physical-ensemble-arb.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exact-n6-ensemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned Arb interval backend
+        run: python -m pip install "python-flint==0.8.0"
+      - name: Compile and run 256-bit Krawczyk certificate
+        run: |
+          python -m py_compile verify_n6_cycle_physical_balanced_slice_ensemble_arb.py
+          python verify_n6_cycle_physical_balanced_slice_ensemble_arb.py
+      - name: Re-run verifier and check deterministic evidence
+        run: |
+          cp evidence/n6_cycle_physical_balanced_slice_ensemble_arb.json /tmp/eui-n6-certificate.json
+          python verify_n6_cycle_physical_balanced_slice_ensemble_arb.py
+          cmp /tmp/eui-n6-certificate.json evidence/n6_cycle_physical_balanced_slice_ensemble_arb.json
+      - name: Commit generated Arb evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n6_cycle_physical_balanced_slice_ensemble_arb.json
+          git commit -m "Record certified N=6 physical ensemble"
+          git push origin HEAD:main
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n6-physical-ensemble-arb
+          path: evidence/n6_cycle_physical_balanced_slice_ensemble_arb.json
