@@ -79,3 +79,8 @@ Still open:
 ## Next highest-value action
 
 Advance to N=16 with the same disciplined sequence: derive the exact D16 orbit-incidence coordinate basis (paying special attention to the self-complementary eighth-order layer because (det Q=+1) at N=16), then test a reflection-symmetric 15-site path family with an eight-parameter positive base coupling. Any finite-pool solution must be frozen and independently Arb-certified; any finite-pool dual must be priced continuously before being interpreted as a converse.
+
+
+## Additional exact geometric consequence
+
+The certified nonzero 85-by-85 augmented moment determinant shows that the 85 D14-invariant physical feature points are affinely independent. Together with strict positivity of every exact-real barycentric weight, this places the target in the relative interior of their 84-dimensional simplex. Thus the N=14 physical moment body has full affine dimension 84 in the allowed invariant coordinate space, and the target is an interior point. This gives qualitative local robustness to sufficiently small perturbations of the 84 target coordinates; no explicit numerical radius was computed.
