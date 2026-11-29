@@ -38,11 +38,11 @@ jobs:
         run: |
           git diff --check
           sha256sum evidence/n12_positive_cycle_ensemble_atoms.json evidence/n12_positive_cycle_ensemble_arb.json
-      - name: Commit regenerated input and Arb certificate
+      - name: Commit regenerated input and exact incidence/Arb certificates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+actions-bot@users.noreply.github.com"
-          git add evidence/n12_positive_cycle_ensemble_atoms.json evidence/n12_positive_cycle_ensemble_arb.json
+          git add evidence/n12_positive_cycle_ensemble_atoms.json evidence/n12_positive_cycle_ensemble_arb.json evidence/n12_moment_incidence_reduction.json
           if ! git diff --cached --quiet; then
             git commit -m "Certify exact N12 positive physical cycle ensemble"
             git pull --rebase origin main
