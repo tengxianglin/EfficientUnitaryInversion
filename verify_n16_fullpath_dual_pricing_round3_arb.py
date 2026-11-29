@@ -35,7 +35,7 @@ PARENTS = [
     (
         ROOT / "evidence/n16_fullpath_dual_pricing_round2_input.json",
         ROOT / "evidence/n16_fullpath_dual_pricing_round2_arb.json",
-        "arb_certified_n16_fullpath_round3_physical_escape_of_candidate_dual",
+        "arb_certified_n16_fullpath_round2_physical_escape_of_candidate_dual",
     ),
 ]
 COORDINATES = ROOT / "evidence/d16_moment_incidence_reduction.json"
@@ -218,7 +218,7 @@ def main() -> None:
     if not phi_target > 0:
         raise AssertionError(f"full-path functional is not positive on target: {phi_target}")
     if phi_atom > 0:
-        atom_status = "arb_certified_n16_fullpath_round2_physical_escape_of_candidate_dual"
+        atom_status = "arb_certified_n16_fullpath_round3_physical_escape_of_candidate_dual"
     elif phi_atom < 0:
         atom_status = "arb_certified_n16_fullpath_round3_priced_atom_does_not_escape"
     else:
