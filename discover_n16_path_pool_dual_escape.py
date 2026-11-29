@@ -93,9 +93,9 @@ def feature_vector(path: np.ndarray) -> np.ndarray:
         blocks = q[subsets[:, :, None], subsets[:, None, :]]
         determinants = np.linalg.det(blocks)
         sums = np.bincount(group_ids, weights=determinants, minlength=FEATURE_COUNT)
-        result[GROUP_COUNTS > 0] = (
-            sums[GROUP_COUNTS > 0] / GROUP_COUNTS[GROUP_COUNTS > 0]
-        )
+        counts = np.bincount(group_ids, minlength=FEATURE_COUNT)
+        active = counts > 0
+        result[active] = sums[active] / counts[active]
     return result
 
 
