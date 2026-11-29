@@ -139,6 +139,7 @@ def main():
     quartic_columns = []
     sixth_columns = []
     atom_records = []
+    non_monomial_witnesses = []
     for atom_index, couplings in enumerate(atoms):
         rotation = build_rotation(couplings)
         q = build_q(rotation)
@@ -163,6 +164,18 @@ def main():
         det_q = q.det()
         if not det_q.contains(1):
             raise AssertionError(f"atom {atom_index}: det(Q) does not enclose one: {det_q}")
+        # Two rigorously nonzero entries in one row certify that this atom is
+        # not a signed permutation. Signed-permutation conjugation preserves
+        # this property for every D12 image.
+        if rotation[0, 0].contains(0) or rotation[0, 1].contains(0):
+            raise AssertionError(f"atom {atom_index}: row-0 non-monomial witness is unresolved")
+        non_monomial_witness = {
+            "atom_index": atom_index,
+            "row": 0,
+            "columns": [0, 1],
+            "entry_intervals": [str(rotation[0, 0]), str(rotation[0, 1])],
+        }
+        non_monomial_witnesses.append(non_monomial_witness)
 
         pair_values = [orbit_average(q, orbit) for orbit in pair_groups]
         quartic_values = [orbit_average(q, orbit) for orbit in quartic_groups]
@@ -177,6 +190,7 @@ def main():
             "det_R_interval": str(det_r),
             "det_Q_interval": str(det_q),
             "trace_Q_interval": str(trace_q),
+            "non_monomial_witness": non_monomial_witness,
         })
 
     # Five pair + seventeen quartic + twelve sixth coordinates, plus
@@ -252,6 +266,9 @@ def main():
         "dihedral_group_order": 24,
         "labelled_symmetrized_atom_count_with_multiplicity": 840,
         "all_base_couplings_strictly_positive": True,
+        "all_base_atoms_non_monomial": True,
+        "all_symmetrized_atoms_non_monomial": True,
+        "non_monomial_witnesses": non_monomial_witnesses,
         "minimum_base_coupling_exact": str(min(min(row) for row in atoms)),
         "maximum_base_coupling_exact": str(max(max(row) for row in atoms)),
         "moment_coordinate_counts": {"pair": 5, "quartic": 17, "sixth": 12, "normalization": 1},
@@ -265,6 +282,7 @@ def main():
         "moment_matrix_determinant_interval": str(determinant),
         "exact_real_weight_intervals": [str(value) for value in weight_intervals],
         "minimum_exact_real_weight_interval": str(min(weight_intervals)),
+        "all_exact_real_weights_strictly_positive": True,
         "strictly_positive_exact_real_weights": True,
         "weight_sum_interval": str(sum(weight_intervals, arb(0))),
         "pair_orbit_residual_intervals": [str(value) for value in pair_residuals],
@@ -301,6 +319,7 @@ def main():
         "input_sha256": result["input_sha256"],
         "moment_matrix_determinant_interval": result["moment_matrix_determinant_interval"],
         "minimum_exact_real_weight_interval": result["minimum_exact_real_weight_interval"],
+        "all_base_atoms_non_monomial": result["all_base_atoms_non_monomial"],
         "weight_sum_interval": result["weight_sum_interval"],
         "pair_quartic_sixth_residual_counts": [len(pair_residuals), len(quartic_residuals), len(sixth_residuals)],
         "output": str(OUTPUT.relative_to(ROOT)),
