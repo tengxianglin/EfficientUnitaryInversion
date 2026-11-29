@@ -91,3 +91,22 @@ This is a concrete warning against promoting an individual matching-atom reachab
 ## Scope
 
 This proves exact physical convex-hull membership only for the four-cycle instance. It neither proves nor disproves membership for \(N=42\), does not extend the four-atom construction to \(N\ge6\), and gives no Choi- or diamond-distance statement.
+
+## Exact limitation of the translated single-edge ansatz at N=6
+
+This does not rule out general six-cycle physical ensembles, but it shows that the N=4 construction cannot be copied verbatim.
+
+Take six atoms, one for each cycle edge, all with the same rotation cosine \(x=\cos\theta\), and average them uniformly. For a pair \(I=\{i,k\}\), the edge-rotation minor is \(x\) exactly when the edge crosses the cut \(\partial I\), and is \(1\) otherwise. Hence
+\[
+m(I)=1-\frac{|\partial I|}{6}(1-x).
+\]
+For a pair at cyclic distance \(d\), \(|\partial I|=2\) when \(d=1\), and \(|\partial I|=4\) when \(d=2\) or \(d=3\). Therefore
+\[
+m_{d=2}=m_{d=3}=\frac{1+2x}{3}.
+\]
+But the N=6 balanced-slice pair target is
+\[
+\tau_{\{i,i+2\}}=-\frac15,\qquad
+\tau_{\{i,i+3\}}=+\frac15.
+\]
+The two target values differ, while the ansatz forces them to be equal. Thus no choice of a common single-edge angle \(x\) makes the uniformly translated single-edge ensemble solve N=6. This excludes only that one-parameter ansatz, not a more general mixture or a general six-cycle exponential.
