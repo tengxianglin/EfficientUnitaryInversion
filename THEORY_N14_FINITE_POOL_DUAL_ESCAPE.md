@@ -45,7 +45,7 @@ python -m py_compile verify_n14_finite_pool_dual_escape_arb.py
 python verify_n14_finite_pool_dual_escape_arb.py
 ```
 
-The Arb certificate treats all input decimals as exact rationals, computes the 14-by-14 matrix exponential with outward-rounded ball arithmetic, evaluates the 84 orbit averages, and proves strict negativity of both displayed functional values. The incidence verifier separately certifies the exact N=14 coordinate ordering and the N=42 Burnside audit.
+The Arb certificate treats all input decimals as exact rationals, computes the 14-by-14 matrix exponential with outward-rounded ball arithmetic, evaluates the 84 orbit averages, and proves strict negativity of both displayed functional values. At 512 bits it returns\n\n- target: `[-0.024327907499373776223776223776223776223776223776223776223776223776223776223776223776223776223776223776223776223776223776223776223776223776223776223776224 +/- 8.89e-154]`;\n- physical escape: `[-0.97917254624047816667697329329030309228626666797506233694942214138902081423193986635908953789446906995300495458722490686559489880993022870112551675379 +/- 2.06e-150]`.\n\nBoth upper endpoints are strictly negative. The same run encloses `det(R)` around one and certifies row-0 entries 0 and 1 as nonzero. [GitHub Actions run 46259415666](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46259415666) succeeded and committed the machine certificates at `32db9eaa35c40d1928c460890f1580d6db828c79`. The incidence verifier separately certifies the exact N=14 coordinate ordering and the N=42 Burnside audit.
 
 ## What is and is not proved
 
