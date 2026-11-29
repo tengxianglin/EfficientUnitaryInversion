@@ -1,0 +1,96 @@
+name: EUI N42 twelve-quartic discovery, Arb certification, and full audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - "discover_n42_period_two_twelve_quartic_six_degree8_ensemble.py"
+      - "verify_n42_period_two_twelve_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.py"
+      - "discover_n42_period_two_period_two_eleven_quartic_six_degree8_ensemble.py"
+      - "discover_n42_period_two_eleven_quartic_six_degree8_ensemble.py"
+      - "verify_n42_period_two_eleven_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eleven_quartic_six_degree8_all_quartics_arb.py"
+      - "verify_n42_period_two_ten_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py"
+      - "evidence/n42_period_two_eleven_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_eleven_quartic_six_degree8_all_quartics_arb.json"
+      - ".github/workflows/eui-n42-twelve-quartic-full-audit.yml"
+  pull_request:
+    paths:
+      - "discover_n42_period_two_twelve_quartic_six_degree8_ensemble.py"
+      - "verify_n42_period_two_twelve_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.py"
+      - "discover_n42_period_two_eleven_quartic_six_degree8_ensemble.py"
+      - "verify_n42_period_two_eleven_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eleven_quartic_six_degree8_all_quartics_arb.py"
+      - "verify_n42_period_two_ten_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py"
+      - "evidence/n42_period_two_eleven_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_eleven_quartic_six_degree8_all_quartics_arb.json"
+      - ".github/workflows/eui-n42-twelve-quartic-full-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-n42-twelve-quartic-full-audit
+  cancel-in-progress: true
+jobs:
+  discover-certify-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned numerical and Arb dependencies
+        run: python -m pip install "numpy==2.3.5" "scipy==1.17.0" "python-flint==0.9.0"
+      - name: Validate parent support and full audit
+        run: |
+          python -m pip check
+          python -m json.tool evidence/n42_period_two_eleven_quartic_six_degree8_atoms.json > /dev/null
+          python -m json.tool evidence/n42_period_two_eleven_quartic_six_degree8_all_quartics_arb.json > /dev/null
+      - name: Compile discovery and exact verifiers
+        run: |
+          python -m py_compile             discover_n42_period_two_twelve_quartic_six_degree8_ensemble.py             discover_n42_period_two_eleven_quartic_six_degree8_ensemble.py             discover_n42_period_two_ten_quartic_six_degree8_ensemble.py             verify_n42_period_two_six_quartic_ensemble_arb.py             verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_ten_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_eleven_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_eleven_quartic_six_degree8_all_quartics_arb.py             verify_n42_period_two_twelve_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.py
+      - name: Run deterministic three-seed 150000-column discovery
+        run: |
+          python discover_n42_period_two_twelve_quartic_six_degree8_ensemble.py
+          python -m json.tool evidence/n42_period_two_twelve_quartic_six_degree8_atoms.json > /dev/null
+          python -m json.tool evidence/n42_period_two_twelve_quartic_six_degree8_discovery.json > /dev/null
+          git diff --check
+      - name: Sync latest main before certification
+        if: github.event_name == 'push'
+        run: git pull --rebase origin main
+      - name: Certify all 861 pairs, 777 defining quartics, and six degree-eight probes
+        run: python verify_n42_period_two_twelve_quartic_six_degree8_ensemble_arb.py
+      - name: Audit all 1440 quartic D42 orbits and 111930 four-subsets
+        run: python verify_n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.py
+      - name: Commit frozen support and independent Arb certificates
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n42_period_two_twelve_quartic_six_degree8_atoms.json
+          git add evidence/n42_period_two_twelve_quartic_six_degree8_discovery.json
+          git add evidence/n42_period_two_twelve_quartic_six_degree8_ensemble_arb.json
+          git add evidence/n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify N42 twelve-quartic period-two partial ensemble"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload discovery and certification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n42-twelve-quartic-full-audit
+          path: |
+            evidence/n42_period_two_twelve_quartic_six_degree8_atoms.json
+            evidence/n42_period_two_twelve_quartic_six_degree8_discovery.json
+            evidence/n42_period_two_twelve_quartic_six_degree8_ensemble_arb.json
+            evidence/n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.json
+          if-no-files-found: error
