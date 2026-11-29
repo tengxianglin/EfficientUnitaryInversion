@@ -2,7 +2,7 @@
 
 ## Scope
 
-This note records the exact symmetry reduction used by the N=16 moment experiments and states precisely what the Caratheodory support bound does—and does not—say. The physical family here is the **full real-coupling family** (c\in\mathbb R^{16}). The positive-coupling searches in Runs 99–100 are discovery subfamilies only.
+This note records the exact symmetry reduction used by the N=16 moment experiments and states precisely what the Caratheodory support bound does—and does not—say. The theorem below applies to the full real-coupling family. By the gauge-corrected positive-cone theorem in [THEORY_EVEN_CYCLE_POSITIVE_GAUGE_SYMMETRIZATION.md](THEORY_EVEN_CYCLE_POSITIVE_GAUGE_SYMMETRIZATION.md), the same invariant-feature equivalence also holds when all 16 couplings are required to be strictly positive.
 
 Let indices be in \(\mathbb Z_{16}\), let
 \[
@@ -64,7 +64,7 @@ Then the following are equivalent:
 1. \(\tau\) belongs to the convex hull of the full physical moment vectors \(\{v(c):c\in\mathbb R^{16}\}\).
 2. The 256-coordinate target \(\tau_{\rm inv}\) belongs to \(\operatorname{conv}\{\phi(c):c\in\mathbb R^{16}\}\).
 
-The same equivalence holds with **closed convex hull** in place of convex hull.
+The same equivalence holds with **closed convex hull** in place of convex hull. The same statement also holds with the coupling domain restricted to (0,infinity)^16, because the gauge-corrected dihedral edge action preserves strict positivity and induces the same even-minor orbit action.
 
 *Proof.* Since \(\tau\) is invariant, \(\Pi\tau=\tau\). If \(\tau\) is a convex combination of physical moment vectors, applying the linear map \(\Pi\) gives the same target as a convex combination of orbit-averaged physical vectors. Conversely, if a convex combination of orbit-averaged vectors equals \(\tau\), replace each base atom \(c\) by the uniform finite ensemble \(\{\rho_g c:g\in G\}\). Lemma 1 shows that every member remains in the full real-coupling physical family, and the group-averaged raw moment vector is exactly the orbit average. Thus the resulting physical ensemble has all target coordinates. The argument extends to closures because \(\Pi\) is continuous and linear, and finite group averaging preserves convex combinations and limits. \(\square\)
 
@@ -74,7 +74,7 @@ The invariant feature space has 256 real coordinates. If
 \[
 \tau_{\rm inv}\in\operatorname{conv}\{\phi(c):c\in\mathbb R^{16}\},
 \]
-then Caratheodory's theorem gives an **exact** representation using at most 257 base coupling vectors:
+then Caratheodory's theorem gives an **exact** representation using at most 257 base coupling vectors. This also holds for the positive-coupling feature family, in which case every base vector can be chosen strictly positive:
 \[
 \tau_{\rm inv}=\sum_{a=1}^{m}p_a\phi(c^{(a)}),
 \qquad m\le257,\quad p_a>0,\quad\sum_ap_a=1.
@@ -83,16 +83,11 @@ After D16 symmetrization this gives a physical ensemble with at most \(32m\le822
 
 If the target is only known to lie in the **closed** convex hull, the justified conclusion is weaker: for every \(\varepsilon>0\), there is a finite ensemble with at most 257 base atoms whose invariant feature vector is within \(\varepsilon\) of the target. Closed-convex-hull membership alone does **not** imply an exact finite ensemble with 257 atoms; the target may lie on the closure boundary but outside the (nonclosed) convex hull.
 
-## Important domain caveat — positive couplings are not D16-invariant
+## Positive-cone correction — raw signs versus gauge-corrected action
 
-Reflection reverses edge orientation and sends some couplings to their negatives. Thus \(\rho_\pi\) preserves \(\mathbb R^{16}\), but generally does **not** preserve \((0,\infty)^{16}\). Consequently:
+The raw signed reflection action does not preserve the positive orthant, but this does **not** obstruct positive-coupling symmetrization. For even N, D A(c) D = -A(c) and Q(-c) = D Q(c) D, so every principal minor is invariant under global coupling sign reversal. Composing a raw reflection with this gauge gives an ordinary positive permutation of the undirected edge couplings. Therefore a positive-coupling invariant-feature ensemble can be promoted to a complete raw even-moment ensemble with every symmetrized coupling still strictly positive. The proof is in [THEORY_EVEN_CYCLE_POSITIVE_GAUGE_SYMMETRIZATION.md](THEORY_EVEN_CYCLE_POSITIVE_GAUGE_SYMMETRIZATION.md).
 
-- the symmetry/membership equivalence above is a theorem for the full real-coupling family;
-- a positive-coupling base-atom search is a valid discovery restriction for finding physical atoms;
-- a positive-coupling primal ensemble in the 256 orbit coordinates cannot be promoted to a full raw-moment ensemble by D16 symmetrization while claiming all symmetrized couplings remain positive;
-- failure to find a positive-coupling ensemble cannot prove non-membership in the full real-coupling family.
-
-This distinction is essential when interpreting Runs 96–100.
+The positive moment body is not thereby proved equal to the full-real moment body. Failure to find a positive-coupling ensemble still cannot prove non-membership in the full real-coupling family.
 
 ## Relation to the frozen coordinate certificate
 
