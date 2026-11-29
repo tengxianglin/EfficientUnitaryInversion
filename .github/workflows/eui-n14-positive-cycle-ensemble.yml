@@ -1,0 +1,55 @@
+name: EUI N14 exact positive physical cycle ensemble
+on:
+  push:
+    branches: [main]
+    paths:
+      - "evidence/n14_positive_cycle_ensemble_path_atoms.json"
+      - "evidence/n14_positive_cycle_ensemble_arb.json"
+      - "verify_n14_positive_cycle_ensemble.py"
+      - "verify_dihedral_involution_incidence_ranks_n14_n42.py"
+      - "THEORY_PHYSICAL_CYCLE_ENSEMBLE_N14.md"
+      - ".github/workflows/eui-n14-positive-cycle-ensemble.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-n14-positive-cycle-ensemble
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned Arb dependency
+        run: python -m pip install "python-flint==0.9.0"
+      - name: Compile independent exact verifiers
+        run: |
+          python -m py_compile verify_n14_positive_cycle_ensemble.py verify_dihedral_involution_incidence_ranks_n14_n42.py
+      - name: Verify exact D14 incidence ranks and N42 orbit audit
+        run: python verify_dihedral_involution_incidence_ranks_n14_n42.py
+      - name: Certify N14 exact-real positive physical ensemble
+        run: python verify_n14_positive_cycle_ensemble.py
+      - name: Check whitespace and freeze deterministic evidence
+        run: |
+          git diff --check
+          sha256sum evidence/n14_positive_cycle_ensemble_path_atoms.json evidence/n14_positive_cycle_ensemble_arb.json
+      - name: Commit exact-real certificate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n14_positive_cycle_ensemble_arb.json evidence/dihedral_involution_incidence_ranks_n14_n42.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify exact N14 positive physical cycle ensemble"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload exact-real certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n14-positive-cycle-ensemble-arb
+          path: evidence/n14_positive_cycle_ensemble_arb.json
+          if-no-files-found: error
