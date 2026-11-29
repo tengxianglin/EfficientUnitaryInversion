@@ -1,0 +1,31 @@
+{
+  "base_orbit_count": 48,
+  "conclusion": "The 48x48 defining moment matrix is nonsingular, so its 48 defining equations have a unique real weight vector. That unique vector gives a twelfth-quartic residual interval excluding zero. Hence no real reweighting, including no nonnegative reweighting or support deletion, of these 48 translation-paired atom orbits can match the twelfth quartic target while preserving the 48 defining equations. Any law on the 96 labelled atoms that matched the translation-invariant full target could be averaged over the one-site translation within this same support, reducing to the excluded paired-weight case.",
+  "defining_matrix_determinant_interval": "[2.0720624754837657975058114492408258085728083656022396968006321678425468175682355944093235600482392890313820486055703154032509470185142e-67 +/- 2.58e-201]",
+  "defining_system": {
+    "degree8_harmonic_probes": 6,
+    "equations": 48,
+    "normalization": 1,
+    "pair_features": 30,
+    "quartic_D42_orbits": 11
+  },
+  "excluded_next_quartic_representative": [
+    0,
+    4,
+    12,
+    32
+  ],
+  "next_quartic_moment_interval": "[0.00187587874915034675140627519791650887474568836460866377252783500710618618513492200354642105181823844314656088979394572473805587 +/- 2.04e-129]",
+  "next_quartic_orbit_size": 84,
+  "next_quartic_residual_excludes_zero": true,
+  "next_quartic_residual_interval": "[-2.93858729578201689409605085367297862191560344431912275166869066421694790031092138381950057934164733364063301739078263820304e-7 +/- 6.48e-130]",
+  "next_quartic_target": "1/533",
+  "physical_label_count": 96,
+  "precision_bits": 512,
+  "schema": "eui_n42_run85_same_support_reweighting_no_go_arb_v1",
+  "scope": "Finite-support exclusion only. This does not exclude a different period-two support, a larger support, non-period-two cycle couplings, or the full continuous physical family.",
+  "source_atom_input_sha256": "889f05617f0c55670d5ba6021475fc27fbdfcfbcf89cb3bafa7ebd5c3b886987",
+  "status": "certified_no_reweighting_of_frozen_96_label_support",
+  "unique_defining_weight_vector_minimum_interval": "[0.00048514659453285348677483394694657012645690545957678298595249601490961203321495902538926262919018875983749204590830067420889312268849 +/- 6.07e-135]",
+  "weight_sum_interval": "[1.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 2.16e-127]"
+}
