@@ -1,0 +1,75 @@
+name: EUI Run-86 optimal quartic-harmonic chi-square certificate
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verify_n42_run86_optimal_quartic_chi_square_arb.py"
+      - "verify_n42_period_two_twelve_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.py"
+      - "verify_n42_period_two_eleven_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py"
+      - "evidence/n42_period_two_twelve_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_twelve_quartic_six_degree8_discovery.json"
+      - "evidence/n42_period_two_twelve_quartic_six_degree8_ensemble_arb.json"
+      - "evidence/n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.json"
+      - ".github/workflows/eui-n42-run86-optimal-quartic-chi-square.yml"
+  pull_request:
+    paths:
+      - "verify_n42_run86_optimal_quartic_chi_square_arb.py"
+      - "verify_n42_period_two_twelve_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.py"
+      - "verify_n42_period_two_eleven_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_ensemble_arb.py"
+      - "verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py"
+      - "evidence/n42_period_two_twelve_quartic_six_degree8_atoms.json"
+      - "evidence/n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.json"
+      - ".github/workflows/eui-n42-run86-optimal-quartic-chi-square.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-n42-run86-optimal-quartic-chi-square
+  cancel-in-progress: true
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned Arb dependency
+        run: python -m pip install "python-flint==0.9.0"
+      - name: Validate inputs and compile
+        run: |
+          python -m pip check
+          python -m json.tool evidence/n42_period_two_twelve_quartic_six_degree8_atoms.json > /dev/null
+          python -m json.tool evidence/n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.json > /dev/null
+          python -m py_compile             verify_n42_period_two_six_quartic_ensemble_arb.py             verify_n42_period_two_six_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_eight_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_eleven_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_twelve_quartic_six_degree8_ensemble_arb.py             verify_n42_period_two_twelve_quartic_six_degree8_all_quartics_arb.py             verify_n42_run86_optimal_quartic_chi_square_arb.py
+      - name: Recompute the 861 pair and 1440 quartic Arb audits, all 11480 down relations, and the optimal quartic bound
+        run: python verify_n42_run86_optimal_quartic_chi_square_arb.py
+      - name: Validate output and diff
+        run: |
+          python -m json.tool evidence/n42_run86_optimal_quartic_chi_square_arb.json > /dev/null
+          git diff --check
+      - name: Commit optimal harmonic certificate
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n42_run86_optimal_quartic_chi_square_arb.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify Run-86 optimal quartic-harmonic chi-square bound"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n42-run86-optimal-quartic-chi-square
+          path: evidence/n42_run86_optimal_quartic_chi_square_arb.json
+          if-no-files-found: error
