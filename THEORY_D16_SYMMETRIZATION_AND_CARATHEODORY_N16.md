@@ -101,6 +101,6 @@ The exact coordinate file reports 256 free invariant coordinates:
 7\text{ pair}+51\text{ quartic}+133\text{ sixth}
 +65\text{ eighth/complement}=256,
 \]
-with 32,768 even subsets in total and \(\det Q=+1\). The 65 eighth-order coordinates are the complement classes of the 257 D16 eighth-order orbits; they must not be dropped. The machine certificate is the authority for the exact representative lists and incidence identities.
+with 32,768 even subsets in total and \(\det Q=+1\). At order eight there are 440 raw D16 orbits; complement identifies these into 257 classes (74 fixed and 183 paired). The exact seventh-to-eighth incidence matrix has rank 192 on those 257 classes, leaving 65 free eighth-order coordinates. Thus the 65 are **not** the total number of complement classes: they are the residual independent coordinates after the incidence constraints. All 65 must be retained. The machine certificate is the authority for the exact representative lists and incidence identities.
 
 The present note is a structural reduction, not a membership result. It does not certify an N=16 positive ensemble, a global separator, an N=42 theorem, or a Choi/diamond-distance bound.
