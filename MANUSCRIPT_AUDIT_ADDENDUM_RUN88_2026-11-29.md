@@ -51,6 +51,12 @@ This replaces Run 87's loose upper bound 44,040,193 by an exact count, tightenin
 
 The Krawtchouk chain itself is established perfect-state-transfer technology: Christandl et al., Phys. Rev. Lett. 92, 187902 (2004), arXiv:quant-ph/0309131. The contribution here is its use, together with the half-turn trace obstruction, to obtain an iff classification for the EUI signed-matching atoms.
 
+## Additional exact corollary: matching-only measures already fail at order two
+
+Every block reversal pairs opposite parities. For any same-parity pair \(I=\{i,j\}\), every reachable signed matching atom has \(\det(R_M)_{I,I}=0\), while the balanced-slice target is \(\tau_I=-1/41\). Thus any measure supported only on individually reachable matching atoms has a strict second-order coordinate gap \(1/41\), and its total-variation distance from the uniform matching-index measure is at least \(1/82\).
+
+This excludes a replacement of the unrestricted perfect-matching ensemble by a measure on the reachable matching subset. It does not exclude measures over non-permutation physical cycle exponentials.
+
 ## Scope
 
 This is an exact classification of **individual atoms in the perfect-matching representation**. It does not prove that the balanced-slice target is outside the closed convex hull of all cycle exponentials, because a different measure on non-permutation cycle exponentials may reproduce the target. No Choi- or diamond-distance bound follows. The proof assumes arbitrary real couplings; a sign-restricted control domain needs a separate result.

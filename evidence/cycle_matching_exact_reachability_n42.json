@@ -112,6 +112,12 @@
       "start_parity": 1
     }
   ],
+  "matching_only_pair_moment_obstruction": {
+    "absolute_coordinate_gap_exact": "1/41",
+    "matching_measure_tv_lower_bound_exact": "1/82",
+    "same_parity_pair_reachable_expectation_exact": "0",
+    "same_parity_pair_target_exact": "-1/41"
+  },
   "multi_block_numerical_tolerance": "3e-10",
   "multi_block_tests": [
     {

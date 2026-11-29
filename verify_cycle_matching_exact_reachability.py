@@ -112,6 +112,9 @@ def verify():
         expected = exact_reachable_count(n)
         if observed != expected:
             raise AssertionError(f"n={n}: enumerated {observed}, formula {expected}")
+        for matching in block_reflection_matchings(2 * n):
+            if any((left - right) % 2 == 0 for left, right in matching):
+                raise AssertionError(f"same-parity pair in a block-reflection matching at N={2*n}")
         small_counts.append({"n": n, "N": 2 * n, "enumerated": observed, "formula": expected})
 
     block_cases = []
@@ -166,6 +169,13 @@ def verify():
     if trace_obstruction.denominator == 1:
         raise AssertionError("half-turn trace obstruction unexpectedly vanished")
 
+    same_parity_pair_target = Fraction(-1, 41)
+    reachable_matching_pair_expectation = Fraction(0, 1)
+    pair_coordinate_gap = abs(same_parity_pair_target - reachable_matching_pair_expectation)
+    matching_measure_tv_lower_bound = pair_coordinate_gap / 2
+    if pair_coordinate_gap != Fraction(1, 41) or matching_measure_tv_lower_bound != Fraction(1, 82):
+        raise AssertionError("same-parity pair-moment obstruction mismatch")
+
     result = {
         "schema": "eui_cycle_matching_exact_reachability_n42_v1",
         "status": "exact_signed_matching_reachability_classified",
@@ -183,6 +193,12 @@ def verify():
         "half_turn_trace_contradiction": {
             "required_integer_sum": str(trace_obstruction),
             "is_integer": False,
+        },
+        "matching_only_pair_moment_obstruction": {
+            "same_parity_pair_reachable_expectation_exact": str(reachable_matching_pair_expectation),
+            "same_parity_pair_target_exact": str(same_parity_pair_target),
+            "absolute_coordinate_gap_exact": str(pair_coordinate_gap),
+            "matching_measure_tv_lower_bound_exact": str(matching_measure_tv_lower_bound),
         },
         "small_n_exhaustive_counts": small_counts,
         "krawtchouk_block_tests": block_cases,

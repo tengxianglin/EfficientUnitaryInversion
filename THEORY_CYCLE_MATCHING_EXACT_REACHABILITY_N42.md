@@ -187,6 +187,33 @@ Primary reference for the Krawtchouk chain:
 
 - M. Christandl, N. Datta, A. Ekert, and A. J. Landahl, “Perfect state transfer in quantum spin networks,” *Physical Review Letters* **92**, 187902 (2004), [arXiv:quant-ph/0309131](https://arxiv.org/abs/quant-ph/0309131), [DOI: 10.1103/PhysRevLett.92.187902](https://doi.org/10.1103/PhysRevLett.92.187902).
 
+### 5. Immediate second-order separation for matching-only measures
+
+Every block-reversal pair joins vertices of opposite parity, because
+\[
+(s+L-1-r)-(s+r)=L-1-2r
+\]
+is odd when \(L\) is even. Hence every individually reachable matching is bipartite with respect to the even/odd cycle partition.
+
+For a same-parity pair \(I=\{i,j\}\), no reachable matching pairs \(i\) with \(j\). Since \(R_M=P_MD\) is monomial, both columns of its \(2\times2\) principal submatrix indexed by \(I\) are zero, so
+\[
+\det (R_M)_{I,I}=0
+\]
+for every reachable matching atom and therefore for every probability measure supported on those atoms.
+
+The balanced-slice target instead has
+\[
+\tau_{\{i,j\}}=(-1)^{i+j+1}\frac1{41}=-\frac1{41}
+\qquad (i\equiv j\pmod2).
+\]
+Thus any measure supported only on individually reachable matching atoms has an exact second-order coordinate gap
+\[
+\boxed{\left|\mathbb E\det(R_M)_{I,I}-\tau_I\right|=\frac1{41}.}
+\]
+Because this feature is bounded in absolute value by one, the total-variation distance between that matching-index measure and the uniform perfect-matching measure is at least \(1/82\).
+
+This rules out replacing the unrestricted perfect-matching ensemble by a measure supported only on its individually reachable matching atoms. It is still a matching-subfamily result: non-permutation cycle exponentials are not covered.
+
 ## Scope limitation
 
 The theorem classifies which atoms in the **particular signed perfect-matching representation** are individually of the form \(e^{A(c)}\). It does not show that the balanced-slice target is outside the closed convex hull of all cycle exponentials: a different positive measure supported on non-permutation \(e^{A(c)}\) may still reproduce every target moment. No Choi- or diamond-distance bound follows. The classification assumes arbitrary real couplings; a sign-restricted control domain would require a separate analysis.
