@@ -174,7 +174,7 @@ def verify():
         "classification": "R_M=e^{A(c)} iff M is a cyclic even-block reversal matching; the full-cycle half-turn is excluded",
         "exact_reachable_matching_count": count,
         "exact_count_formula": "2^(n+1)-n^2-2 for n=N/2, here n=21",
-        "total_perfect_matchings": total,
+        "total_perfect_matchings": str(total),
         "reachable_fraction_exact": str(fraction),
         "reachable_fraction_decimal": float(fraction),
         "previous_run87_upper_bound": old_run87_upper,
@@ -197,7 +197,7 @@ def verify():
     print(json.dumps({
         "status": result["status"],
         "exact_reachable_matching_count": count,
-        "total_perfect_matchings": total,
+        "total_perfect_matchings": str(total),
         "reachable_fraction_exact": str(fraction),
         "krawtchouk_block_max_abs_error": max_block_error,
         "multi_block_max_abs_error": max_multi_error,
