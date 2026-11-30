@@ -131,3 +131,36 @@ Run the standard-library verifier:
 - python verify_n16_cycle_cut_block_reversal_subfamily_no_go.py
 
 It writes the machine-readable exact certificate to evidence/n16_cycle_cut_block_reversal_subfamily_no_go.json. The hosted workflow reruns the exhaustive check and uploads the certificate.
+
+
+## 4. The same dual is crossed by a connected, strictly-positive physical atom
+
+The N=16 full-16D Run-102 search already contains a frozen physical atom with all 16 couplings strictly positive and a certified non-monomial witness. We independently priced that exact atom against the 15-orbit functional above using 512-bit Arb; all 15 orbit averages were recomputed from the exact rational coupling input.
+
+The certified intervals are
+\[
+L(Q_{102})=
+-0.0877567625687163011678558652272692\ldots
+\pm4.27\times10^{-151},
+\]
+and
+\[
+L(Q_{102})-L(\tau)=
+-0.0579400448618612659732451400297775\ldots
+\pm4.28\times10^{-151}.
+\]
+Thus
+\[
+\boxed{L(Q_{102})<L(\tau)<0\le L(Q_C)}
+\]
+for every cycle-cut spin-reversal block atom \(Q_C\).
+
+This is stronger than merely observing that the functional can become negative outside the restricted family: a connected strictly-positive physical atom lies strictly **below the target value**. Hence the Run-104 functional cannot be a global separating functional for the full N=16 physical family, even after allowing a threshold at \(L(\tau)\). The scalar projection of the target lies between two physical atom scores.
+
+This still does **not** prove full moment-vector membership: matching one scalar functional value is not matching all 256 invariant coordinates. It only proves that the exact restricted-family separator cannot be promoted to a full-family separator.
+
+Reproduction:
+- [Independent 512-bit Arb verifier](https://github.com/tengxianglin/EfficientUnitaryInversion/blob/main/verify_n16_cycle_cut_block_reversal_dual_fullpath_escape_arb.py)
+- [Machine certificate](https://github.com/tengxianglin/EfficientUnitaryInversion/blob/main/evidence/n16_cycle_cut_block_reversal_dual_fullpath_escape_arb.json)
+- [Workflow 46347112818](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46347112818), SUCCESS
+- Artifact 15344283275, SHA-256 a941b0122951f9ba3bd5e2d24d446c23ffe41d668c55c7a91370a1a626e3cc2e
