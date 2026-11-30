@@ -1,0 +1,48 @@
+name: EUI N16 cycle-cut block-reversal exact separator
+on:
+  push:
+    branches: [main]
+    paths:
+      - "THEORY_N16_CYCLE_CUT_BLOCK_REVERSAL_SUBFAMILY_NO_GO.md"
+      - "verify_n16_cycle_cut_block_reversal_subfamily_no_go.py"
+      - ".github/workflows/eui-n16-cycle-cut-block-reversal-no-go.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-n16-cycle-cut-block-reversal-no-go
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile exact verifier
+        run: python -m py_compile verify_n16_cycle_cut_block_reversal_subfamily_no_go.py
+      - name: Exhaust all 65,535 cycle-cut atoms with exact rational arithmetic
+        run: python verify_n16_cycle_cut_block_reversal_subfamily_no_go.py
+      - name: Check whitespace and evidence
+        run: |
+          git diff --check
+          python -m json.tool evidence/n16_cycle_cut_block_reversal_subfamily_no_go.json >/dev/null
+          sha256sum evidence/n16_cycle_cut_block_reversal_subfamily_no_go.json
+      - name: Commit exact certificate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n16_cycle_cut_block_reversal_subfamily_no_go.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify N16 cycle-cut block-reversal subfamily separator"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload exact certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n16-cycle-cut-block-reversal-separator
+          path: evidence/n16_cycle_cut_block_reversal_subfamily_no_go.json
+          if-no-files-found: error
