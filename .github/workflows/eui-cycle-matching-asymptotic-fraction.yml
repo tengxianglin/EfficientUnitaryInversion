@@ -1,0 +1,27 @@
+name: EUI cycle matching asymptotic fraction
+
+on:
+  push:
+    paths:
+      - 'verify_cycle_matching_asymptotic_fraction.py'
+      - 'evidence/cycle_matching_asymptotic_fraction.json'
+      - 'THEORY_CYCLE_MATCHING_ASYMPTOTIC_FRACTION.md'
+      - '.github/workflows/eui-cycle-matching-asymptotic-fraction.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recompute exact certificate
+        run: |
+          python -m py_compile verify_cycle_matching_asymptotic_fraction.py
+          cp evidence/cycle_matching_asymptotic_fraction.json /tmp/committed.json
+          python verify_cycle_matching_asymptotic_fraction.py
+          cmp --silent /tmp/committed.json evidence/cycle_matching_asymptotic_fraction.json
+      - name: Check clean evidence regeneration
+        run: git diff --exit-code -- evidence/cycle_matching_asymptotic_fraction.json
