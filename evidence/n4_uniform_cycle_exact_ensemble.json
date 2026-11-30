@@ -1,0 +1,123 @@
+{
+  "all_even_principal_minors_match": true,
+  "arithmetic": "exact Fractions in Q(sqrt(2)); no floating-point operations",
+  "cos_4t": "-1/3",
+  "coupling_expression": "c_0=c_1=c_2=c_3=arccos(-1/3)/4",
+  "couplings_strictly_positive": true,
+  "determinant_exact": "1",
+  "even_principal_minor_count": 8,
+  "orthogonality_exact": true,
+  "principal_minor_checks": [
+    {
+      "match": true,
+      "minor_exact": "1",
+      "order": 0,
+      "subset": [],
+      "target_exact": "1"
+    },
+    {
+      "match": true,
+      "minor_exact": "1/3",
+      "order": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "target_exact": "1/3"
+    },
+    {
+      "match": true,
+      "minor_exact": "-1/3",
+      "order": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "target_exact": "-1/3"
+    },
+    {
+      "match": true,
+      "minor_exact": "1/3",
+      "order": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "target_exact": "1/3"
+    },
+    {
+      "match": true,
+      "minor_exact": "1/3",
+      "order": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "target_exact": "1/3"
+    },
+    {
+      "match": true,
+      "minor_exact": "-1/3",
+      "order": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "target_exact": "-1/3"
+    },
+    {
+      "match": true,
+      "minor_exact": "1/3",
+      "order": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "target_exact": "1/3"
+    },
+    {
+      "match": true,
+      "minor_exact": "1",
+      "order": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_exact": "1"
+    }
+  ],
+  "projector_generator_identities_exact": true,
+  "rotation_matrix_rows": [
+    [
+      "1/3",
+      "sqrt(2)/3",
+      "2/3",
+      "-sqrt(2)/3"
+    ],
+    [
+      "-sqrt(2)/3",
+      "1/3",
+      "sqrt(2)/3",
+      "2/3"
+    ],
+    [
+      "2/3",
+      "-sqrt(2)/3",
+      "1/3",
+      "sqrt(2)/3"
+    ],
+    [
+      "sqrt(2)/3",
+      "2/3",
+      "-sqrt(2)/3",
+      "1/3"
+    ]
+  ],
+  "schema": "eui-n4-uniform-cycle-exact-ensemble-v1",
+  "scope": "N=4 only; no inference for larger cycles or channel distance",
+  "sin_4t": "2*sqrt(2)/3",
+  "site_count": 4,
+  "support_size": 1
+}\n
