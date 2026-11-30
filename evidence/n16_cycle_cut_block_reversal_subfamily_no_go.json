@@ -1,0 +1,212 @@
+{
+  "N": 16,
+  "all_atom_scores_nonnegative": true,
+  "arithmetic": "Python integers and fractions.Fraction only",
+  "atom_score_max_exact": "1373/2403",
+  "atom_score_min_exact": "0",
+  "atom_score_min_positive_exact": "1/2403",
+  "cut_patterns_checked": 65535,
+  "dihedral_cut_orbits": 2249,
+  "distinct_atom_score_count": 900,
+  "dual_denominator": 2403,
+  "dual_l1_norm_exact": "1",
+  "dual_terms": [
+    {
+      "coefficient": "-38/801",
+      "coefficient_numerator": -114,
+      "orbit_size": 1,
+      "representative": []
+    },
+    {
+      "coefficient": "-41/2403",
+      "coefficient_numerator": -41,
+      "orbit_size": 2,
+      "representative": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "coefficient": "-32/267",
+      "coefficient_numerator": -288,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        2
+      ]
+    },
+    {
+      "coefficient": "280/2403",
+      "coefficient_numerator": 280,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "coefficient": "-8/2403",
+      "coefficient_numerator": -8,
+      "orbit_size": 8,
+      "representative": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "coefficient": "32/267",
+      "coefficient_numerator": 288,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "coefficient": "16/2403",
+      "coefficient_numerator": 16,
+      "orbit_size": 8,
+      "representative": [
+        0,
+        2,
+        3,
+        5,
+        8,
+        10,
+        11,
+        13
+      ]
+    },
+    {
+      "coefficient": "-8/2403",
+      "coefficient_numerator": -8,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        2,
+        4,
+        10
+      ]
+    },
+    {
+      "coefficient": "-64/2403",
+      "coefficient_numerator": -64,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "coefficient": "32/2403",
+      "coefficient_numerator": 32,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        5
+      ]
+    },
+    {
+      "coefficient": "272/2403",
+      "coefficient_numerator": 272,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "coefficient": "40/267",
+      "coefficient_numerator": 360,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13
+      ]
+    },
+    {
+      "coefficient": "592/2403",
+      "coefficient_numerator": 592,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "coefficient": "16/2403",
+      "coefficient_numerator": 16,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        11,
+        13
+      ]
+    },
+    {
+      "coefficient": "-8/801",
+      "coefficient_numerator": -24,
+      "orbit_size": 16,
+      "representative": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "schema": "eui-n16-cycle-cut-block-reversal-separator-v1",
+  "scope": "Excludes mixtures supported entirely on cycle-cut spin-reversal block atoms only; does not exclude the full real 16-cycle exponential family.",
+  "status": "certified_exact_restricted_subfamily_no_go",
+  "subfamily": "All nonempty cut sets on the 16-cycle; each connected path block uses c_(s+r)=pi/4*sqrt((r+1)*(L-r-1)) and each cut edge has c=0.",
+  "target_dual_score_exact": "-8383/281151",
+  "target_linf_separation_lower_bound_exact": "8383/281151",
+  "zero_score_cut_patterns": 440
+}
