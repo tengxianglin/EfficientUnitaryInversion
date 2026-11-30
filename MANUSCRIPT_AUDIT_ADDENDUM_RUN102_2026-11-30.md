@@ -3,7 +3,8 @@
 ## Repository state and issue selection
 
 - Repository: `tengxianglin/EfficientUnitaryInversion`, default branch `main`.
-- Head at audit time: `485c691cde65db0ac96130dd79c1dcf889b29e33`.
+- Initial head before Run-102 files: `485c691cde65db0ac96130dd79c1dcf889b29e33`.
+- Latest head at final audit: `65d5d4c02ea621774ca62ccc0c7124de20e0ff49`.
 - Inspected recent commits through Run 101, the Run-101 metadata repairs, the positive-gauge theorem, N=14 exact ensemble, and the N=16 round-3 evidence chain.
 - Open issues: #7 (physical cycle-family reachability), #5 (finite-pool minimax/full-family gap), #6 (Appendix B noise normalization), and #3 (Hamiltonian classifier correctness). Issue #7 remains the highest-leverage open scientific issue because the full physical-family moment membership question is unresolved and the latest exact work is the N=16 positive-coupling frontier.
 - Read Issue #7 and its latest comments; no issue was closed or duplicated.
@@ -43,6 +44,8 @@ Commits:
 - workflow: [e8ce81b](https://github.com/tengxianglin/EfficientUnitaryInversion/commit/e8ce81bfa0f6ce96abc47d8e5098f7a4e6db4986)
 - parent-path repair: [1f27741](https://github.com/tengxianglin/EfficientUnitaryInversion/commit/1f277417e05a1849bf3cfe2467d3a6601120b5ad)
 - parent-status repair: [485c691](https://github.com/tengxianglin/EfficientUnitaryInversion/commit/485c691cde65db0ac96130dd79c1dcf889b29e33)
+- structured sparse/special-angle sampler: [e61e0b7](https://github.com/tengxianglin/EfficientUnitaryInversion/commit/e61e0b7ca794483be1df9102b2ce69d068d3502b)
+- sampler rationale recorded: [65d5d4c](https://github.com/tengxianglin/EfficientUnitaryInversion/commit/65d5d4c02ea621774ca62ccc0c7124de20e0ff49)
 
 Workflow: [.github/workflows/eui-n16-fullpath-dual-pricing-round4.yml](https://github.com/tengxianglin/EfficientUnitaryInversion/blob/main/.github/workflows/eui-n16-fullpath-dual-pricing-round4.yml). Its push trigger is configured on the discovery script, verifier, and workflow file. A final round-4 workflow result was not yet available when this audit was written.
 
