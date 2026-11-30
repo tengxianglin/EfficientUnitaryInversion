@@ -1,0 +1,34 @@
+name: EUI exact matching reachability for N=4m+2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "THEORY_CYCLE_MATCHING_EXACT_REACHABILITY_EVEN_N_ODD.md"
+      - "verify_cycle_matching_exact_reachability_even_n_odd.py"
+      - "evidence/cycle_matching_exact_reachability_even_n_odd.json"
+      - ".github/workflows/eui-cycle-matching-exact-reachability-even-n-odd.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exact-enumeration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile verifier
+        run: python -m py_compile verify_cycle_matching_exact_reachability_even_n_odd.py
+      - name: Recompute exact cut-set classifications
+        run: python verify_cycle_matching_exact_reachability_even_n_odd.py
+      - name: Check whitespace
+        run: git diff --check
+      - name: Upload exact evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-cycle-matching-exact-reachability-even-n-odd
+          path: evidence/cycle_matching_exact_reachability_even_n_odd.json
+          if-no-files-found: error
