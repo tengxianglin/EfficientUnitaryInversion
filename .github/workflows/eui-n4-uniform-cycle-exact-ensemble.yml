@@ -1,0 +1,40 @@
+name: EUI N4 exact positive-cycle ensemble
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verify_n4_uniform_cycle_exact_ensemble.py"
+      - ".github/workflows/eui-n4-uniform-cycle-exact-ensemble.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile exact verifier
+        run: python -m py_compile verify_n4_uniform_cycle_exact_ensemble.py
+      - name: Verify all N4 even principal minors over Q(sqrt(2))
+        run: python verify_n4_uniform_cycle_exact_ensemble.py
+      - name: Check whitespace
+        run: git diff --check
+      - name: Commit machine-readable exact certificate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n4_uniform_cycle_exact_ensemble.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify exact N4 positive cycle ensemble"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload exact certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: eui-n4-exact-positive-cycle-ensemble
+          path: evidence/n4_uniform_cycle_exact_ensemble.json
+          if-no-files-found: error
