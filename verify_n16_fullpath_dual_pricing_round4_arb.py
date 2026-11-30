@@ -40,7 +40,7 @@ PARENTS = [
     (
         ROOT / "evidence/n16_fullpath_dual_pricing_round3_input.json",
         ROOT / "evidence/n16_fullpath_dual_pricing_round3_arb.json",
-        "arb_certified_n16_fullpath_round4_physical_escape_of_candidate_dual",
+        "arb_certified_n16_fullpath_round3_physical_escape_of_candidate_dual",
     ),
 ]
 COORDINATES = ROOT / "evidence/d16_moment_incidence_reduction.json"
