@@ -44,3 +44,31 @@ This is a genuine exact restricted-subfamily no-go. It does not separate the ful
 ## Next highest-value action
 
 Keep the N=16 full-family membership question open. The exact restricted no-go says not to spend further effort on mixtures of contiguous spin-reversal blocks. The next primal search should use genuinely connected-cycle or otherwise non-monomial atoms, and should be paired with a global pricing proof only if one can be established. Do not infer full-family infeasibility from this restricted separator.
+
+
+## Run-104 follow-up: the restricted dual is crossed by a connected atom
+
+The exact Run-102 full-16D positive-coupling atom was independently priced against the new 15-orbit Run-104 functional at 512-bit Arb. All 15 orbit averages were recomputed from the exact rational coupling input. The result is
+\[
+L(Q_{102})=-0.0877567625687163011678558652272692\ldots
+\pm4.27\times10^{-151},
+\]
+while
+\[
+L(\tau)=-8383/281151\approx-0.0298167177068550.
+\]
+The difference interval is strictly negative:
+\[
+L(Q_{102})-L(\tau)
+=-0.0579400448618612659732451400297775\ldots
+\pm4.28\times10^{-151}<0.
+\]
+All 16 couplings of this atom are strictly positive, and its rotation is certified non-monomial.
+
+Together with the exact Run-104 inequality \(L(Q_C)\ge0\) for every cycle-cut spin-reversal atom, this gives physical atoms on both sides of the target scalar score:
+\[
+L(Q_{102})<L(\tau)<0\le L(Q_C).
+\]
+Therefore this particular functional cannot be extended to a global full-family separator, even with threshold \(L(\tau)\). This does not establish N=16 full-vector membership or rule out other global separating functionals.
+
+Independent verification: workflow 46347112818 SUCCESS; artifact 15344283275; SHA-256 a941b0122951f9ba3bd5e2d24d446c23ffe41d668c55c7a91370a1a626e3cc2e.
