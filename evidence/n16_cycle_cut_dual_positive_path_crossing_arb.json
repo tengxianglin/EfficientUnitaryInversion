@@ -1,0 +1,71 @@
+{
+  "all_15_dual_orbit_terms_recomputed_at_512_bit_arb": true,
+  "bisection_steps_with_certified_sign": 32,
+  "high_endpoint": {
+    "all_strictly_positive": true,
+    "arb_certificate_sha256": "e9f5947409c013a2a69528259c338076a0a0dbce439883beaf08bf5d55cb059f",
+    "couplings_exact": [
+      "380252499533/1000000000000",
+      "1098715009521/100000000000",
+      "66320155407/1000000000000",
+      "1963570535503/250000000000",
+      "1/10000",
+      "1/10000",
+      "981010718407/250000000000",
+      "3540634336457/500000000000",
+      "207407215447/40000000000",
+      "1001444839611/500000000000",
+      "2592439650059/500000000000",
+      "7081443767017/1000000000000",
+      "3924134247147/1000000000000",
+      "1/10000",
+      "4127158303/1000000000000",
+      "2357912306387/500000000000"
+    ],
+    "functional_interval": "[-0.087756762568716301167855865227269215969289431592459064481501980242510730203008705092157081624094830066008084796887270251954155065469191764947704021425 +/- 4.27e-151]",
+    "functional_minus_target_interval": "[-0.057940044861861265973245140029777476654828519129049722170786386131161312985926069782305791747836164793609978441227855915885636724791050837118886055278 +/- 4.28e-151]",
+    "input_sha256": "5af457f885bd9044ac37a3481ff52279d04c78384a707d0bcc5080351bc64a80",
+    "source": "Run-102 frozen full-16D exact-rational coupling vector"
+  },
+  "interval_backend": "python-flint 0.9.0 / Arb",
+  "left_functional_minus_target_interval": "[1.1529164710668575830329373634597241778415918533368897235525337745156711829370799152074252922374910120301217413946454152849818728646291257971e-11 +/- 3.35e-151]",
+  "limitations": "This matches only one scalar functional value. It does not match the 256 invariant moment coordinates, prove N=16 convex-hull membership, or rule out other global separating functionals.",
+  "low_endpoint": {
+    "all_strictly_positive": true,
+    "couplings_exact": [
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000",
+      "1/1000000"
+    ],
+    "functional_interval": "[0.57136912192772367873492236038285477366033199225375835760931228166273411674477192064859061554802786935139935634137440552357335332594858795311964055013425 +/- 4.99e-153]",
+    "functional_minus_target_interval": "[0.60118583963457871392953308558034651297479290471716769992002787577408353396185455595844190542428653462379746269703381985964187166662672888094845851628055 +/- 7.75e-153]"
+  },
+  "mathematical_consequence": "The affine interpolation remains in (0,infinity)^16. The matrix exponential, principal minors, and finite orbit functional are continuous in t. The endpoint Arb intervals have opposite strict signs, so the intermediate value theorem gives at least one t* in (left,right) with L(Q(c(t*)))=L(tau).",
+  "midpoint_interval_contained_zero": null,
+  "path": "c(t)=(1-t)*LOW_ENDPOINT+t*RUN102_ENDPOINT, t in [0,1]",
+  "path_parameter_bracket_exact": {
+    "left": "3982779497/4294967296",
+    "right": "1991389749/2147483648",
+    "width": "1/4294967296"
+  },
+  "precision_bits": 512,
+  "restricted_dual_l1_norm_exact": "1",
+  "restricted_dual_target_exact": "-8383/281151",
+  "right_functional_minus_target_interval": "[-2.474160734006386442522347120277519573378615734468807355224809249397412931673752879848070150158987422644575794581718201794520627487836623877462e-10 +/- 9.24e-152]",
+  "schema": "eui-n16-cycle-cut-dual-positive-path-crossing-arb-v1",
+  "status": "arb_certified_positive_path_crosses_restricted_dual_target",
+  "uniform_strict_positive_coupling_lower_bound": "1/1000000"
+}
