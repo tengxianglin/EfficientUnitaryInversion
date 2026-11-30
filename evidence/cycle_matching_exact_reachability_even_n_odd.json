@@ -1,0 +1,234 @@
+{
+  "schema": "eui-cycle-matching-exact-reachability-even-n-odd-v1",
+  "scope": "N=4m+2 cycles; exact classification of signed perfect-matching atoms R_M=P_M D that are individually cycle exponentials",
+  "small_n_exhaustive_checks": [
+    {
+      "N": 6,
+      "n": 3,
+      "one_and_two_cut_sets_each_generate_same_n_reflections": true,
+      "low_k_distinct_matchings": 3,
+      "per_k": {
+        "3": {
+          "cut_sets": 2,
+          "distinct_matchings": 2,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        }
+      },
+      "enumerated_distinct": 5,
+      "closed_form": 5,
+      "matches_formula": true,
+      "all_reachable_matchings_bipartite": true
+    },
+    {
+      "N": 10,
+      "n": 5,
+      "one_and_two_cut_sets_each_generate_same_n_reflections": true,
+      "low_k_distinct_matchings": 5,
+      "per_k": {
+        "3": {
+          "cut_sets": 20,
+          "distinct_matchings": 20,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "4": {
+          "cut_sets": 10,
+          "distinct_matchings": 10,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "5": {
+          "cut_sets": 2,
+          "distinct_matchings": 2,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        }
+      },
+      "enumerated_distinct": 37,
+      "closed_form": 37,
+      "matches_formula": true,
+      "all_reachable_matchings_bipartite": true
+    },
+    {
+      "N": 14,
+      "n": 7,
+      "one_and_two_cut_sets_each_generate_same_n_reflections": true,
+      "low_k_distinct_matchings": 7,
+      "per_k": {
+        "3": {
+          "cut_sets": 70,
+          "distinct_matchings": 70,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "4": {
+          "cut_sets": 70,
+          "distinct_matchings": 70,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "5": {
+          "cut_sets": 42,
+          "distinct_matchings": 42,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "6": {
+          "cut_sets": 14,
+          "distinct_matchings": 14,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "7": {
+          "cut_sets": 2,
+          "distinct_matchings": 2,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        }
+      },
+      "enumerated_distinct": 205,
+      "closed_form": 205,
+      "matches_formula": true,
+      "all_reachable_matchings_bipartite": true
+    },
+    {
+      "N": 18,
+      "n": 9,
+      "one_and_two_cut_sets_each_generate_same_n_reflections": true,
+      "low_k_distinct_matchings": 9,
+      "per_k": {
+        "3": {
+          "cut_sets": 168,
+          "distinct_matchings": 168,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "4": {
+          "cut_sets": 252,
+          "distinct_matchings": 252,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "5": {
+          "cut_sets": 252,
+          "distinct_matchings": 252,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "6": {
+          "cut_sets": 168,
+          "distinct_matchings": 168,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "7": {
+          "cut_sets": 72,
+          "distinct_matchings": 72,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "8": {
+          "cut_sets": 18,
+          "distinct_matchings": 18,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "9": {
+          "cut_sets": 2,
+          "distinct_matchings": 2,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        }
+      },
+      "enumerated_distinct": 941,
+      "closed_form": 941,
+      "matches_formula": true,
+      "all_reachable_matchings_bipartite": true
+    },
+    {
+      "N": 22,
+      "n": 11,
+      "one_and_two_cut_sets_each_generate_same_n_reflections": true,
+      "low_k_distinct_matchings": 11,
+      "per_k": {
+        "3": {
+          "cut_sets": 330,
+          "distinct_matchings": 330,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "4": {
+          "cut_sets": 660,
+          "distinct_matchings": 660,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "5": {
+          "cut_sets": 924,
+          "distinct_matchings": 924,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "6": {
+          "cut_sets": 924,
+          "distinct_matchings": 924,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "7": {
+          "cut_sets": 660,
+          "distinct_matchings": 660,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "8": {
+          "cut_sets": 330,
+          "distinct_matchings": 330,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "9": {
+          "cut_sets": 110,
+          "distinct_matchings": 110,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "10": {
+          "cut_sets": 22,
+          "distinct_matchings": 22,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        },
+        "11": {
+          "cut_sets": 2,
+          "distinct_matchings": 2,
+          "cut_set_to_matching_injective": true,
+          "all_pairs_odd_even": true
+        }
+      },
+      "enumerated_distinct": 3973,
+      "closed_form": 3973,
+      "matches_formula": true,
+      "all_reachable_matchings_bipartite": true
+    }
+  ],
+  "N42": {
+    "n": 21,
+    "reachable_matching_atoms": 4193861,
+    "all_perfect_matchings": 1.3113070457687988e+25,
+    "reachable_fraction": "12227/38230526115708421584375",
+    "reachable_fraction_decimal": "3.1982295935435965978242942374828851815401230966750E-19",
+    "matching_only_same_parity_pair_moment_gap": "1/41",
+    "matching_only_total_variation_lower_bound": "1/82"
+  },
+  "analytic_claims": {
+    "exact_reachability_iff_cyclic_block_reflection": true,
+    "half_turn_excluded_by_trace_obstruction_n_over_4_not_integer": true,
+    "block_reversal_sufficiency_from_krawtchouk_perfect_state_transfer": true
+  },
+  "limitations": [
+    "Does not decide whether the balanced-slice target belongs to the convex hull or closed convex hull of all non-permutation cycle exponentials.",
+    "Does not establish Choi trace-distance or channel diamond-distance bounds."
+  ]
+}
