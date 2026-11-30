@@ -216,7 +216,7 @@
   "N42": {
     "n": 21,
     "reachable_matching_atoms": 4193861,
-    "all_perfect_matchings": 1.3113070457687988e+25,
+    "all_perfect_matchings": "13113070457687988603440625",
     "reachable_fraction": "12227/38230526115708421584375",
     "reachable_fraction_decimal": "3.1982295935435965978242942374828851815401230966750E-19",
     "matching_only_same_parity_pair_moment_gap": "1/41",
