@@ -77,11 +77,26 @@ To convert this orbit-average functional into a raw-coordinate functional, assig
 
 ## 2. Why the atom inequality is exact
 
-For a block \(B=(s,L)\), the spin-reversal exponential maps each basis vector to its reflected partner, with a sign depending on its position. After multiplication by \(D\), the matrix \(Q_C\) is a signed permutation whose underlying permutation reverses each block.
+For a block \(B=(s,L)\), use the local basis \(r=0,\ldots,L-1\) and let \(j=(L-1)/2\). The spin-\(j\) matrix \(J_y\) has adjacent off-diagonal magnitudes
+\[
+\frac12\sqrt{(r+1)(L-r-1)}.
+\]
+With the repository's orientation \(A_{r,r+1}>0\), the block generator is exactly \(A_B=\pi(-iJ_y)\). The spin-\(j\) rotation identity
+\[
+e^{-i\pi J_y}|r\rangle=(-1)^{L-1-r}|L-1-r\rangle
+\]
+therefore gives the signed reversal. Returning to global vertices and multiplying by \(D\),
+\[
+Q_C e_{s+r}=(-1)^{s+L-1}e_{s+L-1-r}.
+\]
+Thus the Q-column sign is constant on each block.
 
-A principal minor is zero unless the selected subset is invariant under every block reversal. If it is invariant, its determinant is the product of:
-- the block-constant column signs on selected vertices; and
-- one factor \(-1\) for each selected reversal pair.
+A principal minor is zero unless the selected subset is invariant under every block reversal. If it is invariant, write \(k_B=|I\cap B|\). The restricted reversal has \(\lfloor k_B/2\rfloor\) transpositions (and, when \(k_B\) is odd, one selected central fixed point). Hence the exact determinant is
+\[
+\det(Q_C)_{I,I}
+=(-1)^{\sum_B(s_B+L_B-1)k_B+\sum_B\lfloor k_B/2\rfloor}.
+\]
+This formula is the integer sign rule implemented by the verifier.
 
 The verifier implements this determinant rule using integer bit masks and exact Fraction arithmetic. It then checks every nonempty cut set, not a random sample and not merely one representative per cut orbit:
 \[
