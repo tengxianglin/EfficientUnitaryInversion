@@ -120,7 +120,7 @@ def build_evidence() -> dict:
         "N42": {
             "n": n,
             "reachable_matching_atoms": reachable,
-            "all_perfect_matchings": total,
+            "all_perfect_matchings": str(total),
             "reachable_fraction": str(fraction),
             "reachable_fraction_decimal": decimal_fraction,
             "matching_only_same_parity_pair_moment_gap": "1/41",
