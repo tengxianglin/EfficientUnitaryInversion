@@ -49,6 +49,14 @@ Commits:
 
 Workflow: [.github/workflows/eui-n16-fullpath-dual-pricing-round4.yml](https://github.com/tengxianglin/EfficientUnitaryInversion/blob/main/.github/workflows/eui-n16-fullpath-dual-pricing-round4.yml). Its push trigger is configured on the discovery script, verifier, and workflow file. A final round-4 workflow result was not yet available when this audit was written.
 
+## Manuscript, supplementary material, and other open-issue audit
+
+- The current README describes the repository as code accompanying *Efficient Inversion of Unknown Unitary Operations with Structured Hamiltonians* and documents the file-scoped (not repository-wide) MIT license.
+- Re-opened the public arXiv HTML v1 (dated 25 June 2025). Section VII describes an average-fidelity robustness result; Appendix B (HTML lines 294–313) defines the perturbation model and reports the five average-fidelity rows. The raw text samples both coefficient families independently from standard Gaussians while defining delta through their L1 ratio; the implementation's per-instance normalization discrepancy remains tracked in Issue #6. This audit does not claim the table has been regenerated in a full QuAIRKit environment. <https://arxiv.org/html/2506.20570v1>
+- The default-branch root listing contains 808 entries. Searches for `documentclass`, bibliography commands, and supplementary-material terms return audit Markdown only; no editable `.tex`, `.bib`, PDF, or separately tracked supplementary source was found.
+- Issue #3 remains open but its dependency-light classifier regression is green; its only stated remaining check is a QuAIRKit/Torch-backed comb-search runtime smoke test.
+- Issue #5 remains open: its finite-pool minimax certificate is not a full-family converse, and its own history records continuous-family escapes. Issue #7 remains the current physical convex-hull/reachability track.
+
 ## What remains blocked
 
 - N=16 exact positive ensemble or global physical-family separator.
