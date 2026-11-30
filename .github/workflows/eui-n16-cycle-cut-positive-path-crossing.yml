@@ -1,0 +1,55 @@
+name: EUI N16 positive path crosses restricted dual target
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verify_n16_cycle_cut_dual_positive_path_crossing_arb.py"
+      - "verify_n16_cycle_cut_block_reversal_dual_fullpath_escape_arb.py"
+      - "verify_n16_fullpath_dual_pricing_round4_arb.py"
+      - "evidence/n16_fullpath_dual_pricing_round4_input.json"
+      - "evidence/n16_fullpath_dual_pricing_round4_arb.json"
+      - ".github/workflows/eui-n16-cycle-cut-positive-path-crossing.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eui-n16-cycle-cut-positive-path-crossing
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned Arb dependency
+        run: python -m pip install "python-flint==0.9.0"
+      - name: Compile independent endpoint and path verifier
+        run: |
+          python -m py_compile verify_n16_fullpath_dual_pricing_round4_arb.py
+          python -m py_compile verify_n16_cycle_cut_block_reversal_dual_fullpath_escape_arb.py
+          python -m py_compile verify_n16_cycle_cut_dual_positive_path_crossing_arb.py
+      - name: Certify strict endpoint signs and positive interpolation by 512-bit Arb
+        run: python verify_n16_cycle_cut_dual_positive_path_crossing_arb.py
+      - name: Check exact evidence and whitespace
+        run: |
+          git diff --check
+          python -m json.tool evidence/n16_cycle_cut_dual_positive_path_crossing_arb.json >/dev/null
+          sha256sum evidence/n16_cycle_cut_dual_positive_path_crossing_arb.json
+      - name: Commit and upload path-crossing certificate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions-bot@users.noreply.github.com"
+          git add evidence/n16_cycle_cut_dual_positive_path_crossing_arb.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Certify positive N16 path crossing of restricted dual target"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eui-n16-positive-path-restricted-dual-crossing
+          path: evidence/n16_cycle_cut_dual_positive_path_crossing_arb.json
+          if-no-files-found: error
