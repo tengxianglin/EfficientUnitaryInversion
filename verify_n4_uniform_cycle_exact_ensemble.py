@@ -188,9 +188,11 @@ def main() -> None:
                 "match": True,
             })
 
-    # All four couplings equal t=arccos(-1/3)/4, strictly between 0 and pi/4.
-    if not (0 < 1):  # keeps this verifier entirely exact; positivity is analytic
-        raise AssertionError("the chosen coupling is not positive")
+    # Since -1 < -1/3 < 1, arccos(-1/3) lies strictly in (0, pi).
+    # Hence t=arccos(-1/3)/4 is strictly positive, exactly as required.
+    arccos_argument = Fraction(-1, 3)
+    if not (Fraction(-1) < arccos_argument < Fraction(1)):
+        raise AssertionError("arccos argument is not in the open unit interval")
 
     result = {
         "schema": "eui-n4-uniform-cycle-exact-ensemble-v1",
