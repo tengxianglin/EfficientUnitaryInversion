@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: eui-n4-exact-positive-cycle
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -20,6 +23,8 @@ jobs:
         run: python -m py_compile verify_n4_uniform_cycle_exact_ensemble.py
       - name: Verify all N4 even principal minors over Q(sqrt(2))
         run: python verify_n4_uniform_cycle_exact_ensemble.py
+      - name: Parse machine-readable certificate
+        run: python -m json.tool evidence/n4_uniform_cycle_exact_ensemble.json > /dev/null
       - name: Check whitespace
         run: git diff --check
       - name: Commit machine-readable exact certificate
