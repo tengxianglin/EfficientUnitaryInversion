@@ -39,7 +39,7 @@ and
 
 Thus the round-4 candidate functional is not a global separator of the strictly-positive 16D physical family. This is the seventh certified escape in Runs 96–102. It proves neither N=16 membership nor non-membership. The 12,000-column LP, 8,000-sample pricing and 16-start L-BFGS-B are discovery procedures; several starts hit the iteration cap, and no global pricing optimum is claimed.
 
-The evidence commit is a GitHub Actions bot commit created after the workflow's Arb-verification and evidence-commit steps. The available connector did not expose the run ID or artifact-upload status, so this audit does not claim a separately verified artifact upload.
+The round-4 workflow [46330571107](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46330571107), job 141560008909, completed SUCCESS. The independent 512-bit Arb verifier, hash checks, evidence commit, and artifact upload all passed. Artifact 15338615883 (9,512 bytes; SHA-256 50f44273a98c2b19c264ae09f0c460ee3b831bf0bd5f532b63e00f34cb2525da) is available from the run.
 
 Evidence:
 - [Round-4 frozen input](https://github.com/tengxianglin/EfficientUnitaryInversion/blob/main/evidence/n16_fullpath_dual_pricing_round4_input.json)
@@ -90,7 +90,7 @@ New repository artifacts:
 - [Exact verifier](https://github.com/tengxianglin/EfficientUnitaryInversion/blob/main/verify_n4_uniform_cycle_exact_ensemble.py)
 - [Reproducible workflow](https://github.com/tengxianglin/EfficientUnitaryInversion/blob/main/.github/workflows/eui-n4-uniform-cycle-exact-ensemble.yml)
 
-The N=4 workflow is configured to write a machine-readable certificate. Its final Actions status was not yet visible when this audit was written; the analytic proof and independent exact-arithmetic check are complete, while the repository CI replay remains pending.
+The N=4 exact workflow [46342954552](https://github.com/tengxianglin/EfficientUnitaryInversion/actions/runs/46342954552), job 141598616496, completed SUCCESS. It passed compilation, exact verification, JSON parsing, whitespace checks, evidence commit, and artifact upload. Artifact 15342837208 (714 bytes; SHA-256 fedb39a1f789e2b782013e669aa6c55751f18706d02c1aa53eb703df4d216f29) is available. An earlier concurrent attempt (run 46342940319) failed only at push because main advanced concurrently; a serialized rerun succeeded.
 
 ## Interpretation and scope
 
