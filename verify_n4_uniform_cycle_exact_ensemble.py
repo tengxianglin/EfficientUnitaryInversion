@@ -218,7 +218,7 @@ def main() -> None:
         "scope": "N=4 only; no inference for larger cycles or channel distance",
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\\n")
+    OUTPUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps({
         "status": "n4_exact_positive_cycle_ensemble_verified",
         "even_principal_minor_count": len(checks),
