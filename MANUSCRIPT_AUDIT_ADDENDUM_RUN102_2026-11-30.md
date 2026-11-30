@@ -23,6 +23,7 @@ Added a deterministic continuation that:
 - solves the full 256-coordinate Phase-I LP;
 - prices 8,000 fresh atoms;
 - uses 16 L-BFGS-B starts with a 180-iteration cap;
+- uses a stratified sampler: 30% log-uniform, 20% uniform, 25% near \(k\pi/4\) rotation-angle landmarks, and 25% sparse/near-decoupled positive edge patterns. This targets the near-zero and near-special-angle structure seen in the six certified escape atoms; it remains a discovery heuristic, not a completeness argument.
 - freezes the selected exact-decimal atom and functional for independent 512-bit Arb recomputation.
 
 Discovery remains binary64 only. The workflow is intended to certify one frozen atom against the candidate functional; it does not prove global pricing or a primal ensemble.
