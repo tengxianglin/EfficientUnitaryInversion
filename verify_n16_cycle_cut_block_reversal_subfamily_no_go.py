@@ -171,6 +171,16 @@ def main():
     maximum = max(scores)
     zero_count = sum(score == 0 for score in scores)
     distinct_count = len(set(scores))
+    if len(scores) != 65535 or len(cut_orbit_representatives) != 2249:
+        raise AssertionError("cut-pattern enumeration count changed")
+    if (
+        minimum != Fraction(0)
+        or min(positive_scores) != Fraction(1, 2403)
+        or maximum != Fraction(1373, 2403)
+        or zero_count != 440
+        or distinct_count != 900
+    ):
+        raise AssertionError("exact atom-score summary changed")
 
     expected = {
         "schema": "eui-n16-cycle-cut-block-reversal-separator-v1",
