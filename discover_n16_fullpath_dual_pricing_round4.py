@@ -45,7 +45,7 @@ PARENTS = [
         "arb_certified_n16_fullpath_round2_physical_escape_of_candidate_dual",
     ),
     (
-        ROOT / "evidence/n16_fullpath_dual_pricing_round4_input.json",
+        ROOT / "evidence/n16_fullpath_dual_pricing_round3_input.json",
         ROOT / "evidence/n16_fullpath_dual_pricing_round3_arb.json",
         "arb_certified_n16_fullpath_round3_physical_escape_of_candidate_dual",
     ),
