@@ -101,12 +101,12 @@ def main():
     difference = score - target
     if not score < 0:
         raise AssertionError(f"Run-102 connected atom does not violate L>=0: {score}")
-    if not difference > 0:
-        raise AssertionError(f"unexpected ordering relative to target: {difference}")
+    if not score < target:
+        raise AssertionError(f"connected atom did not fall below target score: {difference}")
 
     result = {
         "schema": "eui-n16-cycle-cut-dual-fullpath-escape-arb-v1",
-        "status": "arb_certified_fullpath_atom_violates_cycle_cut_subfamily_dual",
+        "status": "arb_certified_fullpath_atom_below_target_for_cycle_cut_dual",
         "precision_bits": ctx.prec,
         "interval_backend": "python-flint 0.9.0 / Arb",
         "round4_input_sha256": hashlib.sha256(input_raw).hexdigest(),
@@ -127,10 +127,12 @@ def main():
         "term_diagnostics": term_diagnostics,
         "interpretation": (
             "This exact positive-coupling connected-cycle atom violates the "
-            "Run-104 functional's L>=0 inequality, so that functional is not "
-            "a global separator for the full 16D physical family. The atom "
-            "score remains above the target score; this does not establish "
-            "convex-hull membership or disprove every possible global separator."
+            "Run-104 functional's L>=0 inequality and lies strictly below "
+            "the target score. Together with the exact nonnegative scores of "
+            "all cycle-cut block atoms, this shows that the same functional "
+            "takes values on both sides of the target and cannot globally "
+            "separate the full 16D physical family. This does not establish "
+            "convex-hull membership or disprove every other possible separator."
         ),
     }
     OUTPUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
