@@ -131,9 +131,32 @@ def feature_vector_complex(couplings: np.ndarray) -> np.ndarray:
 
 
 def sample_couplings(rng: np.random.Generator) -> np.ndarray:
-    if rng.random() < 0.55:
-        return np.exp(rng.uniform(np.log(1e-3), np.log(8.0), size=base.N))
-    return rng.uniform(0.02, 7.5, size=base.N)
+    """Stratified positive sampler targeting structures seen in certified atoms.
+
+    Strata: 30% log-continuous, 20% uniform-continuous, 25% near k*pi/4
+    rotation-angle landmarks, and 25% sparse/near-decoupled edge patterns.
+    These are discovery heuristics only; every returned coupling is positive.
+    """
+    mode = rng.random()
+    if mode < 0.30:
+        return np.exp(rng.uniform(np.log(1e-4), np.log(8.0), size=base.N))
+    if mode < 0.50:
+        return rng.uniform(0.02, 7.5, size=base.N)
+    if mode < 0.75:
+        landmarks = np.arange(9, dtype=float) * (np.pi / 4.0)
+        centers = rng.choice(landmarks, size=base.N, replace=True)
+        jitter = rng.normal(0.0, 0.025, size=base.N)
+        return np.clip(centers + jitter, 1e-4, 20.0)
+
+    active = rng.random(base.N) < 0.30
+    values = np.empty(base.N, dtype=float)
+    values[active] = np.exp(
+        rng.uniform(np.log(0.05), np.log(8.0), size=int(active.sum()))
+    )
+    values[~active] = 1e-4 * np.exp(
+        rng.uniform(0.0, 2.0, size=int((~active).sum()))
+    )
+    return values
 
 
 def main() -> None:
@@ -297,6 +320,11 @@ def main() -> None:
         "all_six_prior_certified_atoms_added_as_columns": True,
         "discovery": {
             "family": "full 16-dimensional strictly-positive cycle couplings",
+            "sampling_design": (
+                "30% log-uniform [1e-4,8], 20% uniform [0.02,7.5], "
+                "25% k*pi/4 landmarks with Gaussian jitter sigma=0.025, "
+                "25% sparse patterns with 30% active edges and positive near-zero inactive edges"
+            ),
             "parameter_count": base.N,
             "initial_pool_seed": INITIAL_SEED,
             "initial_pool_size": POOL_SIZE,
