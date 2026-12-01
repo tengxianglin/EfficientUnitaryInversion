@@ -77,6 +77,19 @@ python -m unittest tests/test_robustness_noise_normalization.py -v
 
 The out-of-support Gaussian direction is normalized per sample so its realized coefficient L1 norm is exactly delta times the in-support L1 norm (up to floating-point roundoff).
 
+### N=16 scalar-level-set primal screen
+
+`discover_n16_levelset_primal.py` samples strictly-positive 16-cycle atoms on the Run-104 scalar target level and solves a finite raw-coordinate minimax LP. The deterministic screen has 2,400 level-set atoms and a 26-atom support with binary64 l-infinity residual `0.0181327655030415`. `verify_n16_levelset_primal_screen.py` independently audits the frozen support with 256-bit Arb intervals. The result is finite-pool evidence and does not establish N=16 convex-hull membership.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  python discover_n16_levelset_primal.py
+python -m pip install "python-flint==0.9.0"
+python verify_n16_levelset_primal_screen.py
+```
+
+See [THEORY_N16_LEVELSET_PRIMAL_SCREEN.md](THEORY_N16_LEVELSET_PRIMAL_SCREEN.md) and the frozen inputs in `evidence/n16_levelset_primal_screen*.json`.
+
 ## Usage
 
 ### 1. Search for Optimal Comb Configurations

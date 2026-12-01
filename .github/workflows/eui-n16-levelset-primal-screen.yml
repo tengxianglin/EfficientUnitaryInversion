@@ -1,0 +1,58 @@
+name: EUI N16 scalar-level-set primal screen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "discover_n16_levelset_primal.py"
+      - "verify_n16_levelset_primal_screen.py"
+      - "THEORY_N16_LEVELSET_PRIMAL_SCREEN.md"
+      - "MANUSCRIPT_AUDIT_ADDENDUM_RUN108_2026-12-02.md"
+      - "evidence/n16_levelset_primal_screen.json"
+      - "evidence/n16_levelset_primal_screen_arb.json"
+      - ".github/workflows/eui-n16-levelset-primal-screen.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eui-n16-levelset-primal-screen
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned discovery and interval dependencies
+        run: python -m pip install "numpy==2.3.5" "scipy==1.17.0" "python-flint==0.9.0"
+      - name: Compile discovery and independent verifier
+        run: |
+          python -m py_compile discover_n16_levelset_primal.py
+          python -m py_compile verify_n16_levelset_primal_screen.py
+      - name: Rebuild the deterministic level-set pool and minimax support
+        run: |
+          cp evidence/n16_levelset_primal_screen.json /tmp/levelset-primal-screen.json
+          python discover_n16_levelset_primal.py
+          cmp --silent /tmp/levelset-primal-screen.json evidence/n16_levelset_primal_screen.json
+      - name: Recompute the frozen support with independent Arb intervals
+        run: |
+          cp evidence/n16_levelset_primal_screen_arb.json /tmp/levelset-primal-screen-arb.json
+          python verify_n16_levelset_primal_screen.py
+          cmp --silent /tmp/levelset-primal-screen-arb.json evidence/n16_levelset_primal_screen_arb.json
+      - name: Check whitespace and evidence hashes
+        run: |
+          git diff --check
+          sha256sum evidence/n16_levelset_primal_screen.json evidence/n16_levelset_primal_screen_arb.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eui-n16-levelset-primal-screen
+          path: |
+            evidence/n16_levelset_primal_screen.json
+            evidence/n16_levelset_primal_screen_arb.json
+          if-no-files-found: error
